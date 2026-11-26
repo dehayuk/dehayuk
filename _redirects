@@ -5,6 +5,19 @@
 /main/nusa-properti/*  /game-tidak-tersedia.html  404!
 /info/nusa-properti.json  /game-tidak-tersedia.html  404!
 /kartu/nusa-properti*  /game-tidak-tersedia.html  404!
+# Ular Tangga and Warung Rasa withdrawn at owner request, 2026-11-26.
+/ular-tangga  /game-tidak-tersedia.html  404!
+/ular-tangga/*  /game-tidak-tersedia.html  404!
+/main/ular-tangga  /game-tidak-tersedia.html  404!
+/main/ular-tangga/*  /game-tidak-tersedia.html  404!
+/info/ular-tangga.json  /game-tidak-tersedia.html  404!
+/kartu/ular-tangga*  /game-tidak-tersedia.html  404!
+/warung-rasa  /game-tidak-tersedia.html  404!
+/warung-rasa/*  /game-tidak-tersedia.html  404!
+/main/warung-rasa  /game-tidak-tersedia.html  404!
+/main/warung-rasa/*  /game-tidak-tersedia.html  404!
+/info/warung-rasa.json  /game-tidak-tersedia.html  404!
+/kartu/warung-rasa*  /game-tidak-tersedia.html  404!
 # Dibuat oleh scripts/buat-situs.js, jangan diubah manual.
 # Folder game yang belum terdaftar di katalog.js (draf) tidak dibuka untuk umum.
 /adu-penalti/*  /  302!
