@@ -9,19 +9,22 @@ const WITHDRAWN_PAGE="<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><
 // - Tombol "Simpan semua game" di halaman Main Offline menyimpan semua game sekaligus.
 // - Saat online, halaman selalu diambil yang terbaru; simpanan hanya dipakai bila jaringan gagal.
 // Naikkan VERSI bila daftar KERANGKA berubah. Simpanan lama dihapus otomatis.
-const VERSI = "dehayuk-v5";
+const VERSI = "dehayuk-v6";
 const KERANGKA = [
   "/", "/katalog.js", "/manifest.webmanifest",
   "/pwa.css", "/pwa.js",
   "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css",
   "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1",
   "/portal-experience.css?v=20261128-1",
-  "/taman-carita/garden-art.js", "/taman-carita/garden-experience.css",
+  "/taman-carita/dehayuk-bridge.js?v=20261128-1",
   "/oyen-nyebrang/gambar.js?v=experience-20261128", "/jatuh-buah/preferensi.js?v=experience-20261128",
   "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2",
   "/ikon/ikon-192.png", "/ikon/ikon-512.png",
   "/ikon/ikon-maskable-192.png", "/ikon/ikon-maskable-512.png",
   "/ikon/apple-touch-icon.png", "/privasi/"
+  ,"/ikon/ikon-192-20261128.png", "/ikon/ikon-512-20261128.png",
+  "/ikon/ikon-maskable-192-20261128.png", "/ikon/ikon-maskable-512-20261128.png",
+  "/ikon/favicon-32-20261128.png", "/ikon/apple-touch-icon-20261128.png"
 ];
 const HURUF_GOOGLE = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
@@ -84,7 +87,7 @@ async function segar(req) {
 async function berkas(req) {
   const c = await caches.open(VERSI);
   const hit = await c.match(req, { ignoreSearch: !HURUF_GOOGLE.test(req.url) });
-  const baru = fetch(req).then((res) => {
+  const baru = fetch(req, {cache: "no-cache"}).then((res) => {
     if (res && (res.ok || res.type === "opaque")) c.put(req, res.clone());
     return res;
   }).catch(() => null);
@@ -107,7 +110,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (req.mode === "navigate") e.respondWith(halaman(req));
-  else if (sendiri && /\.(js|css|json)$/.test(url.pathname)) e.respondWith(segar(req));
+  else if (sendiri && /\.(js|css|json|webmanifest)$/.test(url.pathname)) e.respondWith(segar(req));
   else e.respondWith(berkas(req));
 });
 

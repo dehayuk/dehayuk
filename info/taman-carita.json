@@ -1,15 +1,15 @@
 {
   "deskripsi": [
-    "Taman Carita mengajak kamu mengelola kebun subur bernuansa Nusantara dalam ronde panen yang seru dan cepat.",
-    "Tanam Melati, Padi, Mangga, hingga Durian, siram hingga tumbuh subur, rangkai kombo panen, dan penuhi Pesanan Desa untuk mendapatkan bonus waktu!"
+    "Bangun kebun 3D milikmu di Taman Carita. Tanam bibit, tunggu tanaman tumbuh, panen hasilnya, dan kembangkan kebun melalui pesanan serta panduan di dalam permainan.",
+    "Versi ini dimainkan sendiri dan menyimpan kebun pada browser di perangkat yang kamu gunakan, bukan pada akun atau GitHub. Gunakan satu tab untuk kebun yang sama. Menghapus data situs atau berpindah perangkat tidak otomatis memindahkan simpanan. Permainan memerlukan browser yang mendukung WebGL2. Antarmuka game 3D saat ini tersedia dalam bahasa Inggris dan Bulgaria."
   ],
   "caraMain": [
-    "Pilih bibit tanaman di bagian bawah layar.",
-    "Ketuk petak tanah kosong untuk menanam bibit.",
-    "Ketuk lagi untuk menyiram hingga bilah pertumbuhan penuh.",
-    "Ketuk tanaman yang sudah matang untuk memanen dan mengejar kombo!"
+    "Buka game, pilih petani, dan ikuti panduan awal di kebun.",
+    "Pilih alat atau bibit dari bilah alat, lalu ketuk petak yang sesuai.",
+    "Panen tanaman yang sudah matang dan ikuti pesanan serta sasaran di dalam game.",
+    "Kembangkan kebun secara bertahap. Simpanan berada di browser ini; jangan hapus data situs jika ingin mempertahankan kebun."
   ],
-  "kontrol": "Ketuk petak kebun untuk menanam bibit, menyiram, dan memanen.",
+  "kontrol": "Ketuk atau klik petak dan gunakan bilah alat. Pada komputer, Q dan E memutar kamera. Ikuti petunjuk sentuh di dalam game pada ponsel.",
   "orientasi": "bebas",
-  "diperbarui": "2026-11-26"
+  "diperbarui": "2026-11-28"
 }

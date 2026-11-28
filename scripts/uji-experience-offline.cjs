@@ -10,12 +10,13 @@ const ok=(v,m)=>{assert(v,m);checks++;console.log('PASS '+m);};
 (async()=>{
  const old=cache('dehayuk-v4');await old.put('/ludo/',new Response('saved game'));await old.put('/ular-tangga/',new Response('retired'));await old.put('/kartu/warung-rasa.webp',new Response('retired card'));
  let pending;listeners.install({waitUntil:p=>pending=p});await pending;listeners.activate({waitUntil:p=>pending=p});await pending;
- ok(!stores.has('dehayuk-v4')&&stores.has('dehayuk-v5'),'Worker upgrades cache to v5');
- ok((await(await cache('dehayuk-v5').match('/ludo/')).text())==='saved game','Upgrade preserves previously saved playable game');
- ok(!await cache('dehayuk-v5').match('/ular-tangga/')&&!await cache('dehayuk-v5').match('/kartu/warung-rasa.webp'),'Upgrade purges withdrawn games and cards');
+ const version=fs.readFileSync(require('node:path').join(__dirname,'../sw.js'),'utf8').match(/const VERSI = "([^"]+)"/)[1];
+ ok(!stores.has('dehayuk-v4')&&stores.has(version),'Worker upgrades cache to current release');
+ ok((await(await cache(version).match('/ludo/')).text())==='saved game','Upgrade preserves previously saved playable game');
+ ok(!await cache(version).match('/ular-tangga/')&&!await cache(version).match('/kartu/warung-rasa.webp'),'Upgrade purges withdrawn games and cards');
  ok(navigations.includes('/game-tidak-tersedia.html'),'An already-open withdrawn game is redirected');
  for(const slug of ['nusa-properti','ular-tangga','warung-rasa']){let response;listeners.fetch({request:{method:'GET',url:origin+'/'+slug+'/',mode:'navigate'},respondWith:p=>response=p});ok((await response).status===410,slug+' remains blocked while offline');}
  let intercepted=false;listeners.fetch({request:{method:'GET',url:origin+'/.netlify/functions/ludo-online'},respondWith:()=>intercepted=true});ok(!intercepted,'Online endpoint never receives a stale cached HTML response');
- for(const url of ['/kit/v2/experience.css?v=20261128-1','/kit/v2/experience.js?v=20261128-1','/portal-experience.css?v=20261128-1','/taman-carita/garden-art.js','/oyen-nyebrang/gambar.js?v=experience-20261128'])ok(!!await cache('dehayuk-v5').match(url),'New offline dependency is precached: '+url);
+ for(const url of ['/kit/v2/experience.css?v=20261128-1','/kit/v2/experience.js?v=20261128-1','/portal-experience.css?v=20261128-1','/taman-carita/dehayuk-bridge.js?v=20261128-1','/oyen-nyebrang/gambar.js?v=experience-20261128','/ikon/ikon-192-20261128.png','/ikon/favicon-32-20261128.png'])ok(!!await cache(version).match(url),'New offline dependency is precached: '+url);
  console.log('TOTAL '+checks+' PASS');
 })().catch(e=>{console.error(e);process.exitCode=1;});

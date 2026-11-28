@@ -1,16 +1,25 @@
 {
   "release": "experience-20261128",
-  "baseCommit": "e09d330ad9ec641f9f3d1d88f2c4f5ead6988f54",
-  "stage": "owner-review-preview",
-  "scope": ["portal discovery and player", "15 active game interfaces", "actual garden vector art", "touch and keyboard input", "modal accessibility", "cache upgrade safety", "Cloudflare-only withdrawn-route guard", "first-install PWA reload fix"],
-  "preserved": ["game engine rules", "existing game slugs and records", "kit v1 compatibility", "withdrawn game blocks", "production main branch"],
+  "baseCommit": "6e05562e5c8b86b53dc07209a6e33fa091c9be86",
+  "logoSourceCommit": "ebd44eecfd6648bdaace9343da1a11fc733348eb",
+  "stage": "owner-approved-integration",
+  "scope": ["portal discovery and player", "14 existing game interfaces", "Gemini 3D garden preserved and integrated", "owner's main Dehayuk logo", "touch and keyboard input", "modal accessibility", "cache upgrade safety", "Cloudflare-only withdrawn-route guard", "first-install PWA reload fix"],
+  "preserved": ["game engine rules", "Gemini 3D models and new cover", "existing game slugs and records", "kit v1 compatibility", "withdrawn game blocks"],
   "verified": {
-    "catalogCoreSelfTests": 15,
+    "previousReleaseCatalogCoreSelfTests": 15,
     "catalogMenuViewports": 60,
     "canvasInteractionAssertions": 148,
     "boardInteractionAssertions": 21,
     "boardNestedModalAssertions": 33,
-    "gardenAndServiceIntegrationAssertions": 39,
+    "previous2dGardenAndServiceAssertionsSuperseded": 39,
+    "new3dSoloSafetyAndRealRuleAssertions": 39,
+    "new3dBrowserSaveSafetyAssertions": 14,
+    "currentCatalog": "14 legacy engine self-tests plus actual 3D boot/plant/reload smoke; 60 layouts; zero failures",
+    "currentLogoAssertions": 54,
+    "currentPortalFlowAssertions": 29,
+    "currentPortalAccessibleViews": 21,
+    "currentOfflineUpgradeAssertions": 15,
+    "new3dBrowserPlayAndPersistence": "real slot claim, wheat planting, wallet change, reload preservation; four viewport layouts",
     "portalFlowAssertions": 29,
     "portalAccessibleViews": 21,
     "offlineUpgradeAssertions": 13,
@@ -19,9 +28,10 @@
     "browser": "isolated Chromium contexts; external account/score/report writes blocked"
   },
   "knownLimitations": [
+    "Taman 3D saves in this browser/device, not a cloud account. It requires WebGL2; its complete 77 MB optional asset inventory is not certified for offline use. Existing UI languages are English/Bulgarian; some game artwork retains the spelling Taman Cerita. Downloaded recovery backups do not yet have an import UI.",
     "Native fullscreen is denied in the headless background context; its visible focus-mode fallback is verified. Real-device native fullscreen remains an owner check.",
     "The four online game backends still use Netlify Functions, which are not supplied by this static Cloudflare deployment. UI explains this instead of opening a fake lobby.",
-    "The unchanged legacy cek-mutu checker has four pre-existing failures: stale generated arena database rules, two optional inactive Tumpuk arena module detections, and an HTML-only Catur report-button detection. Real Catur Settings/Report flow passes browser tests. Baseline had eight failures; no checker was relaxed.",
+    "The unchanged legacy cek-mutu checker does not support the imported 3D game's GLB/WASM/module/license files or its continuous farm lifecycle. Gemini production baseline6e05562 has382 failures/11warnings; this integration has378/10, including the newly retained MIT LICENSE being rejected as an unknown extension. Existing cover size/ratio thresholds, old arena configuration/module checks and HTML-only report detection also remain. No checker was relaxed and npm run cek is not claimed to pass. Dedicated asset/rules/browser checks cover the new architecture; Android bundle certification is outside this web release.",
     "No claim of perfect aesthetics, photorealistic gameplay, completed multiplayer migration, or universal audit certification is made."
   ]
 }

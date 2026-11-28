@@ -18,9 +18,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32.png">
-<link rel="apple-touch-icon" href="/ikon/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest?v=20261128-1">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-20261128.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dehayuk">
 <link rel="stylesheet" href="/font/font.css">
@@ -67,9 +67,8 @@
   }
   .logo { display: flex; align-items: center; gap: 9px; flex: none; }
   .logo-mark {
-    width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex: none;
-    background: linear-gradient(145deg, var(--accent-2), var(--accent)); box-shadow: inset 0 -3px 0 #C9952A;
-    font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--accent-ink); line-height: 1; padding-top: 3px;
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    overflow: hidden; background: transparent;
   }
   .logo-word { font-family: var(--display); font-weight: 800; font-size: 25px; line-height: 1; }
   .logo-word span { color: var(--accent); }
@@ -397,7 +396,7 @@
 <a class="skip" href="#konten">Langsung ke konten</a>
 <header class="top">
   <a class="logo" href="#" aria-label="Dehayuk, beranda">
-    <span class="logo-mark" aria-hidden="true">D</span>
+    <span class="logo-mark" aria-hidden="true"><img src="/ikon/ikon-192-20261128.png" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block"></span>
     <span class="logo-word">Deha<span>yuk</span></span>
   </a>
   <form class="search" role="search" id="topSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="topQ" type="search" placeholder="Cari game" autocomplete="off" aria-label="Cari game"><kbd aria-hidden="true">/</kbd></form>
@@ -530,7 +529,7 @@
   <dialog class="pwa-dialog" id="pwaInstall" aria-labelledby="pwaInstallTitle">
     <div class="pwa-sheet">
       <div class="pwa-sheet-head">
-        <img class="pwa-sheet-icon" src="/ikon/ikon-192.png" alt="">
+        <img class="pwa-sheet-icon" src="/ikon/ikon-192-20261128.png" alt="">
         <div class="pwa-sheet-title"><small>Aplikasi web Dehayuk</small><h2 id="pwaInstallTitle">Pasang di HP</h2></div>
         <button class="pwa-x" type="button" data-pwa-close aria-label="Tutup">×</button>
       </div>
@@ -1131,7 +1130,7 @@
   var inApp = root.classList.contains("in-app") || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   if (inApp || !/^https?:$/.test(location.protocol)) return;
   var GAMES = ((window.DEHAYUK && window.DEHAYUK.game) || []).filter(function(g){return ['nusa-properti','ular-tangga','warung-rasa'].indexOf(g.slug)<0;});
-  var VERSI = "dehayuk-v5";
+  var VERSI = "dehayuk-v6";
   var hasSW = "serviceWorker" in navigator && "caches" in window;
 
   function toast(msg) {
@@ -1144,7 +1143,7 @@
   function refreshSaved() {
     if (!hasSW) return Promise.resolve();
     return caches.open(VERSI).then(function (c) {
-      return Promise.all(GAMES.map(function (g) { return c.match("/" + g.slug + "/", { ignoreSearch: true }).then(function (r) { saved[g.slug] = !!r; }); }));
+      return Promise.all(GAMES.map(function (g) { return c.match("/" + g.slug + "/", { ignoreSearch: true }).then(function (r) { saved[g.slug] = g.offline !== false && !!r; }); }));
     }).catch(function () {});
   }
 
@@ -1182,9 +1181,9 @@
     if (!list) return;
     list.innerHTML = GAMES.map(function (g) {
       var ok = saved[g.slug];
-      return '<li><img src="' + window.dehayukGameMedia(g).card + '" alt="" loading="lazy">' + g.nama.replace(/</g, "&lt;") + '<em class="' + (ok ? "ok" : "") + '">' + (ok ? "Halaman tersimpan" : "Belum tersimpan") + "</em></li>";
+      return '<li><img src="' + window.dehayukGameMedia(g).card + '" alt="" loading="lazy">' + g.nama.replace(/</g, "&lt;") + '<em class="' + (ok ? "ok" : "") + '">' + (g.offline === false ? "Buka dengan internet" : ok ? "Halaman tersimpan" : "Belum tersimpan") + "</em></li>";
     }).join("");
-    var all = GAMES.every(function (g) { return saved[g.slug]; });
+    var all = GAMES.filter(function(g){return g.offline !== false;}).every(function (g) { return saved[g.slug]; });
     if (btn) { btn.textContent = savingOffline ? 'Menyimpan…' : all ? "Perbarui simpanan offline" : "Simpan semua game"; btn.disabled = savingOffline; }
   }
   document.addEventListener("dehayuk:offline-page", function () { refreshSaved().then(paintList); });
@@ -1195,14 +1194,14 @@
     if (!navigator.onLine) { toast("Sambungkan internet dulu untuk menyimpan game."); return; }
     savingOffline = true; btn.disabled = true; btn.textContent = "Menyimpan…";
     var failures = [];
-    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/garden-art.js", "/taman-carita/garden-experience.css", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
-      .concat(GAMES.reduce(function (acc, g) { return acc.concat(filesOf(g)); }, []));
+    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
+      .concat(GAMES.filter(function(g){return g.offline !== false;}).reduce(function (acc, g) { return acc.concat(filesOf(g)); }, []));
     // Disimpan langsung dari halaman, agar tidak bergantung pada service worker yang baru saja dipasang.
     caches.open(VERSI).then(function (c) {
       function cacheFile(u){return c.add(u).catch(function(){failures.push(u);});}
       return fetch('/studio/v2/offline.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('visual manifest');return r.json();}).then(function(extra){if(!Array.isArray(extra))throw Error('visual manifest');extra.forEach(function(u){if(typeof u==='string'&&/^\/(studio\/v[23]|jatuh-buah|ludo|sortir-cairan)\//.test(u)&&!u.includes('..'))urls.push(u);});}).catch(function(){failures.push('/studio/v2/offline.json');}).then(function(){return Promise.all(Array.from(new Set(urls)).map(cacheFile));}).then(function () {
         // Berkas pendukung milik game (misalnya daftar kata) ikut disimpan: dibaca dari halaman game yang sudah tersimpan.
-        return Promise.all(GAMES.map(function (g) {
+        return Promise.all(GAMES.filter(function(g){return g.offline !== false;}).map(function (g) {
           return c.match("/" + g.slug + "/").then(function (r) { return r ? r.text() : ""; }).then(function (html) {
             var extra = [], re = /\b(?:src|href)="(?!https?:|\/\/|#|data:|mailto:)([^"?#]+\.(?:js|css|json|png|jpg|webp|woff2))(?:[?#][^"]*)?"/g, m;
             while ((m = re.exec(html))) if (!/['+{}<>\[\]]/.test(m[1])) extra.push(m[1].charAt(0)==="/"?m[1]:"/" + g.slug + "/" + m[1]);
@@ -1213,7 +1212,7 @@
     }).then(refreshSaved).then(function () {
       savingOffline = false;
       paintList(); markCards();
-      toast(failures.length ? 'Sebagian berkas belum tersimpan (' + failures.length + '). Sambungkan internet dan coba perbarui simpanan.' : "Game dan berkas pendukung tersimpan. Siap dicoba tanpa internet.");
+      toast(failures.length ? 'Sebagian berkas belum tersimpan (' + failures.length + '). Sambungkan internet dan coba perbarui simpanan.' : "Game pendukung offline tersimpan. Taman Carita 3D dibuka dengan internet.");
     }).catch(function(){
       savingOffline = false; paintList();
       toast('Simpanan offline belum selesai. Periksa ruang penyimpanan dan sambungan, lalu coba lagi.');

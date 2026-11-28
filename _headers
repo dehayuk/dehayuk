@@ -21,6 +21,14 @@
   Access-Control-Allow-Origin: *
 /katalog.js
   Cache-Control: no-cache
+/taman-carita/app/js/*
+  Cache-Control: no-cache
+/taman-carita/app/css/*
+  Cache-Control: no-cache
+/taman-carita/shared/*
+  Cache-Control: no-cache
+/taman-carita/dehayuk-bridge.js
+  Cache-Control: no-cache
 /info/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /sw.js

@@ -7,7 +7,8 @@ const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.
 assert.ok(Buffer.byteLength(html)<160*1024,'Portal HTML stays below 160 KB');
 assert.ok(html.includes('/portal-experience.css?v=20261128-1'),'Versioned experience stylesheet is referenced');
 assert.ok(fs.existsSync(path.join(root,'portal-experience.css')),'Experience stylesheet exists');
-assert.ok(html.includes('var VERSI = "dehayuk-v5"'),'Offline download cache uses release v5');
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8'),version=sw.match(/const VERSI = "([^"]+)"/)[1];
+assert.ok(html.includes('var VERSI = "'+version+'"'),'Offline download and worker cache versions agree');
 for(const key of ['dehayuk.simpan','dehayuk.recent','dehayuk.pos','dehayuk.jejak','dehayuk.urutan'])assert.ok(html.includes(key),'Preserve existing player key '+key);
 for(const id of ['pHelp','pRetry','pFull','pFocus','playerHelp','stage'])assert.ok(ids.includes(id),'Required player control '+id);
 console.log(JSON.stringify({inlineScripts:count,uniqueIds:ids.length,htmlBytes:Buffer.byteLength(html),checks:'passed'},null,2));
