@@ -18,5 +18,6 @@ const ok=(v,m)=>{assert(v,m);checks++;console.log('PASS '+m);};
  for(const slug of ['nusa-properti','ular-tangga','warung-rasa']){let response;listeners.fetch({request:{method:'GET',url:origin+'/'+slug+'/',mode:'navigate'},respondWith:p=>response=p});ok((await response).status===410,slug+' remains blocked while offline');}
  let intercepted=false;listeners.fetch({request:{method:'GET',url:origin+'/.netlify/functions/ludo-online'},respondWith:()=>intercepted=true});ok(!intercepted,'Online endpoint never receives a stale cached HTML response');
  for(const url of ['/kit/v2/experience.css?v=20261128-1','/kit/v2/experience.js?v=20261128-1','/portal-experience.css?v=20261128-1','/taman-carita/dehayuk-bridge.js?v=20261128-1','/oyen-nyebrang/gambar.js?v=experience-20261128','/ikon/ikon-192-20261128.png','/ikon/favicon-32-20261128.png'])ok(!!await cache(version).match(url),'New offline dependency is precached: '+url);
+ ok(!!await cache(version).match('/portal-theme.css?v=emerald-gold-20261128'),'Emerald/gold theme is available offline');
  console.log('TOTAL '+checks+' PASS');
 })().catch(e=>{console.error(e);process.exitCode=1;});

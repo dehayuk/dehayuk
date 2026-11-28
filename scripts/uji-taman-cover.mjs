@@ -14,9 +14,14 @@ for(const[p,w,h]of [['taman-carita/sampul.jpg',1280,800],['taman-carita/bagikan-
 for(const[a,b]of [['taman-carita/sampul.jpg',`taman-carita/sampul-${g.media}.jpg`],['kartu/taman-carita.webp',`kartu/taman-carita-${g.media}.webp`],['taman-carita/bagikan-20261022.jpg',`taman-carita/bagikan-${g.media}.jpg`]])ok(hash(read(a))===hash(read(b)),'Versioned alias matches '+a);
 for(const p of ['taman-carita/index.html','main/taman-carita/index.html'])ok(read(p).toString().includes('https://dehayuk.online/taman-carita/bagikan-'+g.media+'.jpg'),'Social metadata updated '+p);
 // Check published previous-edition URLs and unrelated engine/logo are untouched, not merely present.
-for(const p of ['kartu/taman-carita-kebun-3d-20261128.webp','taman-carita/sampul-kebun-3d-20261128.jpg','taman-carita/bagikan-kebun-3d-20261128.jpg','taman-carita/app/js/net/socket.js','taman-carita/shared/rules/index.js','ikon/ikon-192-20261128.png','manifest.webmanifest']){
+for(const p of ['kartu/taman-carita-kebun-3d-20261128.webp','taman-carita/sampul-kebun-3d-20261128.jpg','taman-carita/bagikan-kebun-3d-20261128.jpg','taman-carita/app/js/net/socket.js','taman-carita/shared/rules/index.js','ikon/ikon-192-20261128.png']){
   const base=execFileSync('git',['show','d0e2bf8:'+p],{cwd:root,maxBuffer:8*1024*1024});const current=read(p);
   const same=/\.(?:js|webmanifest)$/.test(p)?base.toString().replace(/\r\n/g,'\n')===current.toString().replace(/\r\n/g,'\n'):hash(base)===hash(current);
   ok(same,'Previous edition or protected runtime unchanged: '+p);
 }
+// Portal chrome may change its two colors, never the PWA identity/icon setup.
+const manifest=JSON.parse(read('manifest.webmanifest'));
+const previousManifest=JSON.parse(execFileSync('git',['show','d0e2bf8:manifest.webmanifest'],{cwd:root}));
+for(const m of [manifest,previousManifest]){delete m.theme_color;delete m.background_color;}
+assert.deepEqual(manifest,previousManifest);checks++;
 console.log(JSON.stringify({checks,cover:jpegSize(read('taman-carita/sampul.jpg')),card:{...size,bytes:card.length},status:'passed'},null,2));

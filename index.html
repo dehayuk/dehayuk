@@ -2,7 +2,7 @@
 <html lang="id">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D0F1C">
+<meta name="theme-color" content="#062323">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Dehayuk</title>
@@ -392,6 +392,7 @@
 }
 </style>
 <link rel="stylesheet" href="/portal-experience.css?v=20261128-1">
+<link rel="stylesheet" href="/portal-theme.css?v=emerald-gold-20261128">
 
 <a class="skip" href="#konten">Langsung ke konten</a>
 <header class="top">
@@ -401,7 +402,7 @@
   </a>
   <form class="search" role="search" id="topSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="topQ" type="search" placeholder="Cari game" autocomplete="off" aria-label="Cari game"><kbd aria-hidden="true">/</kbd></form>
   <div class="top-end">
-    <button class="install" type="button" id="pwaInstallTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.2l3.6-3.6 1.4 1.4L12 17l-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>Pasang app</button>
+    <button class="install" type="button" id="pwaInstallTop" aria-label="Pasang aplikasi Dehayuk" title="Pasang aplikasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.2l3.6-3.6 1.4 1.4L12 17l-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg></button>
   </div>
 </header>
 
@@ -610,7 +611,7 @@
   // Sampul kartu: versi kecil 480x300 (kartu/<slug>.webp), versi besar untuk layar lebar dan tajam.
   var SIZES = {
     rail: "(min-width: 960px) 20vw, (min-width: 720px) 34vw, 62vw",
-    small: "(min-width: 960px) 120px, (min-width: 720px) 17vw, 28vw",
+    small: "(min-width: 720px) 176px, 152px",
     grid: "(min-width: 960px) 19vw, (min-width: 720px) 32vw, 50vw",
     mini: "(min-width: 960px) 25vw, 50vw",
     hero: "(min-width: 960px) 50vw, 100vw",
@@ -686,7 +687,7 @@
     }
     if (recent.length && GAMES.length > 1) {
       html += '<section class="sec">' + rowHead("Terakhir dimainkan", "#permainanku") + '<div class="rail small">' +
-        recent.slice(0, 16).map(function (s) { return card(bySlug[s], "sq", { cls: "recent", badge: false, sizes: "small" }); }).join("") + "</div></section>";
+        recent.slice(0, 16).map(function (s) { return card(bySlug[s], "wide", { cls: "recent", badge: false, sizes: "small" }); }).join("") + "</div></section>";
     }
     // "Semua game" juga tampil bila ada game yang belum muncul di baris mana pun hari ini,
     // agar setiap game selalu bisa ditemukan dari Beranda.
@@ -1130,7 +1131,7 @@
   var inApp = root.classList.contains("in-app") || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   if (inApp || !/^https?:$/.test(location.protocol)) return;
   var GAMES = ((window.DEHAYUK && window.DEHAYUK.game) || []).filter(function(g){return ['nusa-properti','ular-tangga','warung-rasa'].indexOf(g.slug)<0;});
-  var VERSI = "dehayuk-v6";
+  var VERSI = "dehayuk-v7";
   var hasSW = "serviceWorker" in navigator && "caches" in window;
 
   function toast(msg) {
@@ -1194,7 +1195,7 @@
     if (!navigator.onLine) { toast("Sambungkan internet dulu untuk menyimpan game."); return; }
     savingOffline = true; btn.disabled = true; btn.textContent = "Menyimpan…";
     var failures = [];
-    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
+    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/portal-theme.css?v=emerald-gold-20261128", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
       .concat(GAMES.filter(function(g){return g.offline !== false;}).reduce(function (acc, g) { return acc.concat(filesOf(g)); }, []));
     // Disimpan langsung dari halaman, agar tidak bergantung pada service worker yang baru saja dipasang.
     caches.open(VERSI).then(function (c) {
