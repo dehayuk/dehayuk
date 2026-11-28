@@ -13,7 +13,7 @@ for(const[name,fg,bg]of [
  ['body','#faf6e9','#041b1c'],['secondary on raised panel','#b6d0c7','#123e3e'],
  ['secondary on category lightest stop','#b6d0c7','#17594f'],
  ['gold on raised panel','#edce83','#123e3e'],['gold on selected control','#fff0bb','#254c3f'],
- ...['#fff0bb','#edce83','#d5aa55'].map(bg=>['primary gold gradient stop','#28200e',bg])
+ ...['#fff0bb','#edce83','#d5aa55'].map(bg=>['primary gold gradient stop','#06483d',bg])
 ]){const a=luminance(fg),b=luminance(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);ok(ratio>=4.5,name+' meets 4.5:1 text contrast');report.contrast.push({name,fg,bg,ratio:+ratio.toFixed(2)})}
 for(const[width,height]of [[1440,1000],[393,852],[320,640],[768,1024]]){
  const b=await browser(base,width,height);
@@ -28,7 +28,7 @@ for(const[width,height]of [[1440,1000],[393,852],[320,640],[768,1024]]){
   ok(Math.abs(home.aspect-1.6)<.03,'Recent cover preserves the complete 16:10 composition at '+width);
   ok(home.install.name==='Pasang aplikasi Dehayuk'&&!home.install.text,'Install is icon-only and has an accessible name at '+width);
   ok(home.install.width===44&&home.install.height===44,'Install has a compact 44px touch target at '+width);
-  ok(home.install.color==='rgb(40, 32, 14)'&&home.install.background.includes('rgb(237, 206, 131)'),'Actual primary control uses tested gold material at '+width);
+  ok(home.install.color==='rgb(6, 72, 61)'&&home.install.background.includes('rgb(237, 206, 131)'),'Actual primary control uses tested jade ink on the unchanged gold material at '+width);
   ok(home.gold==='#edce83'&&home.bg==='#041b1c','Emerald/champagne tokens are active at '+width);
   ok(home.recent.join(',')==='taman-carita,susun-kata,blok-ledak','Existing recent-game storage format is preserved at '+width);
   await capture('recent');await b.evaluate(`scrollTo({top:0,behavior:'instant'})`);await wait(100);await capture('home',true);

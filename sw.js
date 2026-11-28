@@ -9,7 +9,7 @@ const WITHDRAWN_PAGE="<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><
 // - Tombol "Simpan semua game" di halaman Main Offline menyimpan semua game sekaligus.
 // - Saat online, halaman selalu diambil yang terbaru; simpanan hanya dipakai bila jaringan gagal.
 // Naikkan VERSI bila daftar KERANGKA berubah. Simpanan lama dihapus otomatis.
-const VERSI = "dehayuk-v7";
+const VERSI = "dehayuk-v8";
 const KERANGKA = [
   "/", "/katalog.js", "/manifest.webmanifest",
   "/pwa.css", "/pwa.js",
@@ -17,6 +17,7 @@ const KERANGKA = [
   "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1",
   "/portal-experience.css?v=20261128-1",
   "/portal-theme.css?v=emerald-gold-20261128",
+  "/kit/v2/lettering.css?v=jade-gold-20261128", "/kit/v2/lettering.js?v=jade-gold-20261128",
   "/taman-carita/dehayuk-bridge.js?v=20261128-1",
   "/oyen-nyebrang/gambar.js?v=experience-20261128", "/jatuh-buah/preferensi.js?v=experience-20261128",
   "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2",

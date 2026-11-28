@@ -1,7 +1,7 @@
 /* Node >=22, an existing debug browser, and an existing local preview. No browser-global close. */
 export const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 export async function browser(url='about:blank',width=393,height=852){
- const info=await fetch(process.env.CANVAS_DEBUG_URL||'http://127.0.0.1:9224/json/version').then(r=>r.json()),ws=new WebSocket(info.webSocketDebuggerUrl),pending=new Map(),errors=[];let serial=0,session;
+ const info=await fetch(process.env.CANVAS_DEBUG_URL||'http://127.0.0.1:'+(process.env.DEHAYUK_CDP_PORT||9224)+'/json/version').then(r=>r.json()),ws=new WebSocket(info.webSocketDebuggerUrl),pending=new Map(),errors=[];let serial=0,session;
  const call=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++serial,timer=setTimeout(()=>{pending.delete(id);reject(Error(method+' timed out'));},20000);pending.set(id,{resolve:value=>{clearTimeout(timer);resolve(value);},reject:error=>{clearTimeout(timer);reject(error);}});ws.send(JSON.stringify({id,method,params,...(sessionId?{sessionId}:{})}));});
  ws.onmessage=({data})=>{const m=JSON.parse(data);if(pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);};
  await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});

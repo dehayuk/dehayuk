@@ -19,5 +19,6 @@ const ok=(v,m)=>{assert(v,m);checks++;console.log('PASS '+m);};
  let intercepted=false;listeners.fetch({request:{method:'GET',url:origin+'/.netlify/functions/ludo-online'},respondWith:()=>intercepted=true});ok(!intercepted,'Online endpoint never receives a stale cached HTML response');
  for(const url of ['/kit/v2/experience.css?v=20261128-1','/kit/v2/experience.js?v=20261128-1','/portal-experience.css?v=20261128-1','/taman-carita/dehayuk-bridge.js?v=20261128-1','/oyen-nyebrang/gambar.js?v=experience-20261128','/ikon/ikon-192-20261128.png','/ikon/favicon-32-20261128.png'])ok(!!await cache(version).match(url),'New offline dependency is precached: '+url);
  ok(!!await cache(version).match('/portal-theme.css?v=emerald-gold-20261128'),'Emerald/gold theme is available offline');
+ for(const url of ['/kit/v2/lettering.css?v=jade-gold-20261128','/kit/v2/lettering.js?v=jade-gold-20261128'])ok(!!await cache(version).match(url),'Jade/gold lettering is available offline: '+url);
  console.log('TOTAL '+checks+' PASS');
 })().catch(e=>{console.error(e);process.exitCode=1;});

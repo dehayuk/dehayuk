@@ -11,6 +11,9 @@ async function browser(url,width=1440,height=1000){
  const c=(method,params={})=>call(method,params,session);
  const evaluate=async expression=>{const result=await c('Runtime.evaluate',{expression:`(()=>eval(${JSON.stringify(expression)}))()`,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));return result.result.value};
  for(const domain of ['Page','Runtime','Network'])await c(domain+'.enable');
+ // Disposable background targets still need independent keyboard focus for
+ // native dialog Escape/Tab tests; never focus the owner's actual browser tab.
+ await c('Emulation.setFocusEmulationEnabled',{enabled:true});
  await c('Network.setBypassServiceWorker',{bypass:true});await c('Network.setCacheDisabled',{cacheDisabled:true});
  await c('Network.setBlockedURLs',{urls:['*://*/.netlify/*','*://*/api/*','*://*.googleapis.com/*','*://*.firebaseio.com/*','*://*.firebasedatabase.app/*']});
  const viewport=async(w,h=900)=>{await c('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:w<768});await c('Emulation.setTouchEmulationEnabled',{enabled:w<768,maxTouchPoints:1})};

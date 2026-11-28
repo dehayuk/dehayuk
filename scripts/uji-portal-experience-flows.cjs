@@ -23,7 +23,13 @@ ok(await value(`JSON.parse(localStorage.getItem('dehayuk.simpan')).includes('lud
 ok(await value(`[...document.querySelectorAll('[data-save]')].every(e=>e.getAttribute('aria-pressed')==='true')`),'Favorite buttons agree');
 await value(`Object.defineProperty(navigator,'share',{value:undefined,configurable:true});Object.defineProperty(navigator,'clipboard',{value:{writeText:async u=>{window.testShared=u}},configurable:true});document.querySelector('#player [data-share]').click()`);await wait(100);
 ok(await value(`window.testShared==='${base}/main/ludo/'`),'Share uses the actual game permalink');
-await value(`document.getElementById('pHelp').click()`);await wait(400);
+// Exercise the native dialog with a real click/user activation, not an eval-only
+// click that Chrome may intentionally exclude from its Escape close watcher.
+await value(`document.getElementById('pHelp').scrollIntoView({block:'center',behavior:'instant'})`);
+await b.c('Page.bringToFront');
+const helpPoint=await value(`(()=>{let r=document.getElementById('pHelp').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+await b.c('Input.dispatchMouseEvent',{type:'mousePressed',...helpPoint,button:'left',clickCount:1});
+await b.c('Input.dispatchMouseEvent',{type:'mouseReleased',...helpPoint,button:'left',clickCount:1});await wait(400);
 ok(await value(`document.getElementById('playerHelp').open && document.querySelector('#playerHelpBody ol')?.children.length>=3`),'Help contains real instructions');
 await b.c('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await b.c('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await wait(100);
 ok(await value(`!document.getElementById('playerHelp').open && document.activeElement.id==='pHelp'`),'Escape closes help and restores focus');

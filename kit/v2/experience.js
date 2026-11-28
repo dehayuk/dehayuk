@@ -54,3 +54,5 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
   window.DehayukExperience={version:2,sync:schedule};
 })();
+// Independent, presentation-only adapter. Existing modal/input behavior above is untouched.
+{const ink=document.createElement('script');ink.src='/kit/v2/lettering.js?v=jade-gold-20261128';ink.defer=true;document.head.append(ink);}

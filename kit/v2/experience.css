@@ -1,3 +1,4 @@
+@import url('/kit/v2/lettering.css?v=jade-gold-20261128');
 /* Opt-in interaction layer. Kit v1, game rules and saved progress remain unchanged. */
 .dh-experience{--dh-focus:#1769ca;--dh-space:12px;-webkit-text-size-adjust:100%}
 .dh-experience :is(button,a,input,select,textarea){touch-action:manipulation}

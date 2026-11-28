@@ -1,0 +1,102 @@
+/* Jade & gold INK only. Do not put container/page/surface backgrounds here.
+   The sole background-image below is clipped to letter shapes, not their box. */
+html.dh-portal-ink :is(.logo-word,.logo-word span,.discovery-intro h1>span,
+  .sec-head h2,.page-title,.hero-text b,.cat b,.player-title>span,
+  .ginfo h1,.pwa-sheet-title h2,.player-help-head h2,.privacy-page h1,.privacy-page h2) {
+  color:#91ecd0;
+  -webkit-text-stroke:.55px #e7c477;
+  paint-order:stroke fill;
+  text-shadow:none;
+  filter:drop-shadow(0 1px 0 #987333) drop-shadow(0 2px 1px #002d2680);
+}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  html.dh-portal-ink :is(.logo-word,.logo-word span,.discovery-intro h1>span,
+    .sec-head h2,.page-title,.hero-text b,.cat b,.player-title>span,
+    .ginfo h1,.pwa-sheet-title h2,.player-help-head h2,.privacy-page h1,.privacy-page h2) {
+    background-image:linear-gradient(170deg,#e4fff3 0%,#83efd0 24%,#35b996 52%,#b9ffe1 68%,#55ceaa 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+}
+/* No heavy outlines on small navigation labels, metadata or body copy. */
+html.dh-portal-ink :is(.card .name,.eyebrow,.intro-library b,.nav a[aria-current=page] .lbl,
+.side a[aria-current=page] .lbl) {
+  color:#b3f1d8;
+  text-shadow:0 1px 0 #7e622955;
+}
+html.dh-portal-ink :is(.off-hint .go,.back-link,.facts a,.facts dd a,.crumbs a) { color:#a2e8cb }
+html.dh-portal-ink .chip:not([aria-pressed=true]):not(:first-child) { color:#d3f3e6 }
+/* Existing gold button surfaces remain exactly as published. Only ink changes. */
+html.dh-portal-ink :is(.install,.btn-play,.btn-cta,.back-to-game,.pwa-primary,.pwa-update button,
+.discovery-cats .chip:first-child,.chip[aria-pressed=true]) {
+  color:#06483d;
+  text-shadow:0 1px 0 #fff7d855;
+}
+html.dh-portal-ink :is(.chip[aria-pressed=true]:hover,.discovery-cats .chip:first-child:hover) { color:#06483d }
+
+svg.dh-metal-icon { color:#73e3c0 }
+svg.dh-metal-icon .dh-icon-rim {
+  fill:none!important;
+  stroke:#e7c477!important;
+  stroke:url(#dh-gold-ink)!important;
+  pointer-events:none;
+}
+svg.dh-metal-icon .dh-icon-stroke {
+  stroke:#3dba98!important;
+  stroke:url(#dh-jade-ink)!important;
+}
+svg.dh-metal-icon .dh-icon-fill {
+  fill:#3dba98!important;
+  fill:url(#dh-jade-ink)!important;
+}
+:is(.install,.chip[aria-pressed=true],.discovery-cats .chip:first-child) svg.dh-metal-icon .dh-icon-stroke {
+  stroke:#075446!important;stroke:url(#dh-jade-dark-ink)!important;
+}
+:is(.install,.chip[aria-pressed=true],.discovery-cats .chip:first-child) svg.dh-metal-icon .dh-icon-fill {
+  fill:#075446!important;fill:url(#dh-jade-dark-ink)!important;
+}
+.dh-experience svg.dh-metal-icon .dh-icon-stroke { stroke:url(#dh-jade-dark-ink)!important }
+.dh-experience svg.dh-metal-icon .dh-icon-fill { fill:url(#dh-jade-dark-ink)!important }
+/* A fixed, zero-sized definition sheet never participates in page layout. */
+.dh-ink-defs { position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none }
+
+/* The opt-in game UI gets the same material on menu lettering/icons only.
+   Player colors, board cells, dice pips, safe markers and feedback stay intact. */
+.dh-experience .dh-letter-title .dh-letter-ink {
+  color:#91ecd0!important;
+  -webkit-text-stroke:1px #edcc83!important;
+  paint-order:stroke fill;
+  text-shadow:none!important;
+  filter:drop-shadow(1px 0 0 #063c34) drop-shadow(-1px 0 0 #063c34) drop-shadow(0 2px 0 #063c34);
+  background-image:linear-gradient(170deg,#e4fff3,#69dcb9 38%,#24a47f 55%,#b9ffe1 72%,#55ceaa);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.dh-experience .dh-menu-icon:not(:has(svg)) {
+  color:#06483d!important;
+  text-shadow:0 1px 0 #ffe6a0!important;
+}
+html body.dh-experience [data-dh-main] { color:#06483d!important }
+.dh-experience .dh-svg-letter-ink {
+  fill:#69dcb9!important;fill:url(#dh-letter-jade)!important;
+  stroke:#edcc83!important;stroke-width:2.2px!important;
+  paint-order:stroke fill;
+  filter:drop-shadow(1px 1px 0 #063c34);
+}
+@media(forced-colors:active) {
+  html.dh-portal-ink :is(.dh-letter-title,.dh-letter-ink,.logo-word,.logo-word span,
+    .discovery-intro h1>span,.sec-head h2,.page-title,.hero-text b,.cat b,
+    .player-title>span,.ginfo h1,.pwa-sheet-title h2,.player-help-head h2,
+    .privacy-page h1,.privacy-page h2),
+  .dh-experience .dh-letter-title .dh-letter-ink {
+    background-image:none;
+    -webkit-text-fill-color:CanvasText!important;
+    -webkit-text-stroke:0!important;
+    color:CanvasText!important;text-shadow:none!important;filter:none!important;
+  }
+  svg.dh-metal-icon .dh-icon-rim { display:none }
+  svg.dh-metal-icon .dh-icon-stroke { stroke:ButtonText!important }
+  svg.dh-metal-icon .dh-icon-fill { fill:ButtonText!important }
+  .dh-experience .dh-svg-letter-ink { fill:CanvasText!important;stroke:none!important;filter:none!important }
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="dh-portal-ink">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#062323">
@@ -393,6 +393,8 @@
 </style>
 <link rel="stylesheet" href="/portal-experience.css?v=20261128-1">
 <link rel="stylesheet" href="/portal-theme.css?v=emerald-gold-20261128">
+<link rel="stylesheet" href="/kit/v2/lettering.css?v=jade-gold-20261128">
+<script defer src="/kit/v2/lettering.js?v=jade-gold-20261128"></script>
 
 <a class="skip" href="#konten">Langsung ke konten</a>
 <header class="top">
@@ -1131,7 +1133,7 @@
   var inApp = root.classList.contains("in-app") || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   if (inApp || !/^https?:$/.test(location.protocol)) return;
   var GAMES = ((window.DEHAYUK && window.DEHAYUK.game) || []).filter(function(g){return ['nusa-properti','ular-tangga','warung-rasa'].indexOf(g.slug)<0;});
-  var VERSI = "dehayuk-v7";
+  var VERSI = "dehayuk-v8";
   var hasSW = "serviceWorker" in navigator && "caches" in window;
 
   function toast(msg) {
@@ -1196,6 +1198,7 @@
     savingOffline = true; btn.disabled = true; btn.textContent = "Menyimpan…";
     var failures = [];
     var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/portal-theme.css?v=emerald-gold-20261128", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
+      .concat(["/kit/v2/lettering.css?v=jade-gold-20261128", "/kit/v2/lettering.js?v=jade-gold-20261128"])
       .concat(GAMES.filter(function(g){return g.offline !== false;}).reduce(function (acc, g) { return acc.concat(filesOf(g)); }, []));
     // Disimpan langsung dari halaman, agar tidak bergantung pada service worker yang baru saja dipasang.
     caches.open(VERSI).then(function (c) {
