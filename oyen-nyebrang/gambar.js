@@ -326,4 +326,3 @@ function drawTrain(g, x0, x1, yb, u, dir) { // kereta komuter umum: badan krem, 
     if (front) { g.fillStyle = GLASS; rr(g, dir > 0 ? cx + car - u * .5 : cx + u * .18, yc - dp / 2 - h + u * .08, u * .32, dp - u * .16, u * .08); g.fill(); g.fillStyle = "#fff6a0"; g.beginPath(); g.arc(dir > 0 ? cx + car - u * .1 : cx + u * .1, ys + h * .4, u * .07, 0, TAU); g.fill(); }
   }
 }
-

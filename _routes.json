@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "include": [
+    "/nusa-properti", "/nusa-properti/*", "/main/nusa-properti", "/main/nusa-properti/*", "/info/nusa-properti.json", "/kartu/nusa-properti*",
+    "/ular-tangga", "/ular-tangga/*", "/main/ular-tangga", "/main/ular-tangga/*", "/info/ular-tangga.json", "/kartu/ular-tangga*",
+    "/warung-rasa", "/warung-rasa/*", "/main/warung-rasa", "/main/warung-rasa/*", "/info/warung-rasa.json", "/kartu/warung-rasa*",
+    "/studio/v2/assets/tycoon-*"
+  ],
+  "exclude": []
+}

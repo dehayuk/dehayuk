@@ -2,7 +2,7 @@
   "release": "experience-20261128",
   "baseCommit": "e09d330ad9ec641f9f3d1d88f2c4f5ead6988f54",
   "stage": "owner-review-preview",
-  "scope": ["portal discovery and player", "15 active game interfaces", "actual garden vector art", "touch and keyboard input", "modal accessibility", "cache upgrade safety"],
+  "scope": ["portal discovery and player", "15 active game interfaces", "actual garden vector art", "touch and keyboard input", "modal accessibility", "cache upgrade safety", "Cloudflare-only withdrawn-route guard", "first-install PWA reload fix"],
   "preserved": ["game engine rules", "existing game slugs and records", "kit v1 compatibility", "withdrawn game blocks", "production main branch"],
   "verified": {
     "catalogCoreSelfTests": 15,
@@ -14,6 +14,7 @@
     "portalFlowAssertions": 29,
     "portalAccessibleViews": 21,
     "offlineUpgradeAssertions": 13,
+    "withdrawalRoutingAndPwaLifecycleAssertions": 24,
     "irisTouchSwipe": "natural fruit cut by trusted touch events; score20,4split pieces",
     "browser": "isolated Chromium contexts; external account/score/report writes blocked"
   },

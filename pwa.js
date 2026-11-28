@@ -11,6 +11,7 @@
   var update=document.getElementById("pwaUpdate");
   var updateButton=document.getElementById("pwaUpdateNow");
   var refreshing=false;
+  var controlledAtStart=!!navigator.serviceWorker?.controller;
 
   function standalone(){
     return matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
@@ -82,6 +83,8 @@
       }).catch(function(){});
     });
     navigator.serviceWorker.addEventListener("controllerchange",function(){
+      // First installation can claim the page without reloading a just-started game.
+      if(!controlledAtStart){controlledAtStart=true;return;}
       if(refreshing)return;refreshing=true;location.reload();
     });
   }
