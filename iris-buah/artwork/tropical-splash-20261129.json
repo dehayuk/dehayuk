@@ -1,0 +1,31 @@
+{
+  "revision": "tropical-splash-20261129",
+  "source": {
+    "width": 1581,
+    "height": 995
+  },
+  "sourceSha256": "3962b9a6e27384c3727dfd0394cb75e2c7d338825a49d2431d77103f48614f7a",
+  "crop": {
+    "insetX": 32,
+    "insetY": 50,
+    "fit": "stretch"
+  },
+  "cover": {
+    "quality": 0.74,
+    "width": 1280,
+    "height": 800,
+    "bytes": 244360
+  },
+  "card": {
+    "quality": 0.72,
+    "width": 480,
+    "height": 300,
+    "bytes": 48668
+  },
+  "share": {
+    "quality": 0.78,
+    "width": 1200,
+    "height": 630,
+    "bytes": 215318
+  }
+}

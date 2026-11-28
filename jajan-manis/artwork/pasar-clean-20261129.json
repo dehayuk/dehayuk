@@ -1,0 +1,31 @@
+{
+  "revision": "pasar-clean-20261129",
+  "source": {
+    "width": 1583,
+    "height": 993
+  },
+  "sourceSha256": "802f5bfbd0320100f89c98c796fbdd141c9f9c2d270d6d52cea784217d7646b8",
+  "crop": {
+    "insetX": 65,
+    "insetY": 75,
+    "fit": "stretch"
+  },
+  "cover": {
+    "quality": 0.76,
+    "width": 1280,
+    "height": 800,
+    "bytes": 243013
+  },
+  "card": {
+    "quality": 0.74,
+    "width": 480,
+    "height": 300,
+    "bytes": 48302
+  },
+  "share": {
+    "quality": 0.8,
+    "width": 1200,
+    "height": 630,
+    "bytes": 218611
+  }
+}

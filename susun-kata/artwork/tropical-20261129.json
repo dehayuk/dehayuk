@@ -1,0 +1,31 @@
+{
+  "revision": "tropical-20261129",
+  "source": {
+    "width": 1580,
+    "height": 995
+  },
+  "sourceSha256": "548f7e015c677d37c365981d0a6083e7d693f4cbaaac6a7b7d6058cd93b0f2d2",
+  "crop": {
+    "insetX": 0,
+    "insetY": 0,
+    "fit": "crop"
+  },
+  "cover": {
+    "quality": 0.72,
+    "width": 1280,
+    "height": 800,
+    "bytes": 235205
+  },
+  "card": {
+    "quality": 0.72,
+    "width": 480,
+    "height": 300,
+    "bytes": 48300
+  },
+  "share": {
+    "quality": 0.8,
+    "width": 1200,
+    "height": 630,
+    "bytes": 221507
+  }
+}
