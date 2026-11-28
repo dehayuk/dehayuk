@@ -9,14 +9,16 @@ const WITHDRAWN_PAGE="<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><
 // - Tombol "Simpan semua game" di halaman Main Offline menyimpan semua game sekaligus.
 // - Saat online, halaman selalu diambil yang terbaru; simpanan hanya dipakai bila jaringan gagal.
 // Naikkan VERSI bila daftar KERANGKA berubah. Simpanan lama dihapus otomatis.
-const VERSI = "dehayuk-v8";
+const VERSI = "dehayuk-v9";
 const KERANGKA = [
   "/", "/katalog.js", "/manifest.webmanifest",
   "/pwa.css", "/pwa.js",
   "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css",
   "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1",
   "/portal-experience.css?v=20261128-1",
-  "/portal-theme.css?v=emerald-gold-20261128",
+  "/portal-theme.css?v=coffee-20261128",
+  "/kit/v2/brand.css?v=coffee-20261128", "/kit/v2/brand.js?v=coffee-20261128",
+  "/ikon/ikon-192-coffee-20261128.png", "/ikon/ikon-512-coffee-20261128.png", "/ikon/ikon-maskable-192-coffee-20261128.png", "/ikon/ikon-maskable-512-coffee-20261128.png", "/ikon/favicon-32-coffee-20261128.png", "/ikon/apple-touch-icon-coffee-20261128.png",
   "/kit/v2/lettering.css?v=jade-gold-20261128", "/kit/v2/lettering.js?v=jade-gold-20261128",
   "/taman-carita/dehayuk-bridge.js?v=20261128-1",
   "/oyen-nyebrang/gambar.js?v=experience-20261128", "/jatuh-buah/preferensi.js?v=experience-20261128",

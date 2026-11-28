@@ -2,7 +2,7 @@
 <html lang="id" class="dh-portal-ink">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#062323">
+<meta name="theme-color" content="#080a0c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Dehayuk</title>
@@ -14,13 +14,13 @@
 <meta property="og:title" content="Dehayuk: game ringan buatan Indonesia">
 <meta property="og:description" content="Langsung main di browser HP atau komputer, gratis dan tanpa unduh. Ada juga app Android.">
 <meta property="og:url" content="https://dehayuk.online/">
-<meta property="og:image" content="https://dehayuk.online/og.png">
+<meta property="og:image" content="https://dehayuk.online/og-coffee-20261128.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="/manifest.webmanifest?v=20261128-1">
-<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-20261128.png">
-<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-20261128.png">
+<link rel="manifest" href="/manifest.webmanifest?v=coffee-20261128">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dehayuk">
 <link rel="stylesheet" href="/font/font.css">
@@ -392,14 +392,15 @@
 }
 </style>
 <link rel="stylesheet" href="/portal-experience.css?v=20261128-1">
-<link rel="stylesheet" href="/portal-theme.css?v=emerald-gold-20261128">
+<link rel="stylesheet" href="/portal-theme.css?v=coffee-20261128">
+<link rel="stylesheet" href="/kit/v2/brand.css?v=coffee-20261128">
 <link rel="stylesheet" href="/kit/v2/lettering.css?v=jade-gold-20261128">
 <script defer src="/kit/v2/lettering.js?v=jade-gold-20261128"></script>
 
 <a class="skip" href="#konten">Langsung ke konten</a>
 <header class="top">
   <a class="logo" href="#" aria-label="Dehayuk, beranda">
-    <span class="logo-mark" aria-hidden="true"><img src="/ikon/ikon-192-20261128.png" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block"></span>
+    <span class="logo-mark" aria-hidden="true"><img src="/ikon/ikon-192-coffee-20261128.png" alt="" width="40" height="40" style="width:100%;height:100%;object-fit:contain;display:block"></span>
     <span class="logo-word">Deha<span>yuk</span></span>
   </a>
   <form class="search" role="search" id="topSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="topQ" type="search" placeholder="Cari game" autocomplete="off" aria-label="Cari game"><kbd aria-hidden="true">/</kbd></form>
@@ -532,7 +533,7 @@
   <dialog class="pwa-dialog" id="pwaInstall" aria-labelledby="pwaInstallTitle">
     <div class="pwa-sheet">
       <div class="pwa-sheet-head">
-        <img class="pwa-sheet-icon" src="/ikon/ikon-192-20261128.png" alt="">
+        <img class="pwa-sheet-icon" src="/ikon/ikon-192-coffee-20261128.png" alt="">
         <div class="pwa-sheet-title"><small>Aplikasi web Dehayuk</small><h2 id="pwaInstallTitle">Pasang di HP</h2></div>
         <button class="pwa-x" type="button" data-pwa-close aria-label="Tutup">×</button>
       </div>
@@ -867,14 +868,16 @@
     {
       stage.setAttribute('aria-busy', 'true');
       var loading = document.createElement('div'); loading.className = 'player-loading'; loading.setAttribute('role', 'status');
-      loading.innerHTML = '<span class="loading-orbit" aria-hidden="true"></span><b>Menyiapkan ' + esc(g.nama) + '</b><span>Game akan terbuka di sini.</span>';
+      loading.innerHTML = '<span class="dh-loading-mark" aria-hidden="true"><img src="/ikon/ikon-512-coffee-20261128.png" alt="" width="512" height="512"></span><b>Menyiapkan ' + esc(g.nama) + '</b><span>Game akan terbuka di sini.</span>';
       stage.appendChild(loading);
       var f = document.createElement("iframe");
       f.src = gameUrl(g)+(g.slug === "jatuh-buah" ? "?v=20261026-v8" : g.slug === "nusa-properti" ? "?v=nusantara32-20261023-v9" : ""); f.title = g.nama + " (Esc untuk keluar layar penuh)"; f.allow = "fullscreen; autoplay"; f.setAttribute("allowfullscreen", "");
       // Tombol kembali milik game disembunyikan; bilah portal sudah ada di atasnya.
       f.addEventListener("load", function () {
         if (current !== g.slug || !f.isConnected) return;
-        try {if (!f.contentDocument || !f.contentDocument.body || !/^https?:/.test(f.contentDocument.URL) || f.contentDocument.getElementById('vHome')) {showSlow();return;}} catch(e) {showSlow();return;}
+        // A CDN/server error page may also fire load. Require actual game markup,
+        // not just a non-empty HTTP document, before removing the loading screen.
+        try {var gd=f.contentDocument;if (!gd || !gd.body || !/^https?:/.test(gd.URL) || gd.getElementById('vHome') || !(gd.querySelector('[data-dh-menu]') || g.slug==='taman-carita' && gd.querySelector('canvas#world'))) {showSlow();return;}} catch(e) {showSlow();return;}
         clearTimeout(frameTimer); stage.removeAttribute('aria-busy'); if (loading.isConnected) loading.remove();
         try { var st = f.contentDocument.createElement("style"); st.textContent = 'a[href="/"]{visibility:hidden!important}'; f.contentDocument.head.appendChild(st); } catch (e) {}
       });
@@ -1133,7 +1136,7 @@
   var inApp = root.classList.contains("in-app") || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   if (inApp || !/^https?:$/.test(location.protocol)) return;
   var GAMES = ((window.DEHAYUK && window.DEHAYUK.game) || []).filter(function(g){return ['nusa-properti','ular-tangga','warung-rasa'].indexOf(g.slug)<0;});
-  var VERSI = "dehayuk-v8";
+  var VERSI = "dehayuk-v9";
   var hasSW = "serviceWorker" in navigator && "caches" in window;
 
   function toast(msg) {
@@ -1197,7 +1200,8 @@
     if (!navigator.onLine) { toast("Sambungkan internet dulu untuk menyimpan game."); return; }
     savingOffline = true; btn.disabled = true; btn.textContent = "Menyimpan…";
     var failures = [];
-    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/portal-theme.css?v=emerald-gold-20261128", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
+    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/portal-theme.css?v=coffee-20261128", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
+      .concat(["/manifest.webmanifest", "/kit/v2/brand.css?v=coffee-20261128", "/kit/v2/brand.js?v=coffee-20261128", "/ikon/ikon-192-coffee-20261128.png", "/ikon/ikon-512-coffee-20261128.png", "/ikon/ikon-maskable-192-coffee-20261128.png", "/ikon/ikon-maskable-512-coffee-20261128.png", "/ikon/favicon-32-coffee-20261128.png", "/ikon/apple-touch-icon-coffee-20261128.png"])
       .concat(["/kit/v2/lettering.css?v=jade-gold-20261128", "/kit/v2/lettering.js?v=jade-gold-20261128"])
       .concat(GAMES.filter(function(g){return g.offline !== false;}).reduce(function (acc, g) { return acc.concat(filesOf(g)); }, []));
     // Disimpan langsung dari halaman, agar tidak bergantung pada service worker yang baru saja dipasang.

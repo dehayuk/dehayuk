@@ -18,7 +18,8 @@ const ok=(v,m)=>{assert(v,m);checks++;console.log('PASS '+m);};
  for(const slug of ['nusa-properti','ular-tangga','warung-rasa']){let response;listeners.fetch({request:{method:'GET',url:origin+'/'+slug+'/',mode:'navigate'},respondWith:p=>response=p});ok((await response).status===410,slug+' remains blocked while offline');}
  let intercepted=false;listeners.fetch({request:{method:'GET',url:origin+'/.netlify/functions/ludo-online'},respondWith:()=>intercepted=true});ok(!intercepted,'Online endpoint never receives a stale cached HTML response');
  for(const url of ['/kit/v2/experience.css?v=20261128-1','/kit/v2/experience.js?v=20261128-1','/portal-experience.css?v=20261128-1','/taman-carita/dehayuk-bridge.js?v=20261128-1','/oyen-nyebrang/gambar.js?v=experience-20261128','/ikon/ikon-192-20261128.png','/ikon/favicon-32-20261128.png'])ok(!!await cache(version).match(url),'New offline dependency is precached: '+url);
- ok(!!await cache(version).match('/portal-theme.css?v=emerald-gold-20261128'),'Emerald/gold theme is available offline');
+ ok(!!await cache(version).match('/portal-theme.css?v=coffee-20261128'),'Black/gold theme is available offline');
  for(const url of ['/kit/v2/lettering.css?v=jade-gold-20261128','/kit/v2/lettering.js?v=jade-gold-20261128'])ok(!!await cache(version).match(url),'Jade/gold lettering is available offline: '+url);
+ for(const url of ['/kit/v2/brand.css?v=coffee-20261128','/kit/v2/brand.js?v=coffee-20261128',...['ikon-192','ikon-512','ikon-maskable-192','ikon-maskable-512','favicon-32','apple-touch-icon'].map(n=>'/ikon/'+n+'-coffee-20261128.png')])ok(!!await cache(version).match(url),'New coffee identity is available offline: '+url);
  console.log('TOTAL '+checks+' PASS');
 })().catch(e=>{console.error(e);process.exitCode=1;});

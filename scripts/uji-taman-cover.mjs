@@ -19,9 +19,9 @@ for(const p of ['kartu/taman-carita-kebun-3d-20261128.webp','taman-carita/sampul
   const same=/\.(?:js|webmanifest)$/.test(p)?base.toString().replace(/\r\n/g,'\n')===current.toString().replace(/\r\n/g,'\n'):hash(base)===hash(current);
   ok(same,'Previous edition or protected runtime unchanged: '+p);
 }
-// Portal chrome may change its two colors, never the PWA identity/icon setup.
+// Owner-authorized logo/icon and chrome changes must never change PWA identity or shortcuts.
 const manifest=JSON.parse(read('manifest.webmanifest'));
 const previousManifest=JSON.parse(execFileSync('git',['show','d0e2bf8:manifest.webmanifest'],{cwd:root}));
-for(const m of [manifest,previousManifest]){delete m.theme_color;delete m.background_color;}
+for(const m of [manifest,previousManifest]){delete m.theme_color;delete m.background_color;delete m.icons;delete m.screenshots;}
 assert.deepEqual(manifest,previousManifest);checks++;
 console.log(JSON.stringify({checks,cover:jpegSize(read('taman-carita/sampul.jpg')),card:{...size,bytes:card.length},status:'passed'},null,2));

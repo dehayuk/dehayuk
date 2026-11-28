@@ -17,11 +17,11 @@
 <meta property="og:image:alt" content="Tumpuk Lapis — Dehayuk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dehayuk.online/tumpuk-lapis/bagikan-n1.jpg">
-<link rel="icon" type="image/png" href="/tumpuk-lapis/ikon-n1.png">
-<link rel="apple-touch-icon" href="/tumpuk-lapis/ikon-n1.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
 <!-- dehayuk:media:end -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#6fc8ff">
+<meta name="theme-color" content="#080a0c">
 <title>Tumpuk Lapis</title>
 
 
@@ -206,14 +206,21 @@ canvas{display:block}
 #uji{position:fixed;left:4px;top:4px;right:4px;bottom:4px;overflow:auto;z-index:99;background:rgba(0,0,0,.86);color:#fff;font:12px/1.35 monospace;padding:8px;white-space:pre-wrap;border-radius:8px}
 </style>
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/studio/v2/assets/lapis.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="lapis" data-game="tumpuk-lapis"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/studio/v2/assets/lapis.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="lapis" data-game="tumpuk-lapis"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1">
+<!-- Dehayuk shared brand; game artwork and rules remain separate. -->
+<link rel="stylesheet" href="/kit/v2/brand.css?v=coffee-20261128">
+<script src="/kit/v2/brand.js?v=coffee-20261128" defer onerror="window.addEventListener('load',function(){var e=document.getElementById('dhGameBoot');if(e)e.remove();},{once:true})"></script>
+</head>
 <body>
+<div class="dh-game-boot" id="dhGameBoot" role="status"><span class="dh-loading-mark" aria-hidden="true"><img src="/ikon/ikon-512-coffee-20261128.png" alt="" width="512" height="512"></span><p>Menyiapkan permainan…</p><a class="dh-boot-exit" href="/">Kembali ke Dehayuk</a></div>
+<noscript><style>.dh-game-boot{display:none!important}</style></noscript>
+
 <canvas id="cv" role="img" aria-label="Menara kue lapis"></canvas>
 <div id="sr" class="vhid" aria-live="polite"></div>
 <div id="probe"></div>
 <div id="col">
   <section id="sTitle" class="scr">
-    <a href="/" class="dk-btn dk-yellow dk-circle home" aria-label="Beranda"><svg viewBox="0 0 24 24"><path fill="#4a1d2e" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></a>
+    <a href="/" class="dk-btn dk-yellow dk-circle home dh-brand-home" aria-label="Kembali ke beranda Dehayuk" title="Beranda Dehayuk"><img src="/ikon/ikon-192-coffee-20261128.png" alt="" width="36" height="36"></a>
     <div class="pill chip dk-ol" id="tProg"><svg viewBox="0 0 24 24"><path fill="#ffd23a" stroke="#4a1d2e" stroke-width="2" stroke-linejoin="round" d="M12 2.8l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.7l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z"/></svg><span id="tLv">Lv 1</span><span class="strk" id="tStrk" hidden><svg viewBox="0 0 24 24"><path fill="#ff8a1a" stroke="#4a1d2e" stroke-width="2" stroke-linejoin="round" d="M12 2.5c1.2 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.8 1.4-4.4 2.8-5.4-.1 2.1.8 3.2 2 3.4-.7-3.2.2-6.4.7-9z"/><path fill="#ffe36a" d="M12 12.5c.9 1.5 2.3 2.3 2.3 4a2.3 2.3 0 0 1-4.6 0c0-1.2.9-2.1 2.3-4z"/></svg><span id="tStrkN">1 hari</span></span></div>
     <div class="pill best dk-ol" id="tBest"><svg viewBox="0 0 24 24"><path fill="#ffd23a" stroke="#4a1d2e" stroke-width="2" stroke-linejoin="round" d="M3 18h18l1-11-6 4-4-7-4 7-6-4z"/></svg><span>0</span></div>
     <div id="logo"></div>

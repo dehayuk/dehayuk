@@ -1,15 +1,15 @@
-/* Dehayuk · Emerald & Champagne
+/* Dehayuk · Obsidian, Jade & Champagne
    Owner references inform the palette, not game artwork. This layer belongs to
    the portal only: no iframe/game engine, saved data or game asset is modified.
    Load after portal-experience.css so responsive geometry stays in that file. */
 :root {
   color-scheme:dark;
-  --bg:#041b1c;
-  --panel:#0b3031;
-  --panel-2:#123e3e;
-  --line:#3c6861;
+  --bg:#080a0c;
+  --panel:#111719;
+  --panel-2:#1b2325;
+  --line:#485451;
   --ink:#faf6e9;
-  --muted:#b6d0c7;
+  --muted:#bec8c4;
   --accent:#edce83;
   --accent-2:#fff0bb;
   --accent-ink:#28200e;
@@ -17,15 +17,13 @@
   --teal:#6ae0cd;
   --gold-edge:#bc9551;
   --gold-sheen:linear-gradient(145deg,#fff0bb 0%,#edce83 44%,#d5aa55 100%);
-  --surface-sheen:linear-gradient(125deg,#124747,#0b3031 75%);
-  --header:#062323;
+  --surface-sheen:linear-gradient(125deg,#1b2224,#111719 75%);
+  --header:#080a0c;
 }
 
 html,html.pwa-standalone { background:var(--header) }
 body {
-  background:
-    radial-gradient(ellipse at 90% 0,#10524f70,transparent 52rem),
-    radial-gradient(ellipse at 0 36rem,#1c54412c,transparent 42rem),var(--bg);
+  background:var(--bg);
   color:var(--ink);
 }
 ::selection { background:var(--accent);color:var(--accent-ink) }
@@ -33,7 +31,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   outline-color:var(--accent-2);
 }
 .top {
-  background:#062323f5;
+  background:#080a0cf5;
   border-bottom-color:#a58d4c55;
   box-shadow:0 1px 0 #0004;
 }
@@ -41,7 +39,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 .logo-word span { color:var(--accent) }
 .logo-mark { box-shadow:0 0 0 1px #edce8340,0 2px 12px #0003 }
 .search,.field {
-  background:#0c3032;
+  background:#171d20;
   border-color:var(--line);
   box-shadow:inset 0 1px 4px #0002;
 }
@@ -72,12 +70,12 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 .install:hover,.btn-cta:hover,.pwa-primary:hover { filter:brightness(1.07) }
 .install:active,.pwa-primary:active { box-shadow:inset 0 2px 4px #78551f55 }
 .nav {
-  background:#062323f5;
+  background:#080a0cf5;
   border-top-color:#a58d4c55;
 }
 .nav a,.side a { color:var(--muted) }
 .nav a[aria-current=page],.side a[aria-current=page] {
-  background:linear-gradient(135deg,#1b5350,#123a3a);
+  background:linear-gradient(135deg,#28332e,#1c2522);
   color:var(--accent-2);
   box-shadow:inset 0 0 0 1px #bb9d5c70;
 }
@@ -99,7 +97,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 .hero { border-color:#8d8150 }
 .hero-bar { background:var(--surface-sheen) }
 .chip,.pbtn,.more-btn,.arrows button {
-  background:#103a3b;
+  background:#1b2325;
   color:var(--ink);
   border-color:var(--line);
   box-shadow:inset 0 1px 0 #fff05c06;
@@ -116,15 +114,15 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 .chip i { background:var(--teal) }
 .pbtn[aria-pressed=true] {
   color:var(--accent-2);
-  background:#254c3f;
+  background:#29332a;
   border-color:var(--accent);
 }
 .card .thumb { border-color:#5e9a803d }
 .card:hover .thumb,.hero:hover .thumb { border-color:var(--accent) }
 .card .name { color:var(--ink) }
 .card small,.sec-note { color:var(--muted) }
-.hover-info { background:linear-gradient(0deg,#063b37fa,#063b37e8 60%,transparent) }
-.hover-info span { background:#194e48;color:var(--accent-2) }
+.hover-info { background:linear-gradient(0deg,#101716fa,#101716e8 60%,transparent) }
+.hover-info span { background:#28332e;color:var(--accent-2) }
 .badge { background:var(--new);color:#fff6df;border:1px solid #8bc7a5 }
 
 /* Recent games use the same release cover as the main catalog, not an old
@@ -134,18 +132,18 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 .rail.small .hover-info { display:none }
 .rail.small .name { white-space:normal;line-height:1.3 }
 .theme {
-  background:linear-gradient(110deg,#15564d66,#0b303133);
-  border:1px solid #3c686155;
+  background:linear-gradient(110deg,#28332e66,#11171933);
+  border:1px solid #48545155;
 }
-.theme-icon,.fill-icons i { background:#176355;color:var(--accent-2) }
+.theme-icon,.fill-icons i { background:#244337;color:var(--accent-2) }
 .theme-icon svg,.fill-icons svg { color:var(--accent-2) }
 .fill-in { background:var(--surface-sheen);border-color:var(--line) }
 .cat {
-  background:linear-gradient(135deg,#17594f,#0a3032);
-  border-color:#79956b;
+  background:linear-gradient(135deg,#222d28,#12191a);
+  border-color:#526355;
   color:var(--ink);
 }
-.cat:nth-child(2n) { background:linear-gradient(135deg,#185150,#0a3032) }
+.cat:nth-child(2n) { background:linear-gradient(135deg,#252d2a,#12191a) }
 .cat::before {
   background:radial-gradient(ellipse at 100% 0,#e6ca8030,transparent 65%);
   border-top:1px solid #ecd28c66;
@@ -159,7 +157,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 .off-list li em.ok { background:#175144;color:#b7f4d6 }
 .net-chip { background:#332b16;color:#ffdfa0;border-color:#bc9551 }
 .net-chip i { background:#edce83 }
-.skel i { background-image:linear-gradient(90deg,var(--panel-2),#29544d,var(--panel-2)) }
+.skel i { background-image:linear-gradient(90deg,var(--panel-2),#344039,var(--panel-2)) }
 footer a:hover { color:var(--accent-2) }
 .privacy-page {
   --ground:var(--bg);
@@ -178,28 +176,30 @@ footer a:hover { color:var(--accent-2) }
 .player-back { color:var(--muted) }
 .player-back:hover { color:var(--accent-2) }
 .pbar { background:var(--panel);border-top-color:var(--line) }
-.player-loading { background:#062323;color:var(--ink) }
+.player-loading { background:#080a0c;color:var(--ink) }
+.stage iframe { background:#080a0c }
+.logo-mark { overflow:visible }
 .player-loading>span:not(.loading-orbit) { color:var(--muted) }
 .loading-orbit { border-color:var(--line);border-top-color:var(--accent) }
-.fullscreen-exit,.fs-hint { background:#062323f5;color:var(--ink);border-color:var(--line) }
+.fullscreen-exit,.fs-hint { background:#080a0cf5;color:var(--ink);border-color:var(--line) }
 .player-help::backdrop,.pwa-dialog::backdrop { background:#001311db }
 .player-help-game { color:var(--accent) }
 
 .pwa-dialog {
-  background:radial-gradient(ellipse at 60% 0,#1c6257,#0b3031 55%,#062323);
+  background:radial-gradient(ellipse at 60% 0,#252f2c,#111719 55%,#080a0c);
   color:var(--ink);
   border-color:var(--gold-edge);
 }
 .pwa-sheet-title small { color:var(--accent);font-size:13px }
 .pwa-lead { color:var(--muted) }
-.pwa-points li { background:#103a3b;color:var(--ink);border-color:var(--line);font-size:13px }
+.pwa-points li { background:#1b2325;color:var(--ink);border-color:var(--line);font-size:13px }
 .pwa-points svg { color:var(--accent) }
-.pwa-x,.pwa-secondary { color:var(--ink);border-color:var(--line);background:#123e3e }
+.pwa-x,.pwa-secondary { color:var(--ink);border-color:var(--line);background:#1b2325 }
 .pwa-x { width:44px;height:44px;flex:none }
 .pwa-primary,.pwa-secondary { font-size:16px }
-.pwa-help { background:#062323;color:var(--muted);font-size:13px }
+.pwa-help { background:#080a0c;color:var(--muted);font-size:13px }
 .pwa-help b { color:var(--accent-2) }
-.pwa-update { background:#0b3031f7;color:var(--ink);border-color:var(--gold-edge) }
+.pwa-update { background:#111719f7;color:var(--ink);border-color:var(--gold-edge) }
 .pwa-update span { font-size:14px }
 .pwa-update button { min-height:44px;font-size:14px }
 
@@ -207,12 +207,12 @@ footer a:hover { color:var(--accent-2) }
   .rail.small { grid-auto-columns:176px }
 }
 @media(min-width:960px) {
-  .side { background:#062323f5;border-bottom-color:#a58d4c55 }
+  .side { background:#080a0cf5;border-bottom-color:#a58d4c55 }
 }
 @media(max-width:959px) {
   .pbar { background:var(--panel) }
   .pbar .pbtn { background:transparent;color:var(--muted) }
-  .pbar .pbtn[aria-pressed=true] { background:#254c3f;color:var(--accent-2) }
+  .pbar .pbtn[aria-pressed=true] { background:#29332a;color:var(--accent-2) }
 }
 @media(forced-colors:active) {
   .install,.btn-play,.btn-cta,.chip,.pbtn,.back-to-game,.pwa-primary,

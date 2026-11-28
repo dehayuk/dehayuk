@@ -10,9 +10,9 @@ const report={checks:[],views:[],contrast:[]};
 const ok=(condition,message)=>{assert(condition,message);report.checks.push(message)};
 const luminance=hex=>{const rgb=hex.match(/[\da-f]{2}/gi).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
 for(const[name,fg,bg]of [
- ['body','#faf6e9','#041b1c'],['secondary on raised panel','#b6d0c7','#123e3e'],
- ['secondary on category lightest stop','#b6d0c7','#17594f'],
- ['gold on raised panel','#edce83','#123e3e'],['gold on selected control','#fff0bb','#254c3f'],
+ ['body','#faf6e9','#080a0c'],['secondary on raised panel','#bec8c4','#1b2325'],
+ ['secondary on category lightest stop','#bec8c4','#222d28'],
+ ['gold on raised panel','#edce83','#1b2325'],['gold on selected control','#fff0bb','#29332a'],
  ...['#fff0bb','#edce83','#d5aa55'].map(bg=>['primary gold gradient stop','#06483d',bg])
 ]){const a=luminance(fg),b=luminance(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);ok(ratio>=4.5,name+' meets 4.5:1 text contrast');report.contrast.push({name,fg,bg,ratio:+ratio.toFixed(2)})}
 for(const[width,height]of [[1440,1000],[393,852],[320,640],[768,1024]]){
@@ -29,13 +29,13 @@ for(const[width,height]of [[1440,1000],[393,852],[320,640],[768,1024]]){
   ok(home.install.name==='Pasang aplikasi Dehayuk'&&!home.install.text,'Install is icon-only and has an accessible name at '+width);
   ok(home.install.width===44&&home.install.height===44,'Install has a compact 44px touch target at '+width);
   ok(home.install.color==='rgb(6, 72, 61)'&&home.install.background.includes('rgb(237, 206, 131)'),'Actual primary control uses tested jade ink on the unchanged gold material at '+width);
-  ok(home.gold==='#edce83'&&home.bg==='#041b1c','Emerald/champagne tokens are active at '+width);
+  ok(home.gold==='#edce83'&&home.bg==='#080a0c','Obsidian/champagne tokens are active at '+width);
   ok(home.recent.join(',')==='taman-carita,susun-kata,blok-ledak','Existing recent-game storage format is preserved at '+width);
   await capture('recent');await b.evaluate(`scrollTo({top:0,behavior:'instant'})`);await wait(100);await capture('home',true);
   // Existing fallback install sheet must still work when a native prompt is absent.
   await b.evaluate(`document.getElementById('pwaInstallTop').focus();document.getElementById('pwaInstallTop').click()`);await wait(150);
   ok(await b.evaluate(`document.getElementById('pwaInstall').open&&document.activeElement.closest('#pwaInstall')!==null`),'Install sheet opens with contained focus at '+width);
-  ok(await b.evaluate(`getComputedStyle(document.querySelector('.pwa-dialog')).backgroundImage.includes('rgb(28, 98, 87)')`),'Install dialog shares the emerald theme at '+width);
+  ok(await b.evaluate(`getComputedStyle(document.querySelector('.pwa-dialog')).backgroundImage.includes('rgb(37, 47, 44)')`),'Install dialog shares the black theme at '+width);
   ok(await b.evaluate(`(()=>{let r=document.getElementById('pwaInstall').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()`),'Install dialog fits the viewport at '+width);
   await capture('install');
   await b.c('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
@@ -44,12 +44,12 @@ for(const[width,height]of [[1440,1000],[393,852],[320,640],[768,1024]]){
   for(const route of ['','#semua','#kategori','#k-santai','#permainanku','#cari','#offline','#main/ludo']){
    await b.navigate(base+'/'+route);await wait(120);
    const result=await b.evaluate(`({route:location.hash,overflow:document.documentElement.scrollWidth>innerWidth,bodyColor:getComputedStyle(document.body).color,bg:getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()})`);
-   ok(!result.overflow&&result.bg==='#041b1c'&&result.bodyColor==='rgb(250, 246, 233)','Themed route without overflow at '+width+' '+(route||'home'));
+   ok(!result.overflow&&result.bg==='#080a0c'&&result.bodyColor==='rgb(250, 246, 233)','Themed route without overflow at '+width+' '+(route||'home'));
    report.views.push({width,height,...result});
    if(['#kategori','#permainanku','#offline','#main/ludo'].includes(route))await capture(route.slice(1).replace('/','-'));
   }
   await b.evaluate(`document.getElementById('pHelp').click()`);await wait(100);await capture('help');
-  ok(await b.evaluate(`getComputedStyle(document.querySelector('.player-help-head')).backgroundColor==='rgb(11, 48, 49)'`),'Player help uses emerald rather than old navy at '+width);
+  ok(await b.evaluate(`getComputedStyle(document.querySelector('.player-help-head')).backgroundColor==='rgb(17, 23, 25)'`),'Player help uses black rather than old navy at '+width);
   await b.evaluate(`document.getElementById('playerHelp').close()`);
   ok(b.errors.length===0,'No unhandled JavaScript exception at '+width);
  }finally{await b.close()}

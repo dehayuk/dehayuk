@@ -17,11 +17,11 @@
 <meta property="og:image:alt" content="Taman Carita — Dehayuk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dehayuk.online/taman-carita/bagikan-cerita-adventure-20261128.jpg">
-<link rel="icon" type="image/png" href="/taman-carita/ikon-cerita-adventure-20261128.png">
-<link rel="apple-touch-icon" href="/taman-carita/ikon-cerita-adventure-20261128.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
 <!-- dehayuk:media:end -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#4C9A3E">
+  <meta name="theme-color" content="#080a0c">
   <meta name="hh-assets" content="/taman-carita/app">
   <meta name="hh-build" content="dehayuk-static-v1">
   <meta name="mobile-web-app-capable" content="yes">
@@ -63,9 +63,12 @@
     }
   }
   </script>
+
+<!-- Dehayuk shared brand; game artwork and rules remain separate. -->
+<link rel="stylesheet" href="/kit/v2/brand.css?v=coffee-20261128">
 </head>
 <body>
-  <a class="dh-home-btn" href="/" aria-label="Kembali ke beranda Dehayuk">← Dehayuk</a>
+  <a class="dh-home-btn dh-brand-home" href="/" aria-label="Kembali ke beranda Dehayuk" title="Beranda Dehayuk"><img src="/ikon/ikon-192-coffee-20261128.png" alt="" width="36" height="36">Dehayuk</a>
   <canvas id="world" aria-label="Taman Carita 3D. Klik petak untuk menanam atau memanen; Q dan E untuk memutar kamera." data-i18n-attr="aria-label:shell.html.canvas"></canvas>
   <div id="overlay" aria-hidden="true"></div>
   <div id="pointers" aria-hidden="true"></div>
@@ -145,18 +148,17 @@
   <div id="celebrate" aria-live="assertive"></div>
   <div class="tip" id="tip" role="tooltip" hidden></div>
 
-  <section class="modal-layer boot" id="boot">
+  <section id="boot" class="modal-layer boot dh-branded-boot">
     <div class="smoke" aria-hidden="true" data-rest="keep">
       <div class="plume plume--farm"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="plume plume--village"><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="boot-card">
-      <h1 class="boot-title"><picture><source srcset="/taman-carita/app/assets/art/logo.webp" type="image/webp">
-        <img class="boot-logo" src="/taman-carita/app/assets/art/logo.png" alt="Taman Carita" width="1200" height="538"></picture></h1>
+      <h1 class="boot-title" aria-label="Dehayuk — Taman Carita"><span class="dh-loading-mark" aria-hidden="true"><img src="/ikon/ikon-512-coffee-20261128.png" alt="" width="512" height="512"></span></h1>
       <p class="boot-line" id="boot-line"><span class="spin" aria-hidden="true"></span><span id="boot-text" role="status" aria-live="polite">Membuka kebun 3D…</span><span class="boot-pct" id="boot-pct" aria-hidden="true"></span>
         <span class="boot-prog" aria-hidden="true"><i id="boot-prog"></i></span></p>
       <div class="lang-pick" role="group" aria-label="English / Български"><button type="button" class="lang-opt" data-lang="en" lang="en">English</button><span class="lang-dot" aria-hidden="true">·</span><button type="button" class="lang-opt" data-lang="bg" lang="bg">Български</button></div>
-      <a class="dh-home-link" href="/">← Dehayuk</a>
+      <a class="dh-home-link dh-brand-home" href="/" aria-label="Kembali ke beranda Dehayuk" title="Beranda Dehayuk"><img src="/ikon/ikon-192-coffee-20261128.png" alt="" width="36" height="36">Dehayuk</a>
     </div>
   </section>
   <script>
@@ -196,7 +198,7 @@
         <p class="slot-sub" id="slot-sub" data-i18n="shell.slot.who">Who is playing on this screen?</p>
         <div class="slots" id="slot-list"></div>
         <p class="modal-error" id="slot-error" role="alert"></p>
-        <a class="dh-home-link" href="/">← Dehayuk</a>
+        <a class="dh-home-link dh-brand-home" href="/" aria-label="Kembali ke beranda Dehayuk" title="Beranda Dehayuk"><img src="/ikon/ikon-192-coffee-20261128.png" alt="" width="36" height="36">Dehayuk</a>
       </div>
     </div>
   </section>

@@ -1,0 +1,32 @@
+/* Shared Dehayuk identity only. Never repaint game boards, scenes or pieces. */
+.dh-brand-home img {display:block;object-fit:contain;flex:none;width:36px!important;height:36px!important;max-width:none!important;max-height:none!important;border:0!important;filter:none!important;pointer-events:none}
+a.dh-brand-home:not(.dh-home-link):not(.dh-home-btn){display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:44px!important;min-height:44px!important;padding:4px!important;background:#080a0c!important;border:1px solid #bc9551!important;border-radius:50%!important;box-shadow:0 2px 8px #0006!important;text-decoration:none}
+.dh-home-link.dh-brand-home,.dh-home-btn.dh-brand-home {gap:8px;background:#101416;color:#faf6e9;border-color:#bc9551}
+.dh-home-link.dh-brand-home img,.dh-home-btn.dh-brand-home img{width:28px!important;height:28px!important}
+.dh-brand-home:focus-visible{outline:3px solid #fff0bb!important;outline-offset:3px}
+.dh-loading-mark{--dh-badge:128px;position:relative;display:grid;place-items:center;flex:none;width:calc(var(--dh-badge) + 24px);height:calc(var(--dh-badge) + 24px);margin:0 auto;isolation:isolate}
+.dh-loading-mark img{display:block;width:var(--dh-badge)!important;height:var(--dh-badge)!important;object-fit:contain;max-width:none!important;max-height:none!important;filter:drop-shadow(0 4px 12px #0008);border:0;animation:none!important;transform:none!important}
+.dh-loading-mark::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #edce8326;border-top-color:#fff0bb;border-right-color:#36c48a;animation:dh-brand-orbit 1.8s linear infinite}
+.dh-game-boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;box-sizing:border-box;background:#080a0c;color:#faf6e9;text-align:center;font:700 16px/1.5 system-ui,sans-serif;overflow:auto}
+.dh-game-boot p{margin:0;color:#bec8c4;max-width:32ch}.dh-game-boot[hidden]{display:none!important}
+.dh-boot-exit{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #bc9551;border-radius:12px;color:#fff0bb;text-decoration:none}
+.dh-game-boot[data-slow] .dh-loading-mark::before{animation:none;border-color:#bc9551}
+body.motion-reduced .dh-loading-mark::before{animation:none!important}
+/* Taman uses its real engine loader and progress events, not a second timer. */
+#boot.dh-branded-boot{background:#080a0c;color:#faf6e9;overflow:auto}
+#boot.dh-branded-boot::after{display:none}
+#boot.dh-branded-boot>.smoke{display:none}
+#boot.dh-branded-boot .boot-card{box-sizing:border-box;background:#101416;border:1px solid #bc9551;border-radius:24px;padding:28px;box-shadow:0 20px 70px #0008;max-width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;align-self:center;margin:0;gap:16px}
+#boot.dh-branded-boot .boot-title{margin:0;filter:none;text-shadow:none}
+#boot.dh-branded-boot .boot-line{color:#e2e8e5;background:#1b2325;text-shadow:none;filter:none;box-shadow:inset 0 0 0 1px #485451}
+#boot.dh-branded-boot .boot-line.bad{background:#642525;color:#fff}
+#boot.dh-branded-boot .boot-line.bad .boot-prog{display:none}
+#boot.dh-branded-boot:has(.boot-line.bad) .dh-loading-mark::before{animation:none;border-color:#bc9551}
+#boot.dh-branded-boot .spin{display:none}
+#boot.dh-branded-boot .boot-prog{background:#272f2d}
+#boot.dh-branded-boot .boot-prog i{background:linear-gradient(90deg,#24976e,#edce83)}
+#boot.dh-branded-boot .lang-pick{color:#bec8c4}
+@keyframes dh-brand-orbit{to{transform:rotate(360deg)}}
+@media(max-height:500px){.dh-loading-mark{--dh-badge:88px}.dh-game-boot{gap:12px;padding:16px}#boot.dh-branded-boot .boot-card{padding:16px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.dh-loading-mark::before{animation:none!important;border-top-color:#fff0bb;border-right-color:#36c48a}}
+@media(forced-colors:active){.dh-loading-mark::before{border-color:CanvasText;border-top-color:Highlight}.dh-brand-home,.dh-boot-exit{border-color:ButtonText!important}}

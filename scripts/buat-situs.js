@@ -115,7 +115,7 @@ function gameMedia(html,g) {
    '<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="630">',
    '<meta property="og:image:type" content="image/jpeg">','<meta property="og:image:alt" content="'+esc(g.nama)+' — Dehayuk">',
    '<meta name="twitter:card" content="summary_large_image">','<meta name="twitter:image" content="'+image+'">',
-   '<link rel="icon" type="image/png" href="'+g.ikon+'">','<link rel="apple-touch-icon" href="'+g.ikon+'">'
+   '<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">','<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">'
   ].join('\n')+'\n<!-- dehayuk:media:end -->\n';
   head=head.replace(/(<meta charset="utf-8">)\s*/i,'$1\n'+tags);return head+body;
 }
@@ -154,7 +154,7 @@ function seoPage(g, K, all) {
 <html lang="id">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D0F1C">
+<meta name="theme-color" content="#080a0c">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -171,8 +171,8 @@ function seoPage(g, K, all) {
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${img}">
-<link rel="icon" type="image/png" href="${g.ikon}">
-<link rel="apple-touch-icon" href="${g.ikon}">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;800&display=swap">
@@ -208,7 +208,9 @@ function seoPage(g, K, all) {
   footer a { color: var(--muted); }
   @media (min-width: 720px) { .more { grid-template-columns: repeat(4, 1fr); } h1 { font-size: 40px; } }
 </style>
-<a class="top" href="/" aria-label="Dehayuk, beranda"><span class="mark" aria-hidden="true">D</span><span class="word">Deha<span>yuk</span></span></a>
+<link rel="stylesheet" href="/portal-theme.css?v=coffee-20261128">
+<style>.mark{padding:0;background:none;border-radius:50%}.mark img{display:block;width:36px;height:36px;object-fit:contain}.lead,.box p,.box ol{color:var(--muted)}.crumbs a,.box a{color:var(--accent)}</style>
+<a class="top" href="/" aria-label="Dehayuk, beranda"><span class="mark" aria-hidden="true"><img src="/ikon/ikon-192-coffee-20261128.png" width="36" height="36" alt=""></span><span class="word">Deha<span>yuk</span></span></a>
 <main>
   <nav class="crumbs" aria-label="Lokasi"><a href="/">Beranda</a>»${cats[0] ? '<a href="/#k-' + cats[0].id + '">' + esc(cats[0].nama) + "</a>»" : ""}<span>${esc(g.nama)}</span></nav>
   <a class="cover" href="/${g.slug}/"><img src="${mediaPaths(g).cover}" width="1024" height="640" alt="Sampul ${esc(g.nama)}" fetchpriority="high"></a>
