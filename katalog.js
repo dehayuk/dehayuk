@@ -21,6 +21,7 @@ window.DEHAYUK = {
     { id: "bareng", nama: "Main Bareng", ajakan: "Seru bersama teman dan keluarga.", warna: "#2E9A5C", ikon: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0zM16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 4.5 6" }
   ],
   game: [
+    { slug: "benteng-nusantara", nama: "Benteng Nusantara", genre: "Strategi benteng", ajakan: "Pimpin pasukan dan rebut kemenangan!", kategori: ["otak","refleks"], warna: "#18C98B", sampul: "/benteng-nusantara/sampul.jpg", ditambahkan: "2026-11-29" },
     { slug: "balok-jatuh", nama: "Balok Jatuh", genre: "Balok klasik", ajakan: "Geser, putar, lengkapi baris. Nostalgia klasik dengan warna baru!", kategori: ["refleks","otak"], warna: "#43CEE1", sampul: "/balok-jatuh/sampul.jpg", ditambahkan: "2026-10-22", unggulan: true, media: "n1" },
     { slug: "iris-buah", nama: "Iris Buah Nusantara", genre: "Iris buah", ajakan: "Usap buah segar, rangkai kombo, dan panen skor!", kategori: ["refleks","santai"], warna: "#38BA91", sampul: "/iris-buah/sampul.jpg", ditambahkan: "2026-10-12", unggulan: true, media: "tropical-splash-20261129" },
     { slug: "ludo", nama: "Ludo Nusantara", genre: "Papan strategi", ajakan: "Lempar dadu, pilih langkah, pulang jadi juara!", kategori: ["bareng","otak"], warna: "#58C4F2", sampul: "/ludo/sampul.jpg", ditambahkan: "2026-10-12", unggulan: true, tag: ["ludo","dadu","papan","keluarga","komputer","berempat"], media: "n1" },

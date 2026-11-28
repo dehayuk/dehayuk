@@ -1,0 +1,15 @@
+{
+  "deskripsi": [
+    "Pimpin tiga jenis pasukan dalam pertempuran ringan yang menuntut keputusan cepat dan komposisi tepat. Kelola emas, tahan gelombang musuh, lalu tembus pertahanan benteng lawan.",
+    "Setiap pasukan memiliki peran jelas: Penjaga menyerap serangan, Pemanah menyerang dari jarak aman, dan Pendekar memberi kerusakan besar. Gunakan Hujan Panah pada saat yang tepat untuk membalikkan keadaan."
+  ],
+  "caraMain": [
+    "Tunggu emas bertambah lalu pilih kartu pasukan.",
+    "Padukan Penjaga, Pemanah, dan Pendekar sesuai keadaan medan.",
+    "Gunakan Hujan Panah ketika banyak musuh berkumpul.",
+    "Hancurkan benteng lawan sebelum bentengmu kehabisan daya."
+  ],
+  "kontrol": "Ketuk kartu pasukan dan tombol kemampuan. Pada papan ketik gunakan 1, 2, 3 untuk pasukan dan Spasi untuk Hujan Panah.",
+  "orientasi": "landscape",
+  "diperbarui": "2026-11-29"
+}

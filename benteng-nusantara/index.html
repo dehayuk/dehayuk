@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<!-- dehayuk:media:start -->
+<meta name="description" content="Pimpin pasukan dan rebut kemenangan!">
+<link rel="canonical" href="https://dehayuk.online/benteng-nusantara/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dehayuk">
+<meta property="og:title" content="Benteng Nusantara">
+<meta property="og:description" content="Pimpin pasukan dan rebut kemenangan!">
+<meta property="og:url" content="https://dehayuk.online/benteng-nusantara/">
+<meta property="og:image" content="https://dehayuk.online/benteng-nusantara/bagikan-20261022.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Benteng Nusantara — Dehayuk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dehayuk.online/benteng-nusantara/bagikan-20261022.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
+<!-- dehayuk:media:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06110d">
+
+
+<title>Benteng Nusantara · Dehayuk</title>
+<link rel="stylesheet" href="/kit/v1/kit.css">
+<link rel="stylesheet" href="/kit/v1/menu-game.css">
+<link rel="stylesheet" href="/kit/v2/brand.css?v=coffee-20261128">
+<link rel="stylesheet" href="gaya.css?v=1">
+<script src="/kit/v2/brand.js?v=coffee-20261128" defer></script>
+<style>@media(max-width:650px) and (orientation:portrait){.hero{left:8px;right:8px}.hero h1{font-size:clamp(38px,11.5vw,52px)}.hero h1 span{font-size:.7em}.tagline{font-size:10px}}</style>
+</head>
+<body>
+<div class="dh-game-boot" id="dhGameBoot" role="status"><span class="dh-loading-mark"><img src="/ikon/ikon-512-coffee-20261128.png" alt="" width="512" height="512"></span><p>Menyiapkan medan…</p></div>
+<main id="app">
+ <canvas id="game" width="960" height="540" aria-label="Medan pertempuran Benteng Nusantara"></canvas>
+ <section id="home" class="screen">
+  <a class="brand dh-brand-home" href="/" aria-label="Kembali ke Dehayuk"><img src="/ikon/ikon-192-coffee-20261128.png" alt="" width="42" height="42"><span>DEHAYUK</span></a>
+  <div class="hero">
+   <p class="kicker">STRATEGI PERTAHANAN</p><h1>BENTENG<br><span>NUSANTARA</span></h1>
+   <p class="tagline">Pimpin pasukan. Jaga benteng. Rebut kemenangan.</p>
+   <div class="record">Babak terbaik <b id="bestLevel">1</b> <i>·</i> Menang <b id="wins">0</b></div>
+   <button id="start" class="primary" data-dh-main><span>▶</span> MAIN</button>
+   <nav data-dh-menu aria-label="Menu permainan">
+    <button id="daily" data-dh-action="daily"><span class="dh-menu-icon">◈</span><span class="dh-menu-label">Harian</span></button>
+    <button id="how" data-dh-action="help"><span class="dh-menu-icon">?</span><span class="dh-menu-label">Cara main</span></button>
+    <button id="settings" data-dh-action="settings" onclick="DehayukKit.ui.openSettings()"><span class="dh-menu-icon">⚙</span><span class="dh-menu-label">Setelan</span></button>
+   </nav>
+  </div>
+  <div class="home-scene" aria-hidden="true"><div class="sun"></div><div class="mount m1"></div><div class="mount m2"></div><div class="fort"><i></i><i></i><i></i></div><div class="warrior"><i></i></div></div>
+ </section>
+ <section id="hud" hidden>
+  <div class="topbar"><div class="base-health ally"><span>BENTENGMU</span><div><i id="playerHp"></i></div></div><div class="wave"><small>BABAK</small><b id="wave">1</b></div><div class="base-health enemy"><span>LAWAN</span><div><i id="enemyHp"></i></div></div><button id="pause" aria-label="Jeda">‖</button></div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div class="command"><div class="gold"><span class="coin">◆</span><b id="gold">100</b><small id="income">+12/dtk</small></div><div class="cards">
+   <button data-unit="guard"><span class="unit-icon guard">♜</span><b>Penjaga</b><small>◆ 40</small><em>Tahan</em></button>
+   <button data-unit="archer"><span class="unit-icon archer">➶</span><b>Pemanah</b><small>◆ 55</small><em>Jarak</em></button>
+   <button data-unit="champion"><span class="unit-icon champion">⚔</span><b>Pendekar</b><small>◆ 75</small><em>Serang</em></button>
+  </div><button id="skill" class="skill"><span>☄</span><b>HUJAN PANAH</b><small id="skillState">Siap!</small></button></div>
+ </section>
+</main>
+<dialog id="help"><button class="close" data-close aria-label="Tutup">×</button><p class="kicker">PANDUAN PANGLIMA</p><h2>Menang dengan pilihan tepat</h2><ol><li>Emas bertambah otomatis. Gunakan untuk memanggil pasukan.</li><li>Penjaga kuat menahan, Pemanah menyerang dari jauh, Pendekar memberi kerusakan besar.</li><li>Hancurkan benteng lawan sebelum bentengmu runtuh.</li><li>Gunakan Hujan Panah saat musuh berkumpul.</li></ol><button class="primary" data-close>Mengerti</button></dialog>
+<dialog id="paused"><p class="kicker">PERTEMPURAN DIJEDA</p><h2>Atur siasatmu</h2><button id="resume" class="primary">Lanjutkan</button><div class="dialog-row"><button id="pauseHelp">Cara main</button><button id="pauseSettings" onclick="DehayukKit.ui.openSettings()">Setelan</button></div><button id="quit">Kembali ke menu</button></dialog>
+<dialog id="result"><p class="kicker" id="resultKicker">PERTEMPURAN SELESAI</p><div id="resultSeal">★</div><h2 id="resultTitle">Benteng bertahan!</h2><p id="resultText"></p><div class="result-stats"><div><b id="resultWave">1</b><span>Babak</span></div><div><b id="resultKills">0</b><span>Musuh</span></div><div><b id="resultGold">0</b><span>Emas</span></div></div><p id="xp"></p><button id="rAgain" class="primary">Main lagi</button><div class="dialog-row"><button id="share">Bagikan</button><button id="toHome">Menu</button></div></dialog>
+<pre id="uji" hidden></pre>
+<script src="/kit/v1/kit.js"></script><script src="mesin.js?v=1"></script>
+</body></html>
