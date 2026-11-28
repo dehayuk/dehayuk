@@ -1,0 +1,11 @@
+Taman Cerita cover — owner artwork, 28 November 2026
+
+Owner input: `Taman Cerita Farm Adventure.png`, preserved as `taman-cerita-owner-20261128.png`.
+
+Adaptation uses built-in imagegen, not CLI. Master: `taman-cerita-cover-master-20261128.png` (1586×992). Only the cover composition is adapted; the game's engine, saved farm, slug, and main Dehayuk logo are unchanged. The supplied title "TAMAN CERITA" is intentionally retained; no game slug or storage key is renamed.
+
+Final prompt:
+
+> Use case: compositing / identity-preserve. Asset type: premium browser-game cover, landscape exactly 16:10. Input image 1 is the EDIT TARGET, the owner's finished approved artwork, not a loose style reference. Adapt its canvas/composition minimally from approximately 16:9 to 16:10. Preserve the supplied illustration: large two-line glossy dimensional title reading exactly "TAMAN CERITA"; the exact friendly man in teal shirt and woman in coral shirt, same faces/hair/poses/hand gestures; red barn and windmill; rolling green farms, golden crops, blue river, little bridge, blue sky and leafy corner framing. Prefer retaining the original artwork intact and seamlessly extending only enough landscape/sky/foreground at the top or bottom to reach 16:10; do not crop the lettering, faces or waving hands. Keep important title and faces safely inset at least 5% from output edges for small cards. Maintain the original clean high-resolution saturated family-friendly illustration, gold/lime lettering, crisp edges and joyful sunny mood. Do not redesign the title, do not change CERITA to CARITA, do not add other words, slogans, logos, badges, UI, watermarks, borders or letterboxing. No new people, no extra fingers or duplicate characters. Final result must be one polished full-bleed landscape 16:10 cover, not a mockup or screenshot.
+
+`node scripts/build-taman-cover.mjs` encodes the master into JPEG 1280×800 ≤200 KiB, WebP card 480×300 ≤40 KiB, and a centered social crop 1200×630 ≤200 KiB. It never generates/replaces art. `node scripts/buat-situs.js` publishes the `cerita-adventure-20261128` aliases and updates game/SEO references. The previous published media filenames remain available for cached catalogs and old shared links. Generated master is opt-in for rebuilds; ordinary site generation does not call imagegen.

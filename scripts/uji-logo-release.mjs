@@ -46,8 +46,8 @@ const games = catalog?.game;
 ok(Array.isArray(games) && games.length === 15, 'Exactly fifteen active games remain');
 ok(!games.some((g) => ['nusa-properti', 'ular-tangga', 'warung-rasa'].includes(g.slug)), 'Withdrawn titles remain absent');
 const taman = games.find((g) => g.slug === 'taman-carita');
-ok(taman?.media === 'kebun-3d-20261128', 'Taman artwork has a new cache-safe filename version');
-for (const file of ['taman-carita/sampul-kebun-3d-20261128.jpg', 'kartu/taman-carita-kebun-3d-20261128.webp']) ok(read(file).length > 10000, `${file}: real artwork, not an empty alias`);
+ok(/^[a-z0-9-]+$/.test(taman?.media || ''), 'Taman artwork has an explicit cache-safe filename version');
+for (const file of [`taman-carita/sampul-${taman.media}.jpg`, `kartu/taman-carita-${taman.media}.webp`]) ok(read(file).length > 10000, `${file}: real artwork, not an empty alias`);
 
 const views = [];
 if (process.argv.includes('--browser')) {
@@ -66,7 +66,7 @@ if (process.argv.includes('--browser')) {
       const card = await b.evaluate(`(async()=>{const a=document.querySelector('#homeGrid a[data-slug="taman-carita"]');a.scrollIntoView({block:'center',behavior:'instant'});const img=a.querySelector('img');img.loading='eager';await img.decode();return{src:img.currentSrc||img.src,natural:[img.naturalWidth,img.naturalHeight],text:a.innerText}})()`);
       await wait(200);
       // A width-descriptor srcset density-corrects naturalWidth to the CSS slot size.
-      ok(card.src.includes('kebun-3d-20261128') && card.natural[0] > 0, `${width}px: new Taman illustration loads`);
+      ok(card.src.includes(taman.media) && card.natural[0] > 0, `${width}px: current Taman illustration loads`);
       fs.writeFileSync(path.join(output, `taman-card-${width}.png`), Buffer.from((await b.c('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
       ok(b.errors.length === 0, `${width}px: no unhandled JavaScript exceptions`);
       views.push({ width, height, header, card, errors: b.errors });

@@ -357,7 +357,10 @@ function run(opts) {
   const versionedCards = new Set(games.filter(g => g.media).map(g => path.basename(mediaPaths(g).card)));
   for (const dir of ["info", "kartu"]) if (fs.existsSync(rel(dir))) for (const n of fs.readdirSync(rel(dir))) {
     const s = n.replace(/\.(json|webp)$/, "");
-    if (n !== "sidik.json" && !slugs.has(s) && !(dir === "kartu" && versionedCards.has(n))) extra.push(dir + "/" + n);
+    // Previously published card URLs remain available for cached catalogs and shared links.
+    // Only active slugs retain their versions; withdrawn games are still removed.
+    const activeEdition = dir === "kartu" && /^[a-z0-9-]+\.webp$/.test(n) && games.some(g => n.startsWith(g.slug + "-"));
+    if (n !== "sidik.json" && !slugs.has(s) && !(dir === "kartu" && (versionedCards.has(n) || activeEdition))) extra.push(dir + "/" + n);
   }
   if (fs.existsSync(rel("main"))) for (const n of fs.readdirSync(rel("main"))) if (!slugs.has(n)) extra.push("main/" + n);
   for (const p of extra) { if (write) { fs.rmSync(rel(p), { recursive: true, force: true }); console.log("hapus  " + p); } else stale.push(p + " (game sudah tidak di katalog)"); }

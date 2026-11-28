@@ -3,8 +3,9 @@
   "baseCommit": "6e05562e5c8b86b53dc07209a6e33fa091c9be86",
   "logoSourceCommit": "ebd44eecfd6648bdaace9343da1a11fc733348eb",
   "stage": "owner-approved-integration",
+  "coverRevision": "cerita-adventure-20261128",
   "scope": ["portal discovery and player", "14 existing game interfaces", "Gemini 3D garden preserved and integrated", "owner's main Dehayuk logo", "touch and keyboard input", "modal accessibility", "cache upgrade safety", "Cloudflare-only withdrawn-route guard", "first-install PWA reload fix"],
-  "preserved": ["game engine rules", "Gemini 3D models and new cover", "existing game slugs and records", "kit v1 compatibility", "withdrawn game blocks"],
+  "preserved": ["game engine rules", "Gemini 3D models and previous versioned cover URLs", "existing game slugs and records", "kit v1 compatibility", "withdrawn game blocks"],
   "verified": {
     "previousReleaseCatalogCoreSelfTests": 15,
     "catalogMenuViewports": 60,
@@ -19,6 +20,8 @@
     "currentPortalFlowAssertions": 29,
     "currentPortalAccessibleViews": 21,
     "currentOfflineUpgradeAssertions": 15,
+    "ownerCoverAssertions": 18,
+    "ownerCoverAssets": "1280x800 JPEG196589B; 480x300 WebP40282B; 1200x630 social JPEG192975B; full master and owner input retained",
     "new3dBrowserPlayAndPersistence": "real slot claim, wheat planting, wallet change, reload preservation; four viewport layouts",
     "portalFlowAssertions": 29,
     "portalAccessibleViews": 21,
@@ -31,7 +34,7 @@
     "Taman 3D saves in this browser/device, not a cloud account. It requires WebGL2; its complete 77 MB optional asset inventory is not certified for offline use. Existing UI languages are English/Bulgarian; some game artwork retains the spelling Taman Cerita. Downloaded recovery backups do not yet have an import UI.",
     "Native fullscreen is denied in the headless background context; its visible focus-mode fallback is verified. Real-device native fullscreen remains an owner check.",
     "The four online game backends still use Netlify Functions, which are not supplied by this static Cloudflare deployment. UI explains this instead of opening a fake lobby.",
-    "The unchanged legacy cek-mutu checker does not support the imported 3D game's GLB/WASM/module/license files or its continuous farm lifecycle. Gemini production baseline6e05562 has382 failures/11warnings; this integration has378/10, including the newly retained MIT LICENSE being rejected as an unknown extension. Existing cover size/ratio thresholds, old arena configuration/module checks and HTML-only report detection also remain. No checker was relaxed and npm run cek is not claimed to pass. Dedicated asset/rules/browser checks cover the new architecture; Android bundle certification is outside this web release.",
+    "The unchanged legacy cek-mutu checker does not support the imported 3D game's GLB/WASM/module/license files or its continuous farm lifecycle. Gemini production baseline6e05562 has382 failures/11warnings; initial integration378/10; owner-cover revision375/10 after fixing the three cover size/ratio findings. MIT LICENSE remains rejected as an unknown extension. Old arena configuration/module checks and HTML-only report detection also remain. No checker was relaxed and npm run cek is not claimed to pass. Dedicated asset/rules/browser checks cover the new architecture; Android bundle certification is outside this web release.",
     "No claim of perfect aesthetics, photorealistic gameplay, completed multiplayer migration, or universal audit certification is made."
   ]
 }
