@@ -669,7 +669,9 @@
     var html = '<section class="discovery-intro"><div><p class="eyebrow">Waktunya main</p><h1>Seru pilihanmu.<br><span>Langsung main.</span></h1><p>Game ringan buatan Indonesia. Pilih yang kamu suka, main di browser, dan simpan favoritmu.</p></div><a class="intro-library" href="#permainanku">' + svgPath('M6 3h12v18l-6-4-6 4z') + '<span><b>Permainanku</b><small>Favorit dan game terakhir</small></span></a></section>';
     html += '<nav class="discovery-cats" aria-label="Pilih jenis permainan"><a class="chip" href="#semua">Semua ' + GAMES.length + ' game</a>' + CATS.map(function(c){return '<a class="chip" href="#k-' + c.id + '">' + svgPath(c.ikon) + esc(c.nama) + '</a>';}).join('') + '</nav>';
     var popular = SORTS.populer[1](GAMES);
-    var pool = popular.filter(function (g) { return g.unggulan; });
+    // Large editorial slots use curated release artwork; every game stays in the full grid.
+    var pool = popular.filter(function (g) { return g.unggulan && g.media; });
+    if (!pool.length) pool = popular.filter(function (g) { return g.unggulan; });
     if (!pool.length) pool = popular;
     if (pool.length) {
       var hero = pool[dayIndex % pool.length];
