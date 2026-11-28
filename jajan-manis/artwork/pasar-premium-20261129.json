@@ -1,0 +1,26 @@
+{
+  "revision": "pasar-premium-20261129",
+  "source": {
+    "width": 1583,
+    "height": 993
+  },
+  "sourceSha256": "802f5bfbd0320100f89c98c796fbdd141c9f9c2d270d6d52cea784217d7646b8",
+  "cover": {
+    "quality": 0.72,
+    "width": 1280,
+    "height": 800,
+    "bytes": 235035
+  },
+  "card": {
+    "quality": 0.74,
+    "width": 480,
+    "height": 300,
+    "bytes": 48286
+  },
+  "share": {
+    "quality": 0.8,
+    "width": 1200,
+    "height": 630,
+    "bytes": 222272
+  }
+}
