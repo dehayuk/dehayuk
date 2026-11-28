@@ -209,7 +209,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #8ff0ff;outline-offset:4p
 #uji{position:fixed;left:4px;top:4px;right:4px;bottom:4px;overflow:auto;z-index:99;background:rgba(0,0,0,.88);color:#fff;font:12px/1.35 monospace;padding:8px;white-space:pre-wrap;border-radius:8px}
 </style>
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/neon.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="neon" data-game="bola-pantul"></script><script src="/studio/v3/materials.js?v=20261022-objects"></script></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/studio/v2/assets/neon.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="neon" data-game="bola-pantul"></script><script src="/studio/v3/materials.js?v=20261022-objects"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body>
 <canvas id="cv" role="img" aria-label="Papan balok berangka dan bola"></canvas>
 <div id="sr" class="vhid" aria-live="polite"></div>
@@ -1037,7 +1037,7 @@ function placeHud() {
     set("hSide", vw / 2, FY - 30);
     set("hMission", vw / 2, Math.min(vh - sB - 72, FY + FLOOR * K + 10));
   }
-  $("hint").style.left = (fx - colX()) + "px"; $("hint").style.width = W + "px";
+  $("hint").style.left = (fx - colX() + 12) + "px"; $("hint").style.width = Math.max(0, W - 24) + "px";
   bp.style.width = bp.style.height = "46px";
 }
 // sasaran papan [skala, pusat x, pusat y, perlu tabir]
@@ -1127,6 +1127,8 @@ function endAim(e, fire) {
 }
 cv.addEventListener("pointerup", (e) => endAim(e, true));
 cv.addEventListener("pointercancel", (e) => endAim(e, false));
+cv.addEventListener("lostpointercapture", (e) => endAim(e, false));
+window.addEventListener('blur',pause);
 function recallAll() { if (mode === "play" && core.fly) { $("bRecall").classList.remove("nudge"); core.recall(); SFX.tap(); } }
 function speedUp() { if (mode !== "play" || !core.fly) return; spd = spd >= 3 ? 1 : spd + 1; $("bSpeedN").textContent = spd >= 3 ? "x1" : "x" + (spd + 1); $("bSpeed").classList.remove("nudge"); SFX.tap(); }
 
@@ -1296,7 +1298,7 @@ $("kSkins").addEventListener("click", (e) => {
 function shareScore(seed, score) {
   KIT.share({ title: "Bola Pantul", text: "Aku sampai level " + score + " di Bola Pantul! Berani kalahkan?", url: KIT.challengeLink(SLUG, seed, score) });
 }
-function pause() { if (mode !== "play" && mode !== "count") return; mode = "pause"; $("cd").hidden = true; aimOn = false; aimId = null; KIT.ui.show($("sPause")); }
+function pause() { if (mode !== "play" && mode !== "count") return;const id=aimId;mode = "pause"; $("cd").hidden = true; aimOn = false; aimId = null;try{if(id!==null&&cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch(_){}KIT.ui.show($("sPause")); }
 function resume() { if (mode !== "pause") return; $("sPause").hidden = true; mode = "count"; cdT = 3; cdShown = 0; }
 
 /* ================= INPUT ================= */
@@ -1602,5 +1604,5 @@ function boot() {
 }
 boot();
 </script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

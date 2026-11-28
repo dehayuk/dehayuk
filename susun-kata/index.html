@@ -197,7 +197,7 @@ canvas{display:block}
 #uji{position:fixed;left:4px;top:4px;right:4px;bottom:4px;overflow:auto;z-index:99;background:rgba(0,0,0,.86);color:#fff;font:12px/1.35 monospace;padding:8px;white-space:pre-wrap;border-radius:8px}
 </style>
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/garden.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="garden" data-game="susun-kata"></script></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/studio/v2/assets/garden.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="garden" data-game="susun-kata"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body>
 <canvas id="cv" role="img" aria-label="Papan silang kata dan roda huruf"></canvas>
 <div id="sr" class="vhid" aria-live="polite"></div>
@@ -1298,7 +1298,7 @@ function shareScore(seed, score) {
   KIT.share({ title: "Susun Kata", text: (nm || "Aku") + " dapat " + fmtN(score) + " poin di Susun Kata. Teka-tekinya sama persis, berani kalahkan?", url });
 }
 // alat dan bilah info disembunyikan saat jeda agar tidak menutupi tombol panel
-function pause() { if (mode !== "play" && mode !== "clear") return; pmode = mode; mode = "pause"; sel = []; pid = -1; finger = null; $("tools").hidden = true; $("hInfo").hidden = true; KIT.ui.show($("sPause")); }
+function pause() { if (mode !== "play" && mode !== "clear") return; pmode = mode; mode = "pause";cancelPointer();$("tools").hidden = true; $("hInfo").hidden = true; KIT.ui.show($("sPause")); }
 let pmode = "play";
 function resume() { if (mode !== "pause") return; $("sPause").hidden = true; $("tools").hidden = false; $("hInfo").hidden = false; mode = pmode; }
 
@@ -1330,6 +1330,7 @@ on("bPalu", useLampuPalu);
 on("bBonus", () => { if (mode === "play" && G) say(G.board.bonus.size + " bonus · " + (4 - (ST.get("meter", 0) | 0)) + " lagi = 1 petunjuk"); }, isPlay);
 for (const b of document.querySelectorAll("[data-close]")) b.addEventListener("click", () => { SFX.tap(); b.closest(".dk-overlay").hidden = true; });
 cv.addEventListener("pointerdown", (e) => {
+  if(e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;
   if (mode === "clear") { if (clearT > 1) clearT = Math.max(clearT, 2.6); return; }
   if (mode !== "play" || pid >= 0) return; // jari kedua diabaikan
   e.preventDefault();
@@ -1345,6 +1346,9 @@ cv.addEventListener("pointermove", (e) => {
 function endPtr(e) { if (e.pointerId !== pid) return; pid = -1; if (mode === "play") selEnd(); else { sel = []; finger = null; } }
 cv.addEventListener("pointerup", endPtr);
 cv.addEventListener("pointercancel", (e) => { if (e.pointerId === pid) { pid = -1; sel = []; finger = null; prev.s = ""; } });
+function cancelPointer(){const id=pid;pid=-1;sel=[];finger=null;prev.s='';try{if(id>=0&&cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch(_){}}
+cv.addEventListener('lostpointercapture',e=>{if(e.pointerId===pid)cancelPointer();});
+window.addEventListener('blur',pause);
 // papan ketik: huruf, Hapus, Enter; Spasi = acak
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" || (e.key === "p" && mode !== "play")) {
@@ -1447,6 +1451,7 @@ function updTime() {
   if (v <= 0 && !b.spdOut) { b.spdOut = true; if (!b.done()) say("Bonus cepat habis · santai saja"); }
 }
 function render(dt) {
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)shake=0;
   const g = ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
   shake *= Math.pow(0.02, dt); if (shake < 0.3) shake = 0;
   drawBackdrop(dt);
@@ -1686,5 +1691,5 @@ function boot() {
 }
 boot();
 </script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

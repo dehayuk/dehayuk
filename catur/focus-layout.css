@@ -125,3 +125,16 @@ body{font-family:Nunito,"Segoe UI",sans-serif}
 }
 
 @media(prefers-reduced-motion:reduce){.pbar.on{transition:none}.pz{transition:none!important}}
+
+/* Keyboard squares are semantic controls, not a second click/drag engine. */
+#boardKeys{position:absolute;inset:0;z-index:9;pointer-events:none}
+.key-square{appearance:none;position:absolute;padding:0;border:0;border-radius:0;background:transparent;color:transparent;pointer-events:none;touch-action:none}
+.key-square:focus-visible{outline:3px solid #fff9de;outline-offset:-4px;box-shadow:inset 0 0 0 6px #253a72;background:#3865ad30}
+.key-square[aria-selected="true"]:focus-visible{background:#ffdf5245;box-shadow:inset 0 0 0 6px #634124}
+#promo{z-index:60;border-radius:12px;border:2px solid #eec766;background:#241a37;box-shadow:0 10px 30px #0009;overflow:hidden;pointer-events:auto}
+#promo button{min-width:44px;min-height:44px;background:#fff0c9;border:1px solid #ac8645;display:grid;place-items:center;padding:3px}
+#promo button:focus-visible{outline:3px solid #2457ad;outline-offset:-4px;background:#fff9e9}
+#promo button svg{width:100%;height:100%;pointer-events:none}
+#hTurn{font-size:14px!important}#hint{font-size:14px;line-height:1.4}.pbar .nm b{font-size:16px}
+#acts .dk-btn{font-size:14px!important;line-height:1.2!important}
+@media(max-width:520px){#hTurn{font-size:12px!important}.pbar .nm b{font-size:14px}#acts .dk-btn{font-size:14px!important}}

@@ -23,9 +23,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e6b45">
 <title>Taman Carita</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/font/font.css">
 <link rel="stylesheet" href="/kit/v1/kit.css">
 <style>
 :root{--dk-ink:#1a3a24;--dk-lbl:#4a6b52;--dk-p1:#fffdf5;--dk-p2:#eef7df;--dk-pe:#cde0b4;--dk-fd:'Baloo 2',system-ui,sans-serif;--dk-fb:'Nunito',system-ui,sans-serif}
@@ -101,7 +99,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
 .dkbtn.sec{background:#ffe77a}
 #uji{position:fixed;inset:0;z-index:99;margin:0;padding:16px;background:#0d1a12;color:#a5ff2f;font:13px/1.5 monospace;overflow:auto}
 </style>
-</head>
+<link rel="stylesheet" href="garden-experience.css?v=20261128-1">
+<link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body>
 <canvas id="bg"></canvas>
 
@@ -110,7 +109,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
   <a class="home" href="/" aria-label="Kembali ke beranda Dehayuk">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
   </a>
-  <div class="pill best-top">🏆 <span id="tBest">0</span></div>
+  <div class="pill best-top">Rekor <span id="tBest">0</span></div>
   <div class="pill lvl-top" id="tProg">Lv 1 · 🔥 0</div>
 
   <div class="logo-wrap">
@@ -128,8 +127,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
     <div class="chal-ban" id="chalBan" hidden>Tantangan: Kalahkan skor <b id="chalTarget">0</b>!</div>
     <button type="button" class="btn-main" id="bMain">MAIN</button>
     <div class="t-icons">
-      <button type="button" class="cbtn" id="bDaily" title="Main Harian">📅</button>
-      <button type="button" class="cbtn" id="bSet" title="Setelan">⚙️</button>
+      <button type="button" class="cbtn" id="bDaily" title="Main Harian">Harian</button>
+      <button type="button" class="cbtn" id="bSet" title="Setelan">Setelan</button>
+      <button type="button" class="cbtn" id="bHelp" title="Cara main">Cara main</button>
     </div>
   </div>
 </section>
@@ -137,31 +137,33 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
 <!-- LAYAR BERMAIN -->
 <section class="scr" id="sPlay" hidden>
   <div class="hud">
-    <button type="button" class="cbtn" id="bPause" aria-label="Jeda">⏸</button>
+    <button type="button" class="cbtn" id="bPause" aria-label="Jeda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
     <div class="hud-mid">
-      <div class="hud-score" id="hScore">0</div>
+      <div class="hud-score" id="hScore" aria-label="Skor panen" aria-live="polite">0</div>
       <div class="hud-sub">
         <span class="hud-tag" id="hTime">⏱ 90d</span>
         <span class="hud-tag combo" id="hCombo" hidden>🔥 x1</span>
       </div>
     </div>
-    <div class="pill">🏆 <span id="hBest">0</span></div>
+    <div class="pill">Rekor <span id="hBest">0</span></div>
+    <button type="button" class="cbtn" id="bPlayHelp" aria-label="Cara main">?</button>
   </div>
 
   <div class="order-bar">
-    <div class="order-left">🧺 Pesanan Desa (+8d):</div>
+    <div class="order-left">Pesanan desa · bonus 8 detik</div>
     <div class="order-chips" id="orderChips"></div>
   </div>
 
   <div class="garden-wrap">
-    <div class="garden-grid" id="gardenGrid"></div>
+    <div class="garden-grid" id="gardenGrid" role="group" aria-label="Kebun dengan 16 petak. Gunakan panah untuk memilih dan Enter untuk bertindak."></div>
   </div>
 
-  <div class="dock" id="seedDock"></div>
+  <p class="garden-help" id="gardenHint">Pilih bibit · tanam · siram · panen</p>
+  <div class="dock" id="seedDock" aria-label="Pilih bibit"></div>
 </section>
 
 <!-- PANEL JEDA -->
-<div class="ov" id="ovPause" hidden>
+<div class="ov" id="ovPause" data-dh-modal hidden>
   <div class="card">
     <h2>Jeda Kebun</h2>
     <div class="card-btns">
@@ -174,7 +176,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
 </div>
 
 <!-- LAYAR HASIL -->
-<div class="ov" id="ovRes" hidden>
+<div class="ov" id="ovRes" data-dh-modal hidden>
   <div class="card">
     <h2 id="rTitle">Panen Selesai!</h2>
     <div class="res-score" id="rScore">0</div>
@@ -187,7 +189,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
   </div>
 </div>
 
+<dialog id="gardenHelp" aria-labelledby="gardenHelpTitle"><h2 id="gardenHelpTitle">Kebun kecil, panen besar.</h2><ol><li>Pilih bibit di bawah. Angka di bawah bibit adalah skor panen, bukan uang.</li><li>Ketuk petak kosong untuk menanam, lalu ketuk tanaman untuk menyiram.</li><li>Saat bingkai petak berwarna emas, ketuk lagi untuk memanen.</li><li>Penuhi pesanan desa untuk bonus 50 skor dan 8 detik. Panen beruntun menaikkan kombo.</li></ol><p>Keyboard: panah memilih petak, Enter menanam/menyiram/panen, P untuk jeda. Harian memakai satu percobaan resmi; percobaan berikutnya adalah latihan.</p><button type="button" class="dkbtn pri" id="closeGardenHelp">Saya mengerti</button></dialog>
 <script src="/kit/v1/kit.js"></script>
+<script src="garden-art.js?v=20261128-1"></script>
 <script>
 (() => {
   'use strict';
@@ -205,12 +209,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
   const qp = new URLSearchParams(location.search);
   const IS_COVER = qp.get('cover') === '1';
   const IS_UJI = qp.get('uji') === '1';
-  const hashMatch = /#t=(\d+)-(\d+)/.exec(location.hash || '');
-  let challengeTarget = hashMatch ? Number(hashMatch[2]) : 0;
+  const challenge = K.readChallenge ? K.readChallenge() : null;
+  let challengeTarget = challenge ? challenge.score : 0;
 
   let best = Number(store.get('best', 0) || 0);
   let playing = false, paused = false, dailyMode = false;
   let rngState = 1;
+  let runSeed = 1, dailyPractice = false, focusedPlot = 0;
   let selectedCrop = 0;
   let score = 0, timeLeft = 90, combo = 0, lastHarvestAt = 0;
   let plots = [], order = {}, timerId = 0;
@@ -227,8 +232,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
 
   function sfx(name) {
     try {
-      if (K.sound && K.sound[name]) K.sound[name]();
-      else if (K.sfx && K.sfx.play) K.sfx.play(name);
+      if (K.audio) {
+        if (name === 'win') K.audio.chord([523.25,659.25,783.99], {dur:.12,vol:.1,stagger:.035});
+        else K.audio.tone({freq:name === 'pop' ? 660 : 440,dur:.045,vol:.1,slideTo:name === 'pop'?880:560});
+      }
     } catch {}
   }
 
@@ -250,39 +257,42 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
   function renderOrder() {
     $('orderChips').innerHTML = Object.values(order).map((o) => {
       const done = o.got >= o.need;
-      return `<span class="ochip ${done ? 'done' : ''}">${o.crop.emoji} ${Math.min(o.got, o.need)}/${o.need}</span>`;
+      return `<span class="ochip ${done ? 'done' : ''}" aria-label="Pesanan ${o.crop.name}: ${Math.min(o.got,o.need)} dari ${o.need}">${DehayukGardenArt.crop(o.crop.id,1,'order-'+o.crop.id)} ${Math.min(o.got, o.need)}/${o.need}</span>`;
     }).join('');
   }
 
   function renderDock() {
+    const focused = document.activeElement?.closest('[data-crop]')?.dataset.crop;
     $('seedDock').innerHTML = CROPS.map((c, i) => `
-      <button type="button" class="seed-btn ${selectedCrop === i ? 'on' : ''}" data-crop="${i}">
-        <span style="font-size:20px">${c.emoji}</span>
+      <button type="button" class="seed-btn ${selectedCrop === i ? 'on' : ''}" data-crop="${i}" aria-pressed="${selectedCrop === i}" aria-label="Pilih bibit ${c.name}, panen ${c.pts} skor, siram ${c.steps} kali">
+        <span class="seed-art">${DehayukGardenArt.crop(c.id,1,'seed-'+i)}</span>
         <b>${c.name}</b>
-        <small>+${c.pts}</small>
+        <small>+${c.pts} skor</small>
       </button>
     `).join('');
+    if(focused !== undefined) $('seedDock').querySelector(`[data-crop="${focused}"]`)?.focus({preventScroll:true});
   }
 
   function renderPlots() {
+    const focused = document.activeElement?.closest('[data-plot]')?.dataset.plot;
     $('gardenGrid').innerHTML = plots.map((p, idx) => {
-      if (!p.crop) return `<button type="button" class="plot" data-plot="${idx}" aria-label="Petak kosong"><span class="plot-emoji" style="opacity:.25">＋</span></button>`;
+      if (!p.crop) return `<button type="button" class="plot" data-plot="${idx}" tabindex="${idx===focusedPlot?0:-1}" aria-label="Petak ${idx+1} kosong. Tanam ${CROPS[selectedCrop].name}.">${DehayukGardenArt.soil()}</button>`;
       const c = p.crop;
       const pct = Math.min(100, Math.round((p.water / c.steps) * 100));
       const ready = p.water >= c.steps;
-      const icon = ready ? c.emoji : p.water === 0 ? c.seed : '🌱';
       return `
-        <button type="button" class="plot ${p.water > 0 && !ready ? 'wet' : ''} ${ready ? 'ready' : ''}" data-plot="${idx}" aria-label="${c.name}">
-          <span class="plot-emoji">${icon}</span>
+        <button type="button" class="plot ${p.water > 0 && !ready ? 'wet' : ''} ${ready ? 'ready' : ''}" data-plot="${idx}" tabindex="${idx===focusedPlot?0:-1}" aria-label="Petak ${idx+1}, ${c.name}. ${ready?'Siap panen '+c.pts+' skor.':'Siram '+(c.steps-p.water)+' kali lagi.'}">
+          ${DehayukGardenArt.crop(c.id,.25+.75*p.water/c.steps,'plot-'+idx)}
           <span class="plot-bar"><i style="width:${pct}%"></i></span>
         </button>
       `;
     }).join('');
+    if(focused !== undefined) $('gardenGrid').querySelector(`[data-plot="${focused}"]`)?.focus({preventScroll:true});
   }
 
   function updateHud() {
-    $('hScore').textContent = String(score);
-    $('hTime').textContent = `⏱ ${Math.max(0, timeLeft)}d`;
+    if($('hScore').textContent!==String(score))$('hScore').textContent = String(score);
+    $('hTime').textContent = `${Math.max(0, timeLeft)} detik`;
     $('hBest').textContent = String(Math.max(best, score));
     const cEl = $('hCombo');
     if (combo > 1) { cEl.hidden = false; cEl.textContent = `🔥 x${combo}`; }
@@ -340,7 +350,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
 
   function startGame(isDaily) {
     dailyMode = Boolean(isDaily);
-    const seed = dailyMode && K.dailySeed ? K.dailySeed(SLUG) : (hashMatch ? Number(hashMatch[1]) : (Date.now() & 0x7fffffff));
+    const seed = dailyMode && K.dailySeed ? K.dailySeed(SLUG) : (challenge ? challenge.seed : (Date.now() & 0x7fffffff));
     seedRng(seed);
     playing = true;
     paused = false;
@@ -348,6 +358,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
     timeLeft = 90;
     combo = 0;
     plots = Array.from({ length: 16 }, () => ({ crop: null, water: 0 }));
+    runSeed=seed;focusedPlot=0;
+    if(dailyMode){const today=K.dateKey();dailyPractice=store.get('dailyAttempt','')===today;if(!dailyPractice)store.set('dailyAttempt',today);}else dailyPractice=false;
+    $('gardenHint').textContent=(dailyMode?(dailyPractice?'Latihan harian · ':'Harian resmi · '):'')+'Pilih bibit · tanam · siram · panen';
     $('sTitle').hidden = true;
     $('ovPause').hidden = true;
     $('ovRes').hidden = true;
@@ -373,7 +386,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
       best = score;
       store.set('best', best);
     }
-    try { if (K.progress && K.progress.record) K.progress.record(SLUG, score); } catch {}
+    try { if (K.progress && K.progress.record) K.progress.record({game:SLUG,score}); } catch {}
     $('rScore').textContent = String(score);
     $('rTitle').textContent = isNew ? 'Rekor Baru!' : 'Panen Selesai!';
     $('rNote').textContent = challengeTarget > 0
@@ -387,12 +400,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
   const cv = $('bg'), ctx = cv.getContext('2d');
   let clouds = [{ x: 40, y: 60, w: 90 }, { x: 220, y: 110, w: 120 }, { x: 420, y: 75, w: 80 }];
   function drawBg() {
-    cv.width = innerWidth;
-    cv.height = innerHeight;
-    ctx.clearRect(0, 0, cv.width, cv.height);
+    const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;
+    if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = 'rgba(255,255,255,0.65)';
     clouds.forEach((c) => {
-      c.x = (c.x + 0.25) % (cv.width + 140);
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden)c.x = (c.x + 0.15) % (w + 140);
       const px = c.x - 70;
       ctx.beginPath();
       ctx.arc(px, c.y, c.w * 0.25, 0, Math.PI * 2);
@@ -406,11 +420,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
 
   if (IS_COVER) document.body.classList.add('cover');
   refreshTitle();
+  document.querySelectorAll('.cover-plant').forEach((el,i)=>{el.innerHTML=DehayukGardenArt.crop(['padi','mangga','melati'][i],1,'title-'+i);});
+
+  function pauseGame(){if(playing&&!paused){paused=true;$('ovPause').hidden=false;}}
+  function showHelp(){pauseGame();if(!$('gardenHelp').open)$('gardenHelp').showModal();}
+  $('bHelp').onclick=showHelp;$('bPlayHelp').onclick=showHelp;$('closeGardenHelp').onclick=()=>$('gardenHelp').close();
 
   $('bMain').onclick = () => startGame(false);
   $('bDaily').onclick = () => startGame(true);
   $('bSet').onclick = () => K.ui && K.ui.openSettings && K.ui.openSettings();
-  $('bPause').onclick = () => { if (playing) { paused = true; $('ovPause').hidden = false; } };
+  $('bPause').onclick = pauseGame;
   $('pResume').onclick = () => { if (!$('ovPause').hidden) { paused = false; $('ovPause').hidden = true; } };
   $('pRestart').onclick = () => { if (!$('ovPause').hidden) startGame(dailyMode); };
   $('pSet').onclick = () => { if (!$('ovPause').hidden && K.ui && K.ui.openSettings) K.ui.openSettings(); };
@@ -419,17 +438,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
   $('rMenu').onclick = () => { if (!$('ovRes').hidden) { $('ovRes').hidden = true; $('sPlay').hidden = true; $('sTitle').hidden = false; refreshTitle(); } };
   $('rShare').onclick = () => {
     if ($('ovRes').hidden) return;
-    if (K.share) K.share({ title: 'Taman Carita', text: `Skorku di Taman Carita: ${score}! Berani kalahkan?`, url: K.challengeLink ? K.challengeLink(SLUG, rngState, score) : location.href });
+    if (K.share) K.share({ title: 'Taman Carita', text: `Skorku di Taman Carita: ${score}! Berani kalahkan?`, url: K.challengeLink ? K.challengeLink(SLUG, runSeed, score) : location.href });
   };
 
   $('seedDock').addEventListener('click', (e) => {
     const b = e.target.closest('[data-crop]');
-    if (b) { selectedCrop = Number(b.dataset.crop); renderDock(); }
+    if (b && playing && !paused) { selectedCrop = Number(b.dataset.crop); renderDock(); renderPlots(); }
   });
   $('gardenGrid').addEventListener('click', (e) => {
     const p = e.target.closest('[data-plot]');
-    if (p) tapPlot(Number(p.dataset.plot));
+    if (p) {focusedPlot=Number(p.dataset.plot);tapPlot(focusedPlot);}
   });
+  $('gardenGrid').addEventListener('keydown',e=>{const b=e.target.closest('[data-plot]');if(!b||!playing||paused)return;const offset={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[e.key];if(offset){e.preventDefault();focusedPlot=Math.max(0,Math.min(15,Number(b.dataset.plot)+offset));$('gardenGrid').querySelectorAll('[data-plot]').forEach(el=>el.tabIndex=Number(el.dataset.plot)===focusedPlot?0:-1);$('gardenGrid').querySelector(`[data-plot="${focusedPlot}"]`).focus();}});
+  document.addEventListener('keydown',e=>{if(e.repeat||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||$('gardenHelp').open||document.querySelector('.dk-overlay:not([hidden])'))return;if(e.key.toLowerCase()==='p'||e.key==='Escape'){if(!playing)return;e.preventDefault();if(paused)$('pResume').click();else pauseGame();}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame();});
 
   if (IS_UJI) {
     const pre = document.createElement('pre');
@@ -457,5 +479,5 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg
   }
 })();
 </script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

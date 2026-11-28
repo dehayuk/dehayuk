@@ -206,7 +206,7 @@ canvas{display:block}
 #uji{position:fixed;left:4px;top:4px;right:4px;bottom:4px;overflow:auto;z-index:99;background:rgba(0,0,0,.86);color:#fff;font:12px/1.35 monospace;padding:8px;white-space:pre-wrap;border-radius:8px}
 </style>
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/lapis.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="lapis" data-game="tumpuk-lapis"></script></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/studio/v2/assets/lapis.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="lapis" data-game="tumpuk-lapis"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body>
 <canvas id="cv" role="img" aria-label="Menara kue lapis"></canvas>
 <div id="sr" class="vhid" aria-live="polite"></div>
@@ -1310,7 +1310,8 @@ on("rNormal", () => { if (mode === "over") startGame("normal"); });
 on("rShare", () => { if (mode === "over") shareScore(seedNow, core.n, lastRek); });
 on("rMenu", () => { if (mode === "over") toTitle(); });
 for (const b of document.querySelectorAll("[data-close]")) b.addEventListener("click", () => { SFX.tap(); b.closest(".dk-overlay").hidden = true; });
-cv.addEventListener("pointerdown", (e) => { if (mode === "play") { e.preventDefault(); tapDrop(); } else skipEnding(); });
+cv.addEventListener("pointerdown", (e) => {if(e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;if (mode === "play") { e.preventDefault(); tapDrop(); } else skipEnding(); });
+window.addEventListener('blur',pause);
 document.addEventListener("keydown", (e) => {
   if (document.querySelector("#lpDialog[open]")) return;
   if ((e.key === " " || e.key === "Enter") && (mode === "play" || mode === "ending")) { e.preventDefault(); if (!e.repeat) { if (mode === "play") tapDrop(); else skipEnding(); } return; }
@@ -1369,6 +1370,7 @@ function frameCore(ts) {
   render(dt);
 }
 function render(dt) {
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){shake=0;flash=0;vign=0;wobT=0;bobT=0;}
   const c = activeCore(), g = ctx;
   shake *= Math.pow(0.02, dt); if (shake < 0.3) shake = 0;
   if (desT > 0) desT -= dt; if (bobT > 0) bobT -= dt; if (sqT > 0) sqT -= dt; if (wobT > 0) wobT -= dt; if (flash > 0) flash -= dt; if (vign > 0) vign -= dt;
@@ -1662,5 +1664,5 @@ function boot() {
 }
 boot();
 </script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

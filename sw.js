@@ -9,11 +9,15 @@ const WITHDRAWN_PAGE="<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><
 // - Tombol "Simpan semua game" di halaman Main Offline menyimpan semua game sekaligus.
 // - Saat online, halaman selalu diambil yang terbaru; simpanan hanya dipakai bila jaringan gagal.
 // Naikkan VERSI bila daftar KERANGKA berubah. Simpanan lama dihapus otomatis.
-const VERSI = "dehayuk-v4";
+const VERSI = "dehayuk-v5";
 const KERANGKA = [
   "/", "/katalog.js", "/manifest.webmanifest",
   "/pwa.css", "/pwa.js",
   "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css",
+  "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1",
+  "/portal-experience.css?v=20261128-1",
+  "/taman-carita/garden-art.js", "/taman-carita/garden-experience.css",
+  "/oyen-nyebrang/gambar.js?v=experience-20261128", "/jatuh-buah/preferensi.js?v=experience-20261128",
   "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2",
   "/ikon/ikon-192.png", "/ikon/ikon-512.png",
   "/ikon/ikon-maskable-192.png", "/ikon/ikon-maskable-512.png",
@@ -93,6 +97,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   const sendiri = url.origin === self.location.origin;
   if (sendiri && withdrawn(url.pathname)) { e.respondWith(Promise.resolve(new Response(WITHDRAWN_PAGE,{status:410,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}}))); return; }
+  // A cached HTML fallback must never masquerade as a live online service.
+  if (sendiri && /^\/(?:\.netlify\/functions|api)(?:\/|$)/.test(url.pathname)) return;
   if (!sendiri && !HURUF_GOOGLE.test(req.url)) return; // iklan, WhatsApp, dan lainnya tidak disentuh
   if (sendiri && (url.pathname === "/sw.js" || url.pathname.startsWith("/android/"))) return;
   // Permintaan huruf dari Google dijawab dengan huruf Dehayuk yang disimpan sendiri: sama bentuknya, dan jalan offline.

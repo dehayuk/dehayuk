@@ -166,7 +166,7 @@ canvas{display:block}
 <link rel="stylesheet" href="perjalanan.css">
 <link rel="stylesheet" href="penyajian.css">
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/warung.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="warung" data-game="jajan-manis"></script></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/studio/v2/assets/warung.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="warung" data-game="jajan-manis"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body>
 <canvas id="cv" role="img" aria-label="Papan jajanan pasar"></canvas>
 <div id="sr" class="vhid" aria-live="polite"></div>
@@ -1629,7 +1629,7 @@ function shareScore(seed, score, n, isDaily, version = runVersion) {
 }
 function pause() {
   if (mode !== "play") return;
-  mode = "pause"; drag = null; $("pGoals").innerHTML = def ? goalHTML(def) : ""; KIT.ui.show($("sPause"));
+  mode = "pause";cancelInput();$("pGoals").innerHTML = def ? goalHTML(def) : ""; KIT.ui.show($("sPause"));
 }
 function resume() { if (mode !== "pause") return; $("sPause").hidden = true; mode = "play"; }
 
@@ -1689,6 +1689,9 @@ cv.addEventListener("pointermove", (e) => {
 });
 const endDrag = (e) => { if (drag && drag.id === e.pointerId) { drag = null; if (e.type === "pointercancel") { sel = -1; queued = null; } } };
 cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
+function cancelInput(){const id=drag&&drag.id;drag=null;sel=-1;queued=null;try{if(id!=null&&cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch(_){}}
+cv.addEventListener('lostpointercapture',e=>{if(drag&&drag.id===e.pointerId)cancelInput();});
+window.addEventListener('blur',pause);
 // papan ketik: panah pindah, Spasi/Enter pilih
 let kc = 27;
 document.addEventListener("keydown", (e) => {
@@ -1871,5 +1874,5 @@ function boot() {
 }
 boot();
 </script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

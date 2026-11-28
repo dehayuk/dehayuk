@@ -1,0 +1,12 @@
+/* Keep the board clear; detailed pit controls appear only when requested. */
+#boardControls{position:fixed;left:max(12px,var(--dk-sl));bottom:calc(12px + var(--dk-sb));z-index:12;pointer-events:auto;min-width:48px;min-height:44px;padding:8px;border-radius:13px;border:1px solid #f1ca76;background:linear-gradient(#53311d,#2c1c16);box-shadow:0 3px 0 #180e0a;color:#fff4d3;font:900 14px Nunito,system-ui;text-shadow:none}
+#boardControls[aria-expanded=true]{background:#fff0ba;color:#432313}
+#pitPanel{position:fixed;left:max(12px,var(--dk-sl));bottom:calc(66px + var(--dk-sb));z-index:15;pointer-events:auto;width:min(360px,calc(100vw - 24px));border:1px solid #f2ce86;border-radius:18px;background:linear-gradient(#50351ff5,#271a14fa);padding:14px;box-shadow:0 15px 50px #160c0b99;color:#fff7df;font-family:Nunito,system-ui;text-shadow:none}
+.pit-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pit-head strong{font-size:18px}.pit-head button{flex:none;width:44px;height:44px;border:1px solid #d4b375;border-radius:12px;background:#fff2cc15;color:#fff6da;font:800 28px/1 Nunito}
+#pitSummary{font-size:13px;line-height:1.5;color:#f1dcb6;margin:7px 0 12px}
+#pitButtons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#pitButtons button{min-height:58px;border:1px solid #f5c26f;border-radius:12px;background:linear-gradient(#ffedbd,#eab963);color:#432714;padding:7px 4px;font-family:Nunito,system-ui;cursor:pointer;box-shadow:0 3px #8b5528}
+#pitButtons b{font-size:18px;display:block}#pitButtons span{font-size:12px;display:block;margin-top:2px}#pitButtons button:disabled{background:#261d18;color:#cdbfa7;border-color:#8f7859;box-shadow:none}
+#pitPanel>small{font-size:12px;line-height:1.45;color:#e5d4b9;display:block;margin-top:12px}
+#boardControls:focus-visible,#pitPanel button:focus-visible{outline:3px solid #fff9d9;outline-offset:3px}
+#hud #bPause{width:44px!important;height:44px!important}#hTurn{font-size:20px;padding:7px 15px;border-width:2px}#hud .hr small{font-size:14px;min-height:28px;display:grid;place-items:center}#hint{font-size:16px;line-height:1.4}
+@media(max-height:440px){#pitPanel{width:320px;padding:10px;bottom:12px;left:72px;max-height:calc(100dvh - 24px);overflow:auto}#pitButtons button{min-height:48px;padding:4px}#pitSummary{margin:3px 0 8px}.pit-head strong{font-size:16px}}

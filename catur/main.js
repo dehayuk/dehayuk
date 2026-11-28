@@ -108,6 +108,59 @@ const MUSIC = { step: 0.26, root: 45, chords: [0, 8, 3, 10], melody: [7, -1, -1,
 /* ================= KANVAS & TATA LETAK ================= */
 const cv = $("cv"), ctx = cv.getContext("2d"), fx = $("fx"), fctx = fx.getContext("2d"), bw = $("bw"), bsq = $("bsq"), pcs = $("pcs"), hl = $("hl"), dotsEl = $("dots"), arrowEl = $("arrow");
 let vw = 0, vh = 0, dpr = 1, sT = 0, sB = 0, sL = 0, sR = 0, LAND = false, S = 320, SZ = 40, BX = 0, BY = 0;
+
+/* A roving keyboard grid mirrors the same board/engine used by touch and drag. */
+let keyboardSquare = 12, boardKeys = null;
+function focusSquare(i) {
+keyboardSquare = Math.max(0, Math.min(63, i)); syncBoardAccessibility();
+const el = boardKeys && boardKeys.querySelector('[data-square="' + keyboardSquare + '"]');
+if (el) el.focus({ preventScroll: true });
+}
+function syncBoardAccessibility() {
+if (!G || !G.info || bw.hidden) return;
+if (!boardKeys) {
+boardKeys = document.createElement("div"); boardKeys.id = "boardKeys"; boardKeys.setAttribute("role", "grid");
+boardKeys.setAttribute("aria-rowcount", "8"); boardKeys.setAttribute("aria-colcount", "8");
+boardKeys.setAttribute("aria-describedby", "boardKeyboardHelp");
+for (let r = 0; r < 8; r++) {
+const row = document.createElement("div"); row.setAttribute("role", "row");
+for (let c = 0; c < 8; c++) { const i = r * 8 + c, el = document.createElement("button"); el.type = "button"; el.className = "key-square"; el.dataset.square = i; el.setAttribute("role", "gridcell"); row.appendChild(el); }
+boardKeys.appendChild(row);
+}
+bw.appendChild(boardKeys);
+boardKeys.addEventListener("focusin", (e) => { const el = e.target.closest("[data-square]"); if (el) { keyboardSquare = +el.dataset.square; syncBoardAccessibility(); } });
+boardKeys.addEventListener("keydown", (e) => {
+const el = e.target.closest("[data-square]"); if (!el || mode !== "play" || document.querySelector(".dk-overlay:not([hidden]),dialog[open]")) return;
+const i = +el.dataset.square, c = i % 8, r = Math.floor(i / 8), flip = G.flip ? -1 : 1;
+let target = i;
+if (e.key === "ArrowRight") target = r * 8 + Math.max(0, Math.min(7, c + flip));
+else if (e.key === "ArrowLeft") target = r * 8 + Math.max(0, Math.min(7, c - flip));
+else if (e.key === "ArrowDown") target = Math.max(0, Math.min(7, r - flip)) * 8 + c;
+else if (e.key === "ArrowUp") target = Math.max(0, Math.min(7, r + flip)) * 8 + c;
+else if (e.key === "Home") target = r * 8 + (G.flip ? 7 : 0);
+else if (e.key === "End") target = r * 8 + (G.flip ? 0 : 7);
+else if (e.key === "Escape" && G.sel >= 0) { e.preventDefault(); e.stopPropagation(); G.sel = -1; drawHL(); return; }
+else if (e.key === "Enter" || e.key === " ") {
+e.preventDefault(); e.stopPropagation();
+if (phase !== "input" || !humanTurn()) { $("sr").textContent = "Tunggu giliranmu untuk melangkah."; return; }
+if (G.sel >= 0 && G.sel !== i && targetsOf(G.sel).includes(i)) { tryHuman(G.sel, i, false); }
+else if (ownPiece(i)) { G.sel = G.sel === i ? -1 : i; SFX.pick(); drawHL(); const n = targetsOf(i).map(sqn); $("sr").textContent = G.sel < 0 ? "Pilihan dibatalkan." : sqn(i) + " dipilih. Tujuan: " + n.join(", "); }
+else $("sr").textContent = "Pilih bidakmu, lalu kotak tujuan yang sah.";
+return;
+} else return;
+e.preventDefault(); e.stopPropagation(); focusSquare(target);
+});
+}
+const legal = G.sel >= 0 ? targetsOf(G.sel) : [];
+boardKeys.setAttribute("aria-label", "Papan catur. Giliran " + (G.info.giliran === "w" ? "putih" : "hitam") + (G.info.skak ? ", skak" : ""));
+for (const el of boardKeys.querySelectorAll("[data-square]")) {
+const i = +el.dataset.square, ch = G.info.papan[i], xy = sqXY(i), piece = ch === "." ? "kosong" : PNM[ch.toLowerCase()] + (ch === ch.toUpperCase() ? " putih" : " hitam");
+el.style.cssText = "left:" + xy[0] + "px;top:" + xy[1] + "px;width:" + SZ + "px;height:" + SZ + "px";
+el.tabIndex = i === keyboardSquare ? 0 : -1; el.setAttribute("aria-label", sqn(i) + ", " + piece + (legal.includes(i) ? ", tujuan sah" : ""));
+el.setAttribute("aria-selected", String(G.sel === i)); el.setAttribute("aria-rowindex", String((G.flip ? Math.floor(i / 8) : 7 - Math.floor(i / 8)) + 1));
+el.setAttribute("aria-colindex", String((G.flip ? 7 - i % 8 : i % 8) + 1));
+}
+}
 let mode = "title", phase = "", G = null, time = 0;
 let chessOnline=null,onlineRoom=null;
 const isOnline=()=>G?.kind==="online";
@@ -248,6 +301,7 @@ let d = "";
 if (G.sel >= 0 && OPT.dots) for (const t of targetsOf(G.sel)) { const [x, y] = sqXY(t); d += '<div class="dot' + (G.info.papan[t] !== "." || isEp(G.sel, t) ? " cap" : "") + '" style="width:' + SZ + "px;height:" + SZ + "px;transform:translate(" + x + "px," + y + 'px)"></div>'; }
 dotsEl.innerHTML = d;
 arrowEl.innerHTML = G.hint ? arrowSVG(G.hint) : "";
+syncBoardAccessibility();
 }
 function isEp(fr, to) { const p = G.info.papan[fr]; return (p === "P" || p === "p") && (fr & 7) !== (to & 7) && G.info.papan[to] === "."; }
 function targetsOf(i) { const n = sqn(i), out = []; for (const u of G.info.legal) if (u.slice(0, 2) === n) { const t = sqi(u.slice(2, 4)); if (out.indexOf(t) < 0) out.push(t); } return out; }
@@ -455,6 +509,7 @@ if (o.me) G.me = o.me; else { G.me = ST.get("warna", "w") === "b" ? "b" : "w"; S
 G.k = o.k || CT.baru(); if (o.saved) Object.assign(G, o.saved);
 G.info = CT.info(G.k);
 if (kind === "duo") G.flip = OPT.putar && G.info.giliran === "b"; else G.flip = G.me === "b";
+keyboardSquare = G.flip ? 52 : 12;
 const st = G.k.langkah; if (st.length) { const u = st[st.length - 1]; G.last = [sqi(u.slice(0, 2)), sqi(u.slice(2, 4))]; }
 showPlayUI(); renderAll(G.info.papan, true); drawSquares(); drawHL(); updateBars(); updateStrip();
 $("hTag").textContent = kind === "duo" ? "Berdua" : LVN[G.lv]; $("aHintN").textContent = G.hints; $("aHint").disabled = G.hints <= 0;
@@ -475,6 +530,7 @@ setTimeout(() => { if (!G || G !== g || G.k !== k) return; if (mode === "pause")
 function hintText(s) { const h = $("hint"); h.textContent = s; h.hidden = !s; }
 function setTurnChip(txt, cls) {
 const t = $("hTurn"); $("hTurnT").textContent = txt; t.className = cls || ""; void t.offsetWidth; t.classList.add("go"); $("sr").textContent = txt;
+requestAnimationFrame(syncBoardAccessibility);
 }
 function nextTurn() {
 if (!G || mode !== "play") return;
@@ -632,16 +688,23 @@ phase = "anim"; commitMove(u, true, dropped);
 function openPromo(fr, to, dropped) {
 phase = "promo"; G.promoFr = fr; const e = EL[fr]; if (e && dropped) { const [x, y] = sqXY(to); e.style.transform = "translate(" + x + "px," + y + "px)"; }
 const col = G.info.giliran, box = document.createElement("div"); box.id = "promo";
-const [x, y] = sqXY(to), down = y < S / 2;
-box.style.left = BX + x - 3 + "px"; box.style.top = (down ? BY + y - 3 : BY + y + SZ - SZ * 4 - 3) + "px"; box.style.width = SZ + 6 + "px"; box.style.position = "fixed";
+const [x, y] = sqXY(to), down = y < S / 2, choiceSize = Math.max(44, SZ);
+box.style.left = Math.max(4, Math.min(vw-choiceSize-10, BX+x-3)) + "px"; box.style.top = Math.max(4, Math.min(vh-choiceSize*4-10, down ? BY+y-3 : BY+y+SZ-choiceSize*4-3)) + "px"; box.style.width = choiceSize + 6 + "px"; box.style.position = "fixed";
 const order = down ? "qnrb" : "bnrq";
-box.innerHTML = [...order].map((t) => '<button data-t="' + t + '" style="width:' + SZ + "px;height:" + SZ + 'px" aria-label="Promosi">' + pieceSVG(col === "w" ? t.toUpperCase() : t) + "</button>").join("");
+box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Pilih bidak promosi");
+box.innerHTML = [...order].map((t) => '<button data-t="' + t + '" style="width:' + choiceSize + "px;height:" + choiceSize + 'px" aria-label="Promosikan menjadi ' + PNM[t] + '">' + pieceSVG(col === "w" ? t.toUpperCase() : t) + "</button>").join("");
 $("col").appendChild(box);
+requestAnimationFrame(() => { if (box.isConnected) box.querySelector("button").focus({ preventScroll: true }); });
+box.addEventListener("keydown", (ev) => {
+if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); box.remove(); phase = "input"; if (EL[fr]) placeEl(EL[fr], fr); focusSquare(fr); }
+else if (ev.key === "Tab") { const list = [...box.querySelectorAll("button")], at = list.indexOf(document.activeElement); ev.preventDefault(); list[(at + (ev.shiftKey ? -1 : 1) + list.length) % list.length].focus(); }
+});
 const t0 = now();
 box.addEventListener("click", (ev) => {
 // ketukan yang membuka pemilih jatuh tepat di atas tombol ratu: klik dari gerakan yang sama diabaikan
 const b = ev.target.closest("[data-t]"); if (!b || (ev.isTrusted && !dropped && now() - t0 < 350)) return; box.remove(); phase = "input";
 humanMove(sqn(fr) + sqn(to) + b.dataset.t, dropped);
+if (boardKeys) focusSquare(to);
 });
 const cancel = (ev) => { if (!box.isConnected) { document.removeEventListener("pointerdown", cancel, true); return; } if (box.contains(ev.target)) return; box.remove(); document.removeEventListener("pointerdown", cancel, true); if (phase === "promo") { phase = "input"; if (EL[fr]) placeEl(EL[fr], fr); } };
 setTimeout(() => document.addEventListener("pointerdown", cancel, true), 0);

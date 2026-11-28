@@ -146,9 +146,11 @@ canvas{display:block}
 #uji{position:fixed;left:4px;top:4px;right:4px;bottom:4px;overflow:auto;z-index:99;background:rgba(0,0,0,.86);color:#fff;font:12px/1.35 monospace;padding:8px;white-space:pre-wrap;border-radius:8px}
 </style>
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/neon.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="neon" data-game="blok-ledak"></script><script src="/studio/v3/materials.js?v=20261022-objects"></script></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/studio/v2/assets/neon.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="neon" data-game="blok-ledak"></script><script src="/studio/v3/materials.js?v=20261022-objects"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body>
-<canvas id="cv"></canvas>
+<canvas id="cv" tabindex="0" aria-label="Papan Blok Ledak. Seret bentuk ke papan, atau pilih bentuk dengan tombol 1 sampai 3, geser dengan panah, lalu Enter untuk menempatkan."></canvas>
+<p id="inputHelp" hidden><span class="touch-help">Seret bentuk · Lengkapi baris atau kolom</span><span class="keyboard-help">1–3 pilih bentuk · Panah geser · Enter pasang</span></p>
+<span id="inputStatus" class="input-status" role="status" aria-live="polite"></span>
 <div id="probe"></div>
 <div id="col">
   <section id="sTitle" class="scr">
@@ -557,6 +559,7 @@ function rot90(src) { const c = mk(src.height, src.width), g = c.getContext("2d"
 /* ================= TATA LETAK ================= */
 const $ = (id) => document.getElementById(id);
 const cv = $("cv"), ctx = cv.getContext("2d"), colEl = $("col");
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let vw = 0, vh = 0, dpr = 1, colX = 0, colW = 0, sT = 0, sB = 0;
 let BO = 0, F = 0, C = 0, BX = 0, BY = 0, bx = 0, by = 0, TS = 0.5, trayX = 0, trayY = 0, trayH = 0, trayW = 0, LAND = false;
 let BG = null, RAYS = null, BOARD = null, SHELF = null, BLK = [], WHITE = null, STAR = null, FLARE = null, GLH = null, GLV = null, SHADOW = null;
@@ -868,7 +871,7 @@ function startGame(k, seed) {
   updFit(); updCombo(0);
   hideAll(); $("hud").hidden = false; $("hBest").textContent = recPrev; $("hBestP").classList.remove("live"); $("hScore").textContent = "0";
   const tag = $("hTag"); tag.hidden = k === "normal"; tag.textContent = k === "daily" ? "Harian" : k === "practice" ? "Latihan" : "Tantangan";
-  mode = "play";
+  mode = "play";cv.focus({preventScroll:true});
 }
 function endGame() {
   mode = "over";
@@ -961,7 +964,7 @@ function shareScore(seed, score) {
 function pause() { if (mode !== "play") return; mode = "pause"; if (dragK >= 0) cancelDrag(); KIT.ui.show($("sPause")); }
 
 /* ================= INPUT ================= */
-function on(id, fn) { $(id).addEventListener("click", (e) => { SFX.tap(); fn(e); }); }
+function on(id, fn) { $(id).addEventListener("click", (e) => { const b=$(id),overlay=b.closest('.dk-overlay');if(b.disabled||(overlay&&overlay.hidden)||(id[0]==='r'&&mode!=='over')||(id[0]==='p'&&mode!=='pause')||(id==='bMain'&&mode!=='title'))return;SFX.tap();fn(e); }); }
 on("bMain", () => leaveTitle(() => chal ? startGame("chal", chal.seed) : startGame("normal")));
 on("bHarian", openHarian); on("bTantang", openTantang); on("bKoleksi", openKoleksi); on("bPeringkat", () => KIT.papan && KIT.papan.buka(SLUG)); on("bSetelan", () => KIT.ui.openSettings());
 on("dPlay", () => { const k = daily() ? "practice" : "daily"; $("sHarian").hidden = true; leaveTitle(() => startGame(k, KIT.dailySeed(SLUG))); });
@@ -996,7 +999,7 @@ function beginDrag(k, x, y, touch, pid) {
   dragK = k; dragPid = pid; fx0 = x; fy0 = y; touchLift = touch; liftT = 0; dsc = TS; dscV = 0; retK = -1;
   snap(); SFX.pick(); KIT.vibrate(8);
 }
-function cancelDrag() { startReturn(); dragK = -1; dragPid = -1; gOk = 0; }
+function cancelDrag() { const id=dragPid;startReturn(); dragK = -1; dragPid = -1; gOk = 0;try{if(id>=0&&cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch(_){} }
 function startReturn() { if (dragK < 0) return; const s = core.ts[dragK]; retK = dragK; retT = 0; retX = fx0; retY = pieceCenterY(s); }
 function inTrayArea(x, y) { return LAND ? x > BX + BO + 4 : y > BY + BO + 2; }
 function endDrag() {
@@ -1014,7 +1017,7 @@ function trayHit(x, y) {
   return k;
 }
 cv.addEventListener("pointerdown", (e) => {
-  if (mode !== "play" || dragK >= 0) return;
+  if (mode !== "play" || dragK >= 0 || e.isPrimary===false || (e.pointerType==='mouse'&&e.button!==0)) return;
   const k = trayHit(e.clientX, e.clientY); if (k < 0) return;
   try { cv.setPointerCapture(e.pointerId); } catch (_) { }
   beginDrag(k, e.clientX, e.clientY, e.pointerType !== "mouse", e.pointerId);
@@ -1022,8 +1025,22 @@ cv.addEventListener("pointerdown", (e) => {
 cv.addEventListener("pointermove", (e) => { if (dragK < 0 || mode !== "play" || e.pointerId !== dragPid) return; fx0 = e.clientX; fy0 = e.clientY; snap(); });
 cv.addEventListener("pointerup", (e) => { if (dragK < 0 || mode !== "play" || e.pointerId !== dragPid) return; fx0 = e.clientX; fy0 = e.clientY; snap(); endDrag(); });
 cv.addEventListener("pointercancel", (e) => { if (dragK >= 0 && e.pointerId === dragPid) cancelDrag(); });
+cv.addEventListener("lostpointercapture", (e) => { if (dragK >= 0 && e.pointerId === dragPid) cancelDrag(); });
+window.addEventListener('blur',pause);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" || e.key === "p") { if (mode === "play") pause(); else if (mode === "pause") { $("sPause").hidden = true; mode = "play"; } }
+  if(e.ctrlKey||e.altKey||e.metaKey||(e.key!=='Escape'&&e.target.closest&&e.target.closest('button,a,input,select,textarea,[contenteditable]')))return;
+  if(e.key==='Escape'&&mode==='play'&&dragK>=0){e.preventDefault();cancelDrag();$('inputStatus').textContent='Bentuk dikembalikan ke baki.';return;}
+  if (e.key === "Escape" || e.key === "p") {e.preventDefault();if(e.repeat)return;if (mode === "play") pause(); else if (mode === "pause"&&!document.hidden) { $("sPause").hidden = true; mode = "play";cv.focus({preventScroll:true}); }return;}
+  if(mode!=='play'||document.querySelector('.dk-overlay:not([hidden])'))return;
+  if(/^[123]$/.test(e.key)){
+    e.preventDefault();if(dragK>=0&&dragPid>=0)return;if(dragK>=0)cancelDrag();const k=Number(e.key)-1,s=core.ts[k];
+    if(s<0||tIn[k]<.5){$('inputStatus').textContent='Bentuk ini belum tersedia.';return;}
+    beginDrag(k,bx+SW[s]*C/2,by+SH[s]*C/2,false,-2);liftT=1;snap();$('inputStatus').textContent='Bentuk '+e.key+' dipilih. Gunakan panah, lalu Enter untuk memasang.';return;
+  }
+  if(dragK<0||dragPid!==-2)return;
+  const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(delta){e.preventDefault();const s=core.ts[dragK];fx0=Math.max(bx+SW[s]*C/2,Math.min(bx+(N-SW[s]/2)*C,fx0+delta[0]*C));fy0=Math.max(by+SH[s]*C/2,Math.min(by+(N-SH[s]/2)*C,fy0+delta[1]*C));snap();$('inputStatus').textContent=gOk===1?'Posisi bisa dipasang.':'Posisi terhalang. Geser ke sel kosong.';}
+  else if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();if(gOk===1){endDrag();$('inputStatus').textContent='Bentuk dipasang.';}else{SFX.bad();$('inputStatus').textContent='Belum bisa dipasang. Geser bentuk ke sel kosong.';}}
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
 window.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -1119,6 +1136,8 @@ function drawBack(dt, cx, cy) {
   c.globalAlpha = 1;
 }
 function render(dt) {
+  if(reducedMotion.matches){shake=0;flash=0;}
+  $('inputHelp').hidden=mode!=='play';
   const c = ctx;
   if (mode === "title" || mode === "leaving") { drawBack(dt, LOGO ? LOGO.x + LOGO.w / 2 : vw / 2, LOGO ? LOGO.y + LOGO.h * 0.55 : vh * 0.3); renderTitle(dt); return; }
   drawBack(dt, BX + BO / 2, BY + BO / 2);
@@ -1356,5 +1375,5 @@ function boot() {
 }
 boot();
 </script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

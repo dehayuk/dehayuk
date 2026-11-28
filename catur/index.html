@@ -275,7 +275,7 @@ body{position:fixed;inset:0}
 }
 </style>
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/catur.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="catur" data-game="catur"></script><style>#boardWrap,#bw{border-color:#c79d52!important;box-shadow:inset 0 0 0 1px #fff3be,0 7px 0 #4b2c22,0 11px 27px #0c091166!important}.pz svg{filter:drop-shadow(1px 4px 2px #1b102855)}#pTop,#pBot{border-color:#ba914c;background:linear-gradient(#241a3cd9,#130d25ee);box-shadow:inset 0 1px #ffedb333}</style><link rel="stylesheet" href="online.css?v=20261026-catur-global-v2"><link rel="stylesheet" href="focus-layout.css?v=20261028-dehayuk-ux-v1"></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/catur.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="catur" data-game="catur"></script><style>#boardWrap,#bw{border-color:#c79d52!important;box-shadow:inset 0 0 0 1px #fff3be,0 7px 0 #4b2c22,0 11px 27px #0c091166!important}.pz svg{filter:drop-shadow(1px 4px 2px #1b102855)}#pTop,#pBot{border-color:#ba914c;background:linear-gradient(#241a3cd9,#130d25ee);box-shadow:inset 0 1px #ffedb333}</style><link rel="stylesheet" href="online.css?v=20261026-catur-global-v2"><link rel="stylesheet" href="focus-layout.css?v=20261028-dehayuk-ux-v1"><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body data-online-release="catur-online-20261026-v1">
 <canvas id="cv" role="img" aria-label="Pemandangan catur"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -285,6 +285,7 @@ body{position:fixed;inset:0}
 <div id="bw" hidden><canvas id="bsq"></canvas><div class="lay" id="hl"></div><div class="lay" id="dots"></div><svg id="arrow" aria-hidden="true"></svg><div class="lay" id="pcs"></div><canvas class="lay" id="bco"></canvas></div>
 <canvas id="fx"></canvas>
 <div id="sr" class="vhid" aria-live="polite"></div>
+<p id="boardKeyboardHelp" class="vhid">Papan dapat dimainkan dengan keyboard. Panah memilih kotak. Enter atau spasi memilih bidak dan tujuan. Escape membatalkan pilihan atau membuka jeda.</p>
 <div id="probe"></div>
 <div id="col">
   <section id="sTitle" class="scr">
@@ -433,5 +434,5 @@ body{position:fixed;inset:0}
 <script src="/kit/v1/kit.js"></script>
 <script id="inti" src="mesin.js?v=20261026-online"></script>
 <script src="online.js?v=20261026-catur-global-v2"></script><script src="main.js?v=20261026-catur-global-v2"></script><script src="partai-online.js?v=20261026-catur-global-v2"></script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

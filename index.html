@@ -392,6 +392,7 @@
  .stage[data-game="nusa-properti"]:fullscreen{height:100vh;min-height:0}
 }
 </style>
+<link rel="stylesheet" href="/portal-experience.css?v=20261128-1">
 
 <a class="skip" href="#konten">Langsung ke konten</a>
 <header class="top">
@@ -413,21 +414,28 @@
   <div class="view" id="vMain" hidden>
     <div class="play-layout" id="playLayout">
       <div class="play-main">
-        <div class="player desk-only" id="player">
+        <div class="player" id="player">
+          <div class="player-heading">
+            <a class="player-back" href="#semua" aria-label="Kembali ke semua game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Semua game</span></a>
+            <div class="player-title"><span id="playerTitle"></span><small id="playerGenre"></small></div>
+            <button class="pbtn player-focus" type="button" id="pFocus" aria-pressed="false">Mode fokus</button>
+          </div>
           <div class="stage" id="stage"></div>
           <div class="pbar">
             <div class="ltile" id="pIcon" aria-hidden="true"></div>
             <div class="pbar-text"><b id="pName"></b><small id="pHook"></small></div>
             <button class="pbtn icon save-btn" type="button" data-save aria-pressed="false" title="Simpan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="lbl">Simpan</span></button>
             <button class="pbtn icon" type="button" data-share title="Bagikan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h.01M18 6a2.5 2.5 0 1 0 0-.01M18 18a2.5 2.5 0 1 0 0-.01M6 12a2.5 2.5 0 1 0 0-.01M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="lbl">Bagikan</span></button>
-            <button class="pbtn" type="button" id="pFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Layar penuh</button>
+            <button class="pbtn" type="button" id="pHelp" aria-label="Cara main"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Panduan</span></button>
+            <button class="pbtn" type="button" id="pRetry" aria-label="Muat ulang game" title="Muat ulang game; permainan yang sedang berjalan akan diulang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v6h-6M20 12a8 8 0 1 0-2 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ulang</span></button>
+            <button class="pbtn" type="button" id="pFull" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Penuh</span></button>
           </div>
         </div>
         <div class="pmob mob-only" id="pMobile"></div>
         <article class="ginfo" id="gInfo"></article>
       </div>
       <aside class="upnext" id="upNext">
-        <h2>Putar selanjutnya</h2>
+        <h2>Coba juga</h2>
         <div class="upnext-list" id="upList"></div>
       </aside>
     </div>
@@ -537,6 +545,11 @@
       <p class="pwa-help" id="pwaHelp"></p>
     </div>
   </dialog>
+  <dialog class="player-help" id="playerHelp" aria-labelledby="playerHelpTitle playerHelpGame">
+    <div class="player-help-head"><h2 id="playerHelpTitle">Cara main</h2><form method="dialog"><button class="pbtn" autofocus>Tutup</button></form></div>
+    <p class="player-help-game" id="playerHelpGame"></p>
+    <div id="playerHelpBody"></div>
+  </dialog>
   <div class="pwa-update" id="pwaUpdate" role="status" hidden><span>Versi baru Dehayuk sudah siap.</span><button type="button" id="pwaUpdateNow">Perbarui</button></div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <footer>© 2026 Dehayuk · Game ringan buatan Indonesia · <a href="#offline">Main tanpa internet</a> · <a href="/privasi/">Kebijakan Privasi</a> · <a href="/privasi/#lapor" data-lapor>Lapor &amp; Saran</a></footer>
@@ -549,7 +562,7 @@
 <script>
 (function () {
   var DATA = window.DEHAYUK || { kategori: [], game: [] };
-  var GAMES = DATA.game.filter(function(g){return g.slug !== "nusa-properti";});
+  var GAMES = DATA.game.filter(function(g){return ['nusa-properti','ular-tangga','warung-rasa'].indexOf(g.slug)<0;});
   var bySlug = {}; GAMES.forEach(function (g) { bySlug[g.slug] = g; });
   var ROW_MAX = 20;       // satu baris menampilkan paling banyak 20 game
   var PAGE = 30;          // daftar panjang dimuat per 30 game
@@ -569,10 +582,10 @@
   var inApp = document.documentElement.classList.contains("in-app");
   function gameUrl(g) { return inApp ? "/" + g.slug + "/index.html" : "/" + g.slug + "/"; }
   function hrefOf(g) { return inApp ? gameUrl(g) : "#main/" + g.slug; }
-  function labelOf(g) { return inApp ? "Main " + g.nama : g.nama + ", buka info game"; }
+  function labelOf(g) { return "Main " + g.nama; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function sread(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }
   function swrite(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function svgPath(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
@@ -589,7 +602,7 @@
   // Urutan populer: skor katalog lebih dulu, yang skornya sama diacak berbeda tiap hari.
   function byPopular(a, b) { return (b.skor || 0) - (a.skor || 0) || hash(a.slug + dayIndex) - hash(b.slug + dayIndex); }
   var SORTS = {
-    populer: ["Populer", function (list) { return list.slice().sort(byPopular); }],
+    populer: ["Pilihan Dehayuk", function (list) { return list.slice().sort(byPopular); }],
     terbaru: ["Terbaru", function (list) { return list.slice().sort(function (a, b) { return Date.parse(b.ditambahkan) - Date.parse(a.ditambahkan) || byPopular(a, b); }); }],
     az: ["A–Z", function (list) { return list.slice().sort(function (a, b) { return a.nama.localeCompare(b.nama, "id"); }); }]
   };
@@ -636,7 +649,7 @@
     var named = shape === "sq";
     return '<a class="card ' + (opts.cls || "") + '" href="' + hrefOf(g) + '" data-slug="' + g.slug + '" aria-label="' + esc(labelOf(g)) + '">' +
       thumb(g, shape, { info: !named, badge: opts.badge !== false, sizes: opts.sizes }) +
-      (named ? '<b class="name">' + esc(g.nama) + "</b><small>" + esc(genreOf(g)) + "</small>" : '<b class="name tname">' + esc(g.nama) + "</b>") + "</a>";
+      '<b class="name">' + esc(g.nama) + '</b><small>' + esc(genreOf(g)) + '</small>' + "</a>";
   }
   function cards(list, sizes, opts) { return list.map(function (g) { return card(g, "wide", { sizes: sizes, badge: !(opts && opts.noBadge) }); }).join(""); }
   function arrows() {
@@ -653,14 +666,14 @@
     var sig = dayIndex + "|" + recent.join(",") + "|" + GAMES.length + "|" + inApp;
     var home = document.getElementById("vHome");
     if (home.getAttribute("data-sig") === sig) return false;
-    var html = '<h1 class="sr">Dehayuk: game ringan buatan Indonesia</h1>', used = {};
+    var html = '<section class="discovery-intro"><div><p class="eyebrow">Waktunya main</p><h1>Seru pilihanmu.<br><span>Langsung main.</span></h1><p>Game ringan buatan Indonesia. Pilih yang kamu suka, main di browser, dan simpan favoritmu.</p></div><a class="intro-library" href="#permainanku">' + svgPath('M6 3h12v18l-6-4-6 4z') + '<span><b>Permainanku</b><small>Favorit dan game terakhir</small></span></a></section>';
+    html += '<nav class="discovery-cats" aria-label="Pilih jenis permainan"><a class="chip" href="#semua">Semua ' + GAMES.length + ' game</a>' + CATS.map(function(c){return '<a class="chip" href="#k-' + c.id + '">' + svgPath(c.ikon) + esc(c.nama) + '</a>';}).join('') + '</nav>';
     var popular = SORTS.populer[1](GAMES);
     var pool = popular.filter(function (g) { return g.unggulan; });
     if (!pool.length) pool = popular;
     if (pool.length) {
       var hero = pool[dayIndex % pool.length];
       var minis = popular.filter(function (g) { return g !== hero; }).slice(0, 4);
-      used[hero.slug] = 1; minis.forEach(function (g) { used[g.slug] = 1; });
       // Kisi Pilihan hari ini selalu penuh: 1 atau 3 pendamping ditambah kotak Jelajahi kategori.
       var layout = minis.length === 0 ? " solo" : minis.length <= 2 ? " few" : "";
       var fill = (minis.length === 1 || minis.length === 3) && CATS.length ? fillTile() : "";
@@ -674,40 +687,17 @@
       html += '<section class="sec">' + rowHead("Terakhir dimainkan", "#permainanku") + '<div class="rail small">' +
         recent.slice(0, 16).map(function (s) { return card(bySlug[s], "sq", { cls: "recent", badge: false, sizes: "small" }); }).join("") + "</div></section>";
     }
-    // Baris "Game baru" hanya bila tidak semua game masih baru; di dalamnya label BARU tidak diulang.
-    if (NEW_COUNT < GAMES.length) {
-      var fresh = SORTS.terbaru[1](GAMES.filter(function (g) { return isNew(g) && !used[g.slug]; })).slice(0, ROW_MAX);
-      if (fresh.length >= MIN_ROW) {
-        fresh.forEach(function (g) { used[g.slug] = 1; });
-        html += '<section class="sec">' + rowHead("Game baru") + '<div class="rail">' + cards(fresh, "rail", { noBadge: true }) + "</div></section>";
-      }
-    }
-    var rowIndex = 0;
-    CATS.forEach(function (c) {
-      var list = SORTS.populer[1](inCat(c.id)).filter(function (g) { return !used[g.slug]; }).slice(0, ROW_MAX);
-      if (list.length < MIN_ROW) return;
-      list.forEach(function (g) { used[g.slug] = 1; });
-      // Selang-seling baris bertema berlatar warna dan baris polos, agar beranda tidak monoton.
-      if (rowIndex++ % 3 === 1) {
-        html += '<section class="sec">' + rowHead(esc(c.nama), "#k-" + c.id) + '<div class="rail">' + cards(list, "rail") + "</div></section>";
-      } else {
-        html += '<section class="sec theme" style="--t:' + c.warna + '"><div class="sec-head"><span class="theme-icon">' + svgPath(c.ikon) + '</span><h2><a href="#k-' + c.id + '">' + esc(c.nama) + "</a></h2>" + arrows() + "</div>" +
-          '<p class="theme-desc">' + esc(c.ajakan) + '</p><div class="rail">' + cards(list, "rail") + "</div></section>";
-      }
-    });
     // "Semua game" juga tampil bila ada game yang belum muncul di baris mana pun hari ini,
     // agar setiap game selalu bisa ditemukan dari Beranda.
-    var hidden = GAMES.some(function (g) { return !used[g.slug]; });
-    if ((GAMES.length >= HOME_GRID_MIN || hidden) && GAMES.length <= HOME_GRID_MAX) {
+    if (GAMES.length <= HOME_GRID_MAX) {
       html += '<section class="sec"><div class="sec-head"><h2>Semua game</h2><span class="sec-note" style="margin-left:auto">' + GAMES.length + ' game</span></div><div class="grid" id="homeGrid"></div><button class="more-btn" type="button" id="homeMore">Muat lagi</button></section>';
     } else if (GAMES.length > HOME_GRID_MAX) {
       html += '<a class="more-btn" href="#semua">Lihat semua ' + GAMES.length + " game ›</a>";
     }
-    // Pengingat "bisa main tanpa internet", tepat setelah Pilihan hari ini (disembunyikan di app).
+    // Panduan offline tidak menghalangi pilihan dan daftar game.
     var hint = '<a class="off-hint" href="#offline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
       '<span><b>Bisa main tanpa internet</b><span>Simpan game ke HP-mu, lalu main kapan saja.</span></span><span class="go">Caranya ›</span></a>';
-    var cut = html.indexOf("</section>");
-    html = cut >= 0 ? html.slice(0, cut + 10) + hint + html.slice(cut + 10) : html + hint;
+    html += hint;
     home.innerHTML = html;
     home.setAttribute("data-sig", sig);
     if (document.getElementById("homeGrid")) pager("home", document.getElementById("homeGrid"), document.getElementById("homeMore"), SORTS.populer[1](GAMES));
@@ -734,7 +724,7 @@
     more(want);
   }
 
-  function recentList() { return (read("dehayuk.recent") || []).filter(function (s) { return bySlug[s]; }); }
+  function recentList() { var list = read("dehayuk.recent"); return (Array.isArray(list) ? list : []).filter(function (s) { return bySlug[s]; }); }
   document.addEventListener("click", function (ev) {
     var arrow = ev.target.closest && ev.target.closest(".arrows button");
     if (arrow) {
@@ -777,8 +767,7 @@
   var MAIN_NAV = [["home", "Beranda", ICON.home, "#"], ["cari", "Cari", ICON.cari, "#cari"], ["permainanku", "Permainanku", ICON.permainanku, "#permainanku"], ["kategori", "Kategori", ICON.kategori, "#kategori"]];
   document.getElementById("nav").innerHTML = MAIN_NAV.map(function (n) { return navItem.apply(null, n); }).join("");
   var side = document.getElementById("side");
-  side.innerHTML = MAIN_NAV.map(function (n) { return navItem.apply(null, n); }).join("") +
-    (CATS.length ? '<hr><span class="side-title">Kategori</span>' : "") + CATS.map(function (c) { return navItem("k-" + c.id, c.nama, c.ikon, "#k-" + c.id); }).join("");
+  side.innerHTML = MAIN_NAV.map(function (n) { return navItem.apply(null, n); }).join("") + navItem('semua', 'Semua game', ICON.kategori, '#semua');
   // Esc menutup menu samping yang terbuka oleh fokus papan ketik, lalu fokus pindah ke isi halaman.
   side.addEventListener("keydown", function (e) { if (e.key === "Escape") { try { document.getElementById("konten").focus(); } catch (x) {} } });
   document.getElementById("cats").innerHTML = CATS.map(function (c) {
@@ -820,7 +809,7 @@
       // Tanpa kata cari: pilihan kategori dan game populer, bukan seluruh katalog.
       document.getElementById("noResult").hidden = true;
       document.getElementById("searchIdle").innerHTML = '<div class="chips">' + CATS.map(function (c) { return '<a class="chip" href="#k-' + c.id + '" style="--t:' + c.warna + '"><i></i>' + esc(c.nama) + "</a>"; }).join("") + "</div>" +
-        '<div class="sec-head"><h2>Populer</h2></div><div class="grid">' + cards(SORTS.populer[1](GAMES).slice(0, 10), "grid") + "</div>";
+        '<div class="sec-head"><h2>Pilihan Dehayuk</h2></div><div class="grid">' + cards(SORTS.populer[1](GAMES).slice(0, 10), "grid") + "</div>";
       return;
     }
     var hits = INDEX.map(function (e) { return { g: e.g, s: searchScore(e, words, tight) }; }).filter(function (h) { return h.s > 0; })
@@ -860,25 +849,43 @@
   }
 
   // ---------- Halaman main ----------
-  var stage = document.getElementById("stage"), current = null;
+  var stage = document.getElementById("stage"), current = null, frameTimer = null;
   var wide = window.matchMedia ? window.matchMedia("(min-width: 960px)") : { matches: false };
   function renderPlayer(g) {
     stage.dataset.game = g ? g.slug : "";
     document.getElementById("playLayout").classList.toggle("property-table", !!g && g.slug === "nusa-properti");
-    if (!g) { stage.innerHTML = ""; current = null; document.title = "Dehayuk"; return; }
+    clearTimeout(frameTimer);
+    if (!g) { stage.innerHTML = ""; current = null; document.title = "Dehayuk"; document.body.classList.remove('game-focus'); var focusButton=document.getElementById('pFocus');focusButton.setAttribute('aria-pressed','false');focusButton.textContent='Mode fokus'; return; }
     document.title = g.nama + " · Dehayuk";
-    if (current === g.slug && (!wide.matches || stage.querySelector("iframe"))) return;
+    if (current === g.slug && stage.querySelector("iframe")) return;
     current = g.slug;
     stage.innerHTML = "";
-    if (wide.matches) {
+    {
+      stage.setAttribute('aria-busy', 'true');
+      var loading = document.createElement('div'); loading.className = 'player-loading'; loading.setAttribute('role', 'status');
+      loading.innerHTML = '<span class="loading-orbit" aria-hidden="true"></span><b>Menyiapkan ' + esc(g.nama) + '</b><span>Game akan terbuka di sini.</span>';
+      stage.appendChild(loading);
       var f = document.createElement("iframe");
       f.src = gameUrl(g)+(g.slug === "jatuh-buah" ? "?v=20261026-v8" : g.slug === "nusa-properti" ? "?v=nusantara32-20261023-v9" : ""); f.title = g.nama + " (Esc untuk keluar layar penuh)"; f.allow = "fullscreen; autoplay"; f.setAttribute("allowfullscreen", "");
       // Tombol kembali milik game disembunyikan; bilah portal sudah ada di atasnya.
       f.addEventListener("load", function () {
+        if (current !== g.slug || !f.isConnected) return;
+        try {if (!f.contentDocument || !f.contentDocument.body || !/^https?:/.test(f.contentDocument.URL) || f.contentDocument.getElementById('vHome')) {showSlow();return;}} catch(e) {showSlow();return;}
+        clearTimeout(frameTimer); stage.removeAttribute('aria-busy'); if (loading.isConnected) loading.remove();
         try { var st = f.contentDocument.createElement("style"); st.textContent = 'a[href="/"]{visibility:hidden!important}'; f.contentDocument.head.appendChild(st); } catch (e) {}
       });
+      f.addEventListener('error', function(){ if(current === g.slug) showSlow(); });
+      function showSlow(){
+        if (!loading.isConnected || current !== g.slug) return;
+        loading.innerHTML = '<b>Game belum selesai dimuat</b><span>Periksa sambungan, lalu coba lagi. Permainan yang sedang berjalan akan diulang jika dimuat ulang.</span><div><button class="pbtn" type="button" data-retry-frame>Coba lagi</button><a class="pbtn" href="' + gameUrl(g) + '">Buka langsung</a></div>';
+        stage.removeAttribute('aria-busy');
+      }
       stage.appendChild(f);
+      var exit = document.createElement('button'); exit.className='fullscreen-exit';exit.type='button';exit.textContent='Keluar layar penuh';exit.addEventListener('click',function(){if(document.exitFullscreen)document.exitFullscreen().catch(function(){});else if(document.webkitExitFullscreen)document.webkitExitFullscreen();});stage.appendChild(exit);
+      frameTimer = setTimeout(showSlow, 15000);
     }
+    document.getElementById('playerTitle').textContent = g.nama;
+    document.getElementById('playerGenre').textContent = genreOf(g);
     var icon = document.getElementById("pIcon");
     icon.outerHTML = iconTile(g).replace('class="ltile ', 'id="pIcon" class="ltile ');
     document.getElementById("pName").textContent = g.nama;
@@ -942,7 +949,7 @@
   }
 
   // Simpan (favorit) dan Bagikan: nyata, tersimpan di perangkat pemain, tanpa server.
-  function savedList() { return (read("dehayuk.simpan") || []).filter(function (s) { return bySlug[s]; }); }
+  function savedList() { var list = read("dehayuk.simpan"); return (Array.isArray(list) ? list : []).filter(function (s) { return bySlug[s]; }); }
   function syncSave() {
     var on = current && savedList().indexOf(current) >= 0;
     document.querySelectorAll("[data-save]").forEach(function (b) {
@@ -972,7 +979,7 @@
     if (save && current) {
       var list = savedList(), i = list.indexOf(current);
       if (i >= 0) list.splice(i, 1); else list.unshift(current);
-      write("dehayuk.simpan", list);
+      if (!write("dehayuk.simpan", list)) { toast('Favorit belum tersimpan. Penyimpanan browser penuh atau diblokir.'); return; }
       syncSave();
       toast(i >= 0 ? "Dihapus dari Permainanku" : "Disimpan ke Permainanku");
       return;
@@ -992,9 +999,33 @@
   // Tombol "Kembali ke permainan" muncul setelah pemain menggulir melewati permainan.
   var backBtn = document.getElementById("backToGame");
   backBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.getElementById('pHelp').addEventListener('click', function(){
+    if (!current) return;
+    var slug = current, g = bySlug[slug], dialog = document.getElementById('playerHelp'), content = document.getElementById('playerHelpBody');
+    document.getElementById('playerHelpTitle').textContent = 'Cara main';
+    document.getElementById('playerHelpGame').textContent = g.nama;
+    content.innerHTML = '<p>Memuat panduan permainan…</p>'; dialog.showModal();
+    loadInfo(g, function(d){
+      if (current !== slug) return; d = d || {};
+      content.innerHTML = '<p>' + esc(g.ajakan) + '</p>' + (d.caraMain && d.caraMain.length ? '<ol class="steps">' + d.caraMain.map(function(s){return '<li>' + esc(s) + '</li>';}).join('') + '</ol>' : '<p>Panduan tambahan tersedia di menu permainan.</p>') + (d.kontrol ? '<h3>Kontrol</h3><p>' + esc(d.kontrol) + '</p>' : '') + '<p class="device-note">Kemajuan dan favorit tersimpan di browser perangkat ini. Jangan hapus data situs jika ingin menyimpannya.</p>';
+    });
+  });
+  document.getElementById('playerHelp').addEventListener('close', function(){if(!document.getElementById('vMain').hidden)document.getElementById('pHelp').focus();});
+  function retryGame(){
+    if (!current || !window.confirm('Muat ulang game? Permainan yang sedang berjalan akan diulang. Rekor yang sudah disimpan tetap ada.')) return;
+    var g = bySlug[current]; current = null; renderPlayer(g);
+  }
+  document.getElementById('pRetry').addEventListener('click', retryGame);
+  stage.addEventListener('click', function(e){if(e.target.closest('[data-retry-frame]'))retryGame();});
+  document.getElementById('pFocus').addEventListener('click', function(){
+    var on = document.body.classList.toggle('game-focus'); this.setAttribute('aria-pressed', String(on)); this.textContent = on ? 'Keluar mode fokus' : 'Mode fokus';
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('game-focus')&&!document.querySelector('dialog[open]')){document.getElementById('pFocus').click();document.getElementById('pFocus').focus();}});
   document.getElementById("pFull").addEventListener("click", function () {
+    if (document.fullscreenElement) { document.exitFullscreen().catch(function(){toast('Tidak dapat menutup layar penuh. Gunakan tombol Esc.');}); return; }
     var fn = stage.requestFullscreen || stage.webkitRequestFullscreen;
-    if (fn) { try { var p = fn.call(stage); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    function fallback(){if(!wide.matches){toast('Browser ini tidak mendukung layar penuh. Area main tetap menyesuaikan layarmu.');return;}document.body.classList.add('game-focus'); var b = document.getElementById('pFocus');b.setAttribute('aria-pressed','true');b.textContent='Keluar mode fokus';toast('Layar penuh tidak tersedia di browser ini. Mode fokus dibuka.');}
+    if (fn) { try { var p = fn.call(stage); if (p && p.catch) p.catch(fallback); } catch (e) {fallback();} } else fallback();
   });
   // Petunjuk keluar dari layar penuh, tampil sebentar di dalam panggung.
   document.addEventListener("fullscreenchange", function () {
@@ -1007,6 +1038,8 @@
   // ---------- Posisi gulir: kembali ke tempat yang sama saat pemain menekan Kembali ----------
   try { history.scrollRestoration = "manual"; } catch (e) {}
   var POS = sread("dehayuk.pos") || {}, STACK = sread("dehayuk.jejak") || [], shownKey = null, posTimer = 0;
+  if (!POS || typeof POS !== 'object' || Array.isArray(POS)) POS = {};
+  if (!Array.isArray(STACK)) STACK = [];
   function savePos() { clearTimeout(posTimer); posTimer = setTimeout(function () { swrite("dehayuk.pos", POS); }, 150); }
   window.addEventListener("scroll", function () {
     if (shownKey !== null) { POS[shownKey] = Math.round(window.scrollY); savePos(); }
@@ -1025,14 +1058,17 @@
 
   // ---------- Pindah halaman lewat tanda # agar tombol Kembali di HP bekerja wajar ----------
   function show() {
-    var h = decodeURIComponent(location.hash.replace("#", "")), key = h || "beranda";
+    var h; try {h = decodeURIComponent(location.hash.replace("#", ""));} catch(e) {h = '';}
+    var key = h || "beranda";
     var view = h.indexOf("main/") === 0 ? (bySlug[h.slice(5)] ? "main" : "hilang") : h === "cari" ? "cari" : h === "permainanku" ? "permainanku" : h === "semua" ? "semua" : h === "offline" ? "offline" : h === "kategori" || h.indexOf("k-") === 0 ? "kategori" : "home";
     var back = isReturn(key);
+    document.body.dataset.view = view;
+    if (document.getElementById('playerHelp').open) document.getElementById('playerHelp').close();
     swrite("dehayuk.jejak", STACK);
     shownKey = null;
     ["Home", "Main", "Hilang", "Cari", "Permainanku", "Kategori", "Semua", "Offline"].forEach(function (v) { document.getElementById("v" + v).hidden = v.toLowerCase() !== view; });
     document.querySelectorAll("[data-nav]").forEach(function (a) {
-      var on = a.dataset.nav === (h.indexOf("k-") === 0 ? h : view) || (a.closest(".nav") && a.dataset.nav === "kategori" && h.indexOf("k-") === 0);
+      var on = a.dataset.nav === (h.indexOf("k-") === 0 ? h : view) || (a.dataset.nav === "kategori" && h.indexOf("k-") === 0);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     renderPlayer(view === "main" ? bySlug[h.slice(5)] : null);
@@ -1077,7 +1113,8 @@
     shownKey = key;
     syncArrows();
   }
-  if (wide.addEventListener) wide.addEventListener("change", function () { current = null; show(); });
+  // Pergantian orientasi tidak boleh mengulang game yang sedang berjalan.
+  if (wide.addEventListener) wide.addEventListener("change", syncArrows);
   window.addEventListener("hashchange", show);
   // Kembali dari game lewat tombol Kembali browser: halaman dari cache bfcache diperbarui (misalnya "Terakhir dimainkan").
   window.addEventListener("pageshow", function (e) { if (e.persisted && !location.hash.replace("#", "")) { if (renderHome()) syncArrows(); } });
@@ -1091,8 +1128,8 @@
   var root = document.documentElement;
   var inApp = root.classList.contains("in-app") || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   if (inApp || !/^https?:$/.test(location.protocol)) return;
-  var GAMES = ((window.DEHAYUK && window.DEHAYUK.game) || []).filter(function(g){return g.slug !== "nusa-properti";});
-  var VERSI = "dehayuk-v3";
+  var GAMES = ((window.DEHAYUK && window.DEHAYUK.game) || []).filter(function(g){return ['nusa-properti','ular-tangga','warung-rasa'].indexOf(g.slug)<0;});
+  var VERSI = "dehayuk-v5";
   var hasSW = "serviceWorker" in navigator && "caches" in window;
 
   function toast(msg) {
@@ -1138,39 +1175,46 @@
   if (/[?&]offline=/.test(location.search)) setTimeout(function () { toast("Game itu belum tersimpan untuk dimainkan tanpa internet."); }, 400);
 
   // Halaman "Main tanpa internet": daftar game dan tombol simpan.
-  var list = document.getElementById("offList"), btn = document.getElementById("offSave");
+  var list = document.getElementById("offList"), btn = document.getElementById("offSave"), savingOffline = false;
   function paintList() {
     if (!list) return;
     list.innerHTML = GAMES.map(function (g) {
       var ok = saved[g.slug];
-      return '<li><img src="' + window.dehayukGameMedia(g).card + '" alt="" loading="lazy">' + g.nama.replace(/</g, "&lt;") + '<em class="' + (ok ? "ok" : "") + '">' + (ok ? "✓ Tersimpan" : "Belum tersimpan") + "</em></li>";
+      return '<li><img src="' + window.dehayukGameMedia(g).card + '" alt="" loading="lazy">' + g.nama.replace(/</g, "&lt;") + '<em class="' + (ok ? "ok" : "") + '">' + (ok ? "Halaman tersimpan" : "Belum tersimpan") + "</em></li>";
     }).join("");
     var all = GAMES.every(function (g) { return saved[g.slug]; });
-    if (btn) { btn.textContent = all ? "Semua game sudah tersimpan ✓" : "Simpan semua game"; btn.disabled = all; }
+    if (btn) { btn.textContent = savingOffline ? 'Menyimpan…' : all ? "Perbarui simpanan offline" : "Simpan semua game"; btn.disabled = savingOffline; }
   }
   document.addEventListener("dehayuk:offline-page", function () { refreshSaved().then(paintList); });
   if (location.hash === "#offline") refreshSaved().then(paintList);
   if (btn) btn.addEventListener("click", function () {
+    if (savingOffline) return;
     if (!hasSW) { toast("Browser ini belum mendukung main tanpa internet. Coba Chrome terbaru."); return; }
     if (!navigator.onLine) { toast("Sambungkan internet dulu untuk menyimpan game."); return; }
-    btn.disabled = true; btn.textContent = "Menyimpan…";
-    var urls = ["/", "/katalog.js", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css"]
+    savingOffline = true; btn.disabled = true; btn.textContent = "Menyimpan…";
+    var failures = [];
+    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/garden-art.js", "/taman-carita/garden-experience.css", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
       .concat(GAMES.reduce(function (acc, g) { return acc.concat(filesOf(g)); }, []));
     // Disimpan langsung dari halaman, agar tidak bergantung pada service worker yang baru saja dipasang.
     caches.open(VERSI).then(function (c) {
-      return fetch('/studio/v2/offline.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('visual manifest');return r.json();}).then(function(extra){if(!Array.isArray(extra))return;extra.forEach(function(u){if(typeof u==='string'&&/^\/(studio\/v[23]|jatuh-buah|ludo|sortir-cairan)\//.test(u)&&!u.includes('..'))urls.push(u);});}).catch(function(){}).then(function(){return Promise.all(urls.map(function(u){return c.add(u).catch(function(){});}));}).then(function () {
+      function cacheFile(u){return c.add(u).catch(function(){failures.push(u);});}
+      return fetch('/studio/v2/offline.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('visual manifest');return r.json();}).then(function(extra){if(!Array.isArray(extra))throw Error('visual manifest');extra.forEach(function(u){if(typeof u==='string'&&/^\/(studio\/v[23]|jatuh-buah|ludo|sortir-cairan)\//.test(u)&&!u.includes('..'))urls.push(u);});}).catch(function(){failures.push('/studio/v2/offline.json');}).then(function(){return Promise.all(Array.from(new Set(urls)).map(cacheFile));}).then(function () {
         // Berkas pendukung milik game (misalnya daftar kata) ikut disimpan: dibaca dari halaman game yang sudah tersimpan.
         return Promise.all(GAMES.map(function (g) {
           return c.match("/" + g.slug + "/").then(function (r) { return r ? r.text() : ""; }).then(function (html) {
             var extra = [], re = /\b(?:src|href)="(?!https?:|\/\/|#|data:|mailto:)([^"?#]+\.(?:js|css|json|png|jpg|webp|woff2))(?:[?#][^"]*)?"/g, m;
             while ((m = re.exec(html))) if (!/['+{}<>\[\]]/.test(m[1])) extra.push(m[1].charAt(0)==="/"?m[1]:"/" + g.slug + "/" + m[1]);
-            return Promise.all(extra.map(function (u) { return c.add(u).catch(function () {}); }));
+            return Promise.all(extra.map(cacheFile));
           });
         }));
       });
     }).then(refreshSaved).then(function () {
+      savingOffline = false;
       paintList(); markCards();
-      toast("Semua game tersimpan. Sekarang bisa dimainkan tanpa internet!");
+      toast(failures.length ? 'Sebagian berkas belum tersimpan (' + failures.length + '). Sambungkan internet dan coba perbarui simpanan.' : "Game dan berkas pendukung tersimpan. Siap dicoba tanpa internet.");
+    }).catch(function(){
+      savingOffline = false; paintList();
+      toast('Simpanan offline belum selesai. Periksa ruang penyimpanan dan sambungan, lalu coba lagi.');
     });
   });
 

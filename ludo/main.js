@@ -6,7 +6,7 @@ if(!config||!['bot','local'].includes(config.mode)||![2,4].includes(config.playe
 const isOnline=()=>meta?.mode==='online';
 const name=p=>isOnline()?onlineName(p):meta&&meta.mode==='bot'?(p===0?'Kamu · Merah':'Komputer · '+P.colors[p][2]):P.colors[p][2];const bot=()=>meta&&meta.mode==='bot'&&s.turn!==0;
 let diceMotion=ST.get('diceMotion',true)!==false;
-const dice=LudoDadu.create({hud:$('die'),stage:$('diceThrow'),face:P.dice,audio:K.audio,vibrate:K.vibrate,reduced:()=>!diceMotion,audible:()=>screen==='play'&&!paused&&!document.hidden});
+const dice=LudoDadu.create({hud:$('die'),stage:$('diceThrow'),face:P.dice,audio:K.audio,vibrate:K.vibrate,reduced:()=>reduced||!diceMotion,audible:()=>screen==='play'&&!paused&&!document.hidden});
 const feel=LudoEfek.create({root:document.querySelector('.board-side'),layer:$('impactLayer'),kit:K,reduced:()=>reduced,audible:()=>screen==='play'&&!paused&&!document.hidden});
 function stored(){const r=ST.get('run',null);return r&&r.v===1&&E.valid(r.state)&&r.meta&&['bot','local'].includes(r.meta.mode)&&['normal','daily','practice','challenge'].includes(r.meta.kind)&&typeof r.meta.date==='string'?r:null;}
 function save(){if(!s||isOnline())return;const ok=ST.set('run',{v:1,state:s,meta});$('saveNote').hidden=ok!==false;}

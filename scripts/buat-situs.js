@@ -249,8 +249,23 @@ function draftFolders(slugs) {
     .map((d) => d.name).sort();
 }
 function redirectsText(drafts) {
-  return "# Dibuat oleh scripts/buat-situs.js, jangan diubah manual.\n# Folder game yang belum terdaftar di katalog.js (draf) tidak dibuka untuk umum.\n" +
-    drafts.map((d) => "/" + d + "/*  /  302!").join("\n") + (drafts.length ? "\n" : "");
+  // Explicit owner withdrawals and hosting protections must survive regeneration.
+  // Only the draft rules belong to this generator; never replace the whole routing file.
+  const marker = "# Dibuat oleh scripts/buat-situs.js, jangan diubah manual.";
+  const comment = "# Folder game yang belum terdaftar di katalog.js (draf) tidak dibuka untuk umum.";
+  const current = fs.existsSync(rel("_redirects")) ? nl(fs.readFileSync(rel("_redirects"), "utf8")) : "";
+  const split = current.indexOf(marker);
+  const prefix = split >= 0 ? current.slice(0, split) : current;
+  const suffix = split >= 0 ? current.slice(split + marker.length).split("\n")
+    .filter((line) => {
+      if (!line.trim() || line === comment) return false;
+      const draftRule = /^\/([a-z0-9-]+)\/\*\s+\/\s+302!$/.exec(line);
+      return !draftRule || SITE_FOLDERS.has(draftRule[1]);
+    }) : [];
+  const activeDrafts = drafts.filter((d) => !prefix.includes("/" + d + "/* "));
+  return prefix + (prefix && !prefix.endsWith("\n") ? "\n" : "") + marker + "\n" + comment + "\n" +
+    activeDrafts.map((d) => "/" + d + "/*  /  302!").join("\n") + (activeDrafts.length ? "\n" : "") +
+    [...new Set(suffix)].join("\n") + (suffix.length ? "\n" : "");
 }
 
 // ---------- sampul kecil lewat Edge tanpa layar ----------

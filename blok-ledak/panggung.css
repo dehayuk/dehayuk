@@ -1,1 +1,12 @@
 body{background:#090e2b}.hud,#hud{filter:drop-shadow(0 3px 4px #01051699)}.panel,.dk-panel{border-color:#9ad9ff66;background:linear-gradient(145deg,#243b66,#111b3c)}.modal .panel,.overlay .panel{box-shadow:inset 0 1px #fff2,0 5px #080f29,0 20px 60px #01051888}
+
+/* Gameplay hierarchy and paired foregrounds; white inset cards keep their ink. */
+.dk-panel{color:#f0f6ff}.dk-panel .dk-lbl,.dk-panel .rrec{color:#c4d8ef}.dk-panel .st,.dk-panel .goal,.dk-panel .cal,.dk-panel .dk-tg{color:#2a1250}.dk-panel .goal i,.dk-panel .kb span{color:#5b416d}.dk-panel .kb{color:#f0f6ff}.dk-panel .kb.lk{opacity:.65}
+#hud:before{content:'';position:absolute;left:0;right:0;top:0;height:78px;background:linear-gradient(#070d2ce8,#070d2c00);pointer-events:none;z-index:-1}
+#hud .sc{min-width:96px;padding:5px 14px 7px;border-radius:18px;background:#091735db;border:1px solid #9cddff42;box-shadow:inset 0 1px #fff1,0 4px 16px #0002}
+#hud .sc:before{content:'SKOR';font:900 10px/1.2 var(--dk-fb);letter-spacing:1.8px;color:#b7e8ff;margin-bottom:2px}#hud .sc>b{font-size:32px}
+#inputHelp{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:16px;right:16px;text-align:center;color:#d8eaff;font:800 12px/1.5 var(--dk-fb);pointer-events:none;text-shadow:0 2px 4px #020821;margin:0}#inputHelp .keyboard-help{display:none}
+.input-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(pointer:fine){#inputHelp .touch-help{display:none}#inputHelp .keyboard-help{display:inline}}
+@media(max-height:440px){#inputHelp{bottom:4px;font-size:11px}#hud .sc{padding:3px 12px 5px}#hud .sc>b{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.cchip.warn,.stage div,.stage .rays,.hbest.live{animation:none!important}}

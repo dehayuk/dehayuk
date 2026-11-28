@@ -6,6 +6,8 @@
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 /kit/v1/*
   Cache-Control: no-cache
+/kit/v2/*
+  Cache-Control: no-cache
 /kit/kit.js
   Cache-Control: no-cache
 /kit/kit.css

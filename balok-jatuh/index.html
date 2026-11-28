@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1b32"><title>Balok Jatuh · Dehayuk</title>
 <link rel="stylesheet" href="/kit/v1/kit.css"><link rel="stylesheet" href="gaya.css"><link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/neon.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="neon" data-game="balok-jatuh"></script><script src="/studio/v3/materials.js?v=20261022-objects"></script></head><body>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/studio/v2/assets/neon.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="neon" data-game="balok-jatuh"></script><script src="/studio/v3/materials.js?v=20261022-objects"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head><body>
 <section id="home" class="screen" aria-label="Balok Jatuh">
  <header class="topbar"><a href="/" class="home-link" aria-label="Kembali ke Dehayuk">‹</a><span class="brand">Dehayuk · arcade klasik</span><span class="badge" id="progress">Level 1 · 0 hari</span></header>
  <div class="home-layout">
@@ -36,7 +36,7 @@
  </div>
 </section>
 <section id="play" class="screen play" aria-label="Permainan Balok Jatuh" hidden>
- <header class="hud"><div class="hud-title">BALOK JATUH<small id="modeLabel">KLASIK</small></div><span class="badge">★ Rekor <b id="best">0</b></span><button id="pause" class="icon-btn" aria-label="Jeda permainan">Ⅱ</button></header>
+ <header class="hud"><div class="hud-title">BALOK JATUH<small id="modeLabel">KLASIK</small></div><span class="badge">★ Rekor <b id="best">0</b></span><button id="pause" class="icon-btn" aria-label="Jeda permainan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></header>
  <div class="arena"><div class="board-box"><canvas id="board" width="400" height="800" tabindex="0" aria-label="Papan 10 kolom 20 baris. Gunakan tombol arah untuk menggerakkan balok."></canvas><div id="toast" aria-hidden="true"></div></div>
   <aside class="stats" aria-label="Statistik permainan"><div class="stat next-stat"><small>BERIKUTNYA</small><canvas id="next" width="160" height="100" aria-label="Balok berikutnya"></canvas></div><div class="stat"><small>SKOR</small><strong id="score">0</strong></div><div class="stat"><small>LEVEL</small><strong id="level">1</strong></div><div class="stat lines-stat"><small>BARIS</small><strong id="lines">0</strong><div class="meter"><i id="levelMeter" style="width:0%"></i></div></div><p class="keys-note">← → Geser<br>↑ Putar · ↓ Turun<br>Spasi Jatuhkan<br>P / Esc Jeda</p></aside>
   <div class="controls" aria-label="Kontrol balok"><button data-control="left" aria-label="Geser kiri">◀<small>KIRI</small></button><button data-control="turn" aria-label="Putar searah jarum jam">↻<small>PUTAR</small></button><button data-control="right" aria-label="Geser kanan">▶<small>KANAN</small></button><button data-control="down" aria-label="Turun perlahan">▼<small>TURUN</small></button><button data-control="drop" aria-label="Jatuhkan langsung">⇓<small>JATUHKAN</small></button></div>
@@ -124,18 +124,18 @@
  });
  document.addEventListener('keyup',e=>held.delete(e.code));
  for(const button of document.querySelectorAll('[data-control]')){
-  button.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();K.audio.unlock();button.setPointerCapture(e.pointerId);press('p'+e.pointerId,button.dataset.control);});
+  button.addEventListener('pointerdown',e=>{if(e.button!==0||e.isPrimary===false||state!=='playing')return;e.preventDefault();K.audio.unlock();try{button.setPointerCapture(e.pointerId);}catch(_){}press('p'+e.pointerId,button.dataset.control);});
   for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,e=>held.delete('p'+e.pointerId));
   button.addEventListener('click',e=>{if(e.detail===0)act(button.dataset.control);});
  }
  var swipe=null;
- canvas.addEventListener('pointerdown',e=>{if(state!=='playing'||swipe)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);swipe={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};});
+ canvas.addEventListener('pointerdown',e=>{if(state!=='playing'||swipe||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(_){}swipe={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};});
  canvas.addEventListener('pointermove',e=>{if(!swipe||swipe.id!==e.pointerId)return;const cell=canvas.getBoundingClientRect().width/10,dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
   if(Math.abs(dx)>cell*.7){const count=Math.min(10,Math.floor(Math.abs(dx)/(cell*.7)));for(let i=0;i<count;i++)act(dx<0?'left':'right');swipe.x=e.clientX;swipe.moved=true;}
   if(dy>cell*.8){act('down');swipe.y=e.clientY;swipe.moved=true;}
  });
  canvas.addEventListener('pointerup',e=>{if(!swipe||swipe.id!==e.pointerId)return;if(!swipe.moved&&Math.hypot(e.clientX-swipe.startX,e.clientY-swipe.startY)<12)act('turn');swipe=null;});
- for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{swipe=null;});
+ for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(swipe&&e.pointerId===swipe.id)swipe=null;});
  addEventListener('blur',()=>{swipe=null;clearHeld();pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();last=0;});addEventListener('pagehide',()=>{pause();K.music.stop();});
  $('start').onclick=()=>start(challenge?'challenge':'classic');$('pause').onclick=pause;$('resume').onclick=resume;$('finish').onclick=()=>{if(state==='paused')done();};
  $('rAgain').onclick=()=>{if(state==='result')start(mode==='daily'?'classic':mode);};$('toHome').onclick=()=>{if(state==='result')home();};
@@ -154,8 +154,9 @@
  $('startDaily').onclick=()=>{const saved=store.get('daily',null);if(!(saved&&saved.date===K.dateKey()))start('daily');};$('closeDaily').onclick=()=>$('dailyDialog').close();
  for(const id of dialogs)$(id).addEventListener('cancel',e=>{e.preventDefault();if(id==='paused')resume();else if(id==='help')$('closeHelp').click();else if(id==='dailyDialog')$(id).close();});
  function block(c,x,y,size,type,alpha=1){window.DehayukVisual.jewel(c,x,y,size,colors[type],alpha);}
- function drawNext(){nctx.clearRect(0,0,160,100);if(!game)return;const m=B.matrix(game.next),s=25,occupied=[];m.forEach((r,y)=>r.forEach((v,x)=>{if(v)occupied.push([x,y]);}));const maxX=Math.max(...occupied.map(p=>p[0])),minX=Math.min(...occupied.map(p=>p[0])),maxY=Math.max(...occupied.map(p=>p[1])),minY=Math.min(...occupied.map(p=>p[1]));for(const[x,y]of occupied)block(nctx,80-(maxX-minX+1)*s/2+(x-minX)*s,50-(maxY-minY+1)*s/2+(y-minY)*s,s,game.next);}
+ function drawNext(){const r=next.getBoundingClientRect(),d=Math.min(3,Math.max(1,devicePixelRatio||1)),pw=Math.max(1,Math.round(r.width*d)),ph=Math.max(1,Math.round(r.height*d));if(next.width!==pw||next.height!==ph){next.width=pw;next.height=ph;}nctx.setTransform(next.width/160,0,0,next.height/100,0,0);nctx.clearRect(0,0,160,100);if(!game)return;const m=B.matrix(game.next),s=25,occupied=[];m.forEach((r,y)=>r.forEach((v,x)=>{if(v)occupied.push([x,y]);}));const maxX=Math.max(...occupied.map(p=>p[0])),minX=Math.min(...occupied.map(p=>p[0])),maxY=Math.max(...occupied.map(p=>p[1])),minY=Math.min(...occupied.map(p=>p[1]));for(const[x,y]of occupied)block(nctx,80-(maxX-minX+1)*s/2+(x-minX)*s,50-(maxY-minY+1)*s/2+(y-minY)*s,s,game.next);}
  function render(dt){
+  ctx.setTransform(canvas.width/400,0,0,canvas.height/800,0,0);
   if(!game)return;ctx.clearRect(0,0,400,800);const bg=ctx.createLinearGradient(0,0,400,800);bg.addColorStop(0,'#061024');bg.addColorStop(1,'#111335');ctx.fillStyle=bg;ctx.fillRect(0,0,400,800);
   ctx.strokeStyle='#7190b011';ctx.lineWidth=1;ctx.beginPath();for(let x=1;x<10;x++){ctx.moveTo(x*40,0);ctx.lineTo(x*40,800);}for(let y=1;y<20;y++){ctx.moveTo(0,y*40);ctx.lineTo(400,y*40);}ctx.stroke();
   for(let y=0;y<20;y++)for(let x=0;x<10;x++)if(game.board[y][x])block(ctx,x*40,y*40,40,game.board[y][x]);
@@ -188,8 +189,13 @@
   if(state==='result'&&!reduced.matches)$('resultScore').textContent=fmt(resultFrom+(resultFinal-resultFrom)*Math.min(1,(now-resultStart)/550));
   requestAnimationFrame(tick);
  }
- function fitBoard(){const r=canvas.parentElement.getBoundingClientRect(),arena=document.querySelector('.arena'),gap=parseFloat(getComputedStyle(arena).columnGap)||0,side=document.querySelector('.stats').getBoundingClientRect().width;arena.style.maxWidth=Math.min(650,r.height/2+side+gap)+'px';const w=Math.floor(Math.min(r.width,r.height/2));if(w>0){canvas.style.width=w+'px';canvas.style.height=w*2+'px';}}
+ function fitBoard(){
+  const r=canvas.parentElement.getBoundingClientRect(),arena=document.querySelector('.arena'),gap=parseFloat(getComputedStyle(arena).columnGap)||0,side=document.querySelector('.stats').getBoundingClientRect().width;
+  arena.style.maxWidth=Math.min(650,r.height/2+side+gap)+'px';const w=Math.floor(Math.min(r.width,r.height/2));
+  if(w>0){canvas.style.width=w+'px';canvas.style.height=w*2+'px';const ratio=Math.min(3,Math.max(1,devicePixelRatio||1)),pw=Math.max(1,Math.round(w*ratio)),ph=pw*2;if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;render(0);}drawNext();}
+ }
  new ResizeObserver(fitBoard).observe(canvas.parentElement);
+ addEventListener('resize',fitBoard);
  if(['localhost','127.0.0.1'].includes(location.hostname)&&query.has('uji-ui'))window.BalokUji={get game(){return game;},get state(){return state;},get held(){return held.size;},get seed(){return seed;}};
  drawArt();updateHome();
  if(challenge){$('challengeNote').hidden=false;$('challengeNote').textContent='Tantangan masuk · Target '+fmt(challenge.score);$('start').textContent='▶ TERIMA TANTANGAN';}
@@ -197,4 +203,4 @@
  else if(query.has('uji')){const pre=document.createElement('pre');pre.id='uji';try{const tests=B.selfTest();pre.textContent='UJI LULUS\n'+tests.join('\n');}catch(e){pre.textContent='UJI GAGAL\n'+e.message;}document.body.append(pre);}
  else requestAnimationFrame(tick);
 })();
-</script></body></html>
+</script><script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body></html>

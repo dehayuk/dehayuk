@@ -1,1 +1,4 @@
 body{background:#090e2b}#milestone{background:linear-gradient(130deg,#1c2c60ec,#0c1838f2);border-color:#93ddff77;box-shadow:inset 0 1px #fff1,0 4px #040920}.panel,.dk-panel{background:linear-gradient(145deg,#253f69,#111a3a);border-color:#a5e6ff66}
+
+.dk-panel{color:#edf6ff}.dk-panel .dk-lbl,.dk-panel .rrec{color:#c1d7ef}.dk-panel .st,.dk-panel .goal,.dk-panel .cal,.dk-panel .dk-tg,.dk-panel .sk{color:#1d1640}.dk-panel .goal i{color:#5a4f8f}.dk-panel .kb{color:#edf6ff}.dk-panel .kb.lk{opacity:.65}
+#hint{font-size:clamp(15px,4vw,20px);background:#08152bd9;border:1px solid #99dbff55;border-radius:18px;padding:11px 16px;right:auto;max-width:none;transform:none;animation:none;line-height:1.4;text-shadow:none;color:#edf8ff;box-sizing:border-box;text-align:center}

@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="id">
 <head>
-<link rel="preload" as="image" href="/jatuh-buah/wajah-asli.png">
 <meta charset="utf-8">
 <!-- dehayuk:media:start -->
 <meta name="description" content="Satukan buah kembar sampai jadi Durian sang raja buah!">
@@ -21,6 +20,7 @@
 <link rel="icon" type="image/png" href="/jatuh-buah/ikon-n1.png">
 <link rel="apple-touch-icon" href="/jatuh-buah/ikon-n1.png">
 <!-- dehayuk:media:end -->
+<link rel="preload" as="image" href="/jatuh-buah/wajah-asli.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ff9e7a">
 <title>Jatuh Buah</title>
@@ -192,7 +192,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:8px;transition
 #uji{position:fixed;left:4px;top:4px;right:4px;z-index:99;background:rgba(0,0,0,.8);color:#fff;font:12px/1.35 monospace;padding:8px;white-space:pre-wrap;border-radius:8px;pointer-events:none}
 </style>
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/jatuh-buah/kebun-jernih-v8.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="native" data-game="jatuh-buah"></script></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=experience-20261128"><link rel="preload" as="image" href="/jatuh-buah/kebun-jernih-v8.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="native" data-game="jatuh-buah"></script><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body data-release="fruit-clear-living-20261026-v8">
 <canvas id="cv"></canvas>
 <div id="probe"></div>
@@ -308,6 +308,7 @@ display:inline-flex;align-items:center;justify-content:center;gap:8px;transition
 </div>
 <canvas id="fx"></canvas>
 <script src="/kit/kit.js"></script>
+<script src="preferensi.js?v=experience-20261128"></script>
 <script src="buah-hidup.js?v=20261026-v8"></script>
 <script>
 "use strict";
@@ -1102,8 +1103,7 @@ function ftext(x, y, s, size, col) { ctx.save(); ctx.font = fontPx(size); const 
 let comboT = 0, comboS = "", shake = 0, flash = 0;
 const mergeRings = [];
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-let faceAnimation = true;
-try { faceAnimation = localStorage.getItem('jatuhbuah.face-motion.v1') !== 'off'; } catch (_) {}
+let faceAnimation = JatuhFaceMotion.get() !== 'off';
 // Gentle facial expression is independent of camera/ambient motion preferences.
 function faceMotionEnabled() { return faceAnimation && !document.hidden && !document.documentElement.classList.contains('noanim'); }
 function calmMotion() { return motionQuery.matches || document.documentElement.classList.contains("noanim"); }
@@ -1289,7 +1289,7 @@ on("bHarian", openHarian); on("bTantang", openTantang); on("bKoleksi", openKolek
 on("bLapor", () => KIT.lapor && KIT.lapor.buka());
 on("dPlay", () => { $("sHarian").hidden = true; leaveTitle(() => { const date = ymd(new Date()), seed = hashStr("harian-" + date), k = dailyDone() ? "practice" : "daily"; startGame(k, seed); }); });
 on("cSend", () => { if (SV.last) share(SV.last.seed, SV.last.score); else { $("sTantang").hidden = true; leaveTitle(() => startGame("normal")); } });
-on("bPause", () => { if (mode === "play") { mode = "pause"; show($("sPause")); } });
+on("bPause", pauseGame);
 on("pGo", () => { $("sPause").hidden = true; mode = "play"; });
 on("pRe", () => startGame(kind === "daily" ? "practice" : kind, kind === "normal" ? 0 : gameSeed));
 on("pMenu", toTitle);
@@ -1322,17 +1322,21 @@ cv.addEventListener("pointerdown", (e) => { if (mode !== "play" || hasModal() ||
 cv.addEventListener("pointermove", (e) => { if (mode !== "play") return; if (aiming ? e.pointerId === aimPid : e.pointerType === "mouse") aimX = toWorld(e.clientX); });
 cv.addEventListener("pointerup", (e) => { if (!aiming || e.pointerId !== aimPid) return; aiming = false; aimPid = -1; if (mode !== "play") return; aimX = toWorld(e.clientX); doDrop(); });
 cv.addEventListener("pointercancel", (e) => { if (e.pointerId === aimPid) { aiming = false; aimPid = -1; } });
+function cancelAim(){const id=aimPid;aiming=false;aimPid=-1;try{if(id>=0&&cv.hasPointerCapture(id))cv.releasePointerCapture(id);}catch(_){}}
+function pauseGame(){if(mode!=='play')return;cancelAim();mode='pause';show($('sPause'));}
+cv.addEventListener('lostpointercapture',e=>{if(e.pointerId===aimPid)cancelAim();});
+window.addEventListener('blur',pauseGame);
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" && e.target.closest && e.target.closest("button,a,input,textarea,select,[role=button],[role=switch]")) return;
   if (hasModal() && mode !== "pause") return;
   if (mode === "play") {
     if (e.key === "ArrowLeft") { e.preventDefault(); aimX = clampAim(aimX - 14); } else if (e.key === "ArrowRight") { e.preventDefault(); aimX = clampAim(aimX + 14); }
     else if (e.key === " " || e.key === "Enter" || e.key === "ArrowDown") { e.preventDefault(); doDrop(); }
-    else if (e.key === "Escape" || e.key === "p") { mode = "pause"; show($("sPause")); }
+    else if (e.key === "Escape" || e.key === "p") pauseGame();
   } else if (mode === "pause" && (e.key === "Escape" || e.key === "p")) { $("sPause").hidden = true; mode = "play"; }
 });
 // kit sendiri menidurkan dan membangunkan suara; di sini cukup menjeda permainan
-document.addEventListener("visibilitychange", () => { if (document.hidden && mode === "play") { mode = "pause"; show($("sPause")); } });
+document.addEventListener("visibilitychange", () => { if (document.hidden) pauseGame(); });
 window.addEventListener("contextmenu", (e) => e.preventDefault());
 let rsT = 0; window.addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(layout, 120); });
 
@@ -1604,12 +1608,12 @@ function refreshFruitArt() {
   if (mode === 'over') { $('rImg').src=UI[core.top]; $('rName').textContent=fruitName(core.top); }
 }
 document.addEventListener('jatuh:appearance',refreshFruitArt);
-$('faceMotion').addEventListener('change',e=>{faceAnimation=e.target.value==='on';try{localStorage.setItem('jatuhbuah.face-motion.v1',e.target.value);}catch(_){}});
+$('faceMotion').addEventListener('change',e=>{faceAnimation=e.target.value==='on';JatuhFaceMotion.set(e.target.value);});
 $('fruitStyle').addEventListener('change',e=>JatuhFruitArt.setStyle(e.target.value));
 // Start with the original artwork loaded: never flash the replacement face on entry.
 const entryButtons=[...document.querySelectorAll('button')].map(button=>[button,button.disabled]);
 for(const [button] of entryButtons)button.disabled=true;
 Promise.all([JatuhFruitArt.ready,Promise.race([orchardReady,new Promise(r=>setTimeout(r,5000))])]).then(()=>{for(const [button,disabled] of entryButtons)button.disabled=disabled;boot();});
 </script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

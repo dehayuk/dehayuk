@@ -213,7 +213,7 @@ canvas{display:block}
 <link rel="stylesheet" href="/kit/v1/menu-game.css">
 <link rel="stylesheet" href="/online-public.css?v=1">
 <style>#bOnline.po-home{width:min(330px,90vw);min-height:52px;margin:-7px auto 0;font-size:15px;flex:none}@media(max-height:620px){#bOnline.po-home{min-height:42px;font-size:13px}.tmid{gap:8px}}</style>
-<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/garden.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="garden" data-game="congklak"></script></head>
+<link rel="stylesheet" href="/studio/v2/panggung.css?v=20261022-all"><link rel="stylesheet" href="panggung.css?v=20261022-all"><link rel="preload" as="image" href="/studio/v2/assets/garden.webp"><script src="/studio/v2/panggung.js?v=20261022-all" data-world="garden" data-game="congklak"></script><link rel="stylesheet" href="experience.css?v=20261128"><link rel="stylesheet" href="/kit/v2/experience.css?v=20261128-1"></head>
 <body>
 <canvas id="cv" role="img" aria-label="Papan congklak"></canvas>
 <div id="sr" class="vhid" aria-live="polite"></div>
@@ -246,6 +246,8 @@ canvas{display:block}
     <div class="hr"><small class="dk-ol" id="hTag">Sulit</small><div class="pill hbest dk-ol" id="hBestP" hidden><svg viewBox="0 0 24 24"><path fill="#ffd23a" stroke="#3d1a0c" stroke-width="2" stroke-linejoin="round" d="M3 18h18l1-11-6 4-4-7-4 7-6-4z"/></svg><span id="hBest">0</span></div></div>
   </div>
   <div id="hint" class="dk-ol" hidden>Ketuk lubang oranye</div>
+  <button id="boardControls" type="button" aria-label="Kontrol lubang dan jumlah biji" aria-expanded="false" aria-controls="pitPanel" hidden>1–7</button>
+  <section id="pitPanel" hidden aria-label="Pilihan lubang congklak"><div class="pit-head"><strong id="pitTurn">Giliranmu</strong><button id="pitClose" type="button" aria-label="Tutup kontrol lubang">×</button></div><p id="pitSummary"></p><div id="pitButtons" role="group" aria-label="Tujuh lubang pemain yang mendapat giliran"></div><small>Ketuk lubang atau tekan angka 1–7. Jumlah biji mengikuti papan.</small></section>
 
   <section id="sLawan" class="dk-overlay" hidden>
     <div class="dk-panel">
@@ -1094,6 +1096,34 @@ function doMove(pit, authoritative) {
   if (!seenSkip && PS.an && PS.an.total > 3 && !DEMO && !CEPAT) { const h = $("hint"); h.textContent = "Ketuk papan untuk mempercepat"; h.dataset.tip = 1; h.hidden = false; h.classList.remove("off"); } // sampai pemain pernah mempercepat
   return true;
 }
+/* Alternative controls use the existing move engine, never a parallel ruleset. */
+let pitOpen = false, pitSignature = '';
+const pitButtons = [];
+for (let i = 0; i < 7; i++) {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.pit = i;
+  b.innerHTML = '<b>' + (i + 1) + '</b><span></span>'; b.addEventListener('click', () => requestPit(i));
+  $('pitButtons').appendChild(b); pitButtons.push(b);
+}
+function boardInputReady() { return mode === 'play' && phase === 'input' && isHuman(PS.g.turn) && !document.querySelector('.dk-overlay:not([hidden]),dialog[open]'); }
+function requestPit(i) {
+  if (!boardInputReady()) return false;
+  const pit = (PS.g.turn ? 8 : 0) + i;
+  if (!PS.g.b[pit]) { SFX.empty(); return false; }
+  SFX.tap(); KIT.vibrate(8); return doMove(pit);
+}
+function syncPitControls() {
+  const visible = mode === 'play', overlay = !!document.querySelector('.dk-overlay:not([hidden]),dialog[open]');
+  $('boardControls').hidden = !visible || overlay; $('pitPanel').hidden = !visible || !pitOpen || overlay;
+  $('boardControls').setAttribute('aria-expanded', String(visible && pitOpen && !overlay));
+  if (!visible || !PS.g) return;
+  const g = PS.g, ready = boardInputReady(), signature = [g.turn,phase,ready,g.b.join(',')].join('|');
+  if (signature === pitSignature) return; pitSignature = signature;
+  $('pitTurn').textContent = 'Giliran ' + turnName(g.turn);
+  $('pitSummary').textContent = turnName(0) + ': ' + g.b[7] + ' di lumbung · ' + turnName(1) + ': ' + g.b[15] + ' di lumbung';
+  pitButtons.forEach((b,i) => { const count = g.b[(g.turn ? 8 : 0) + i]; b.disabled = !ready || !count; b.querySelector('span').textContent = count + ' biji'; b.setAttribute('aria-label', 'Lubang ' + (i+1) + ', ' + count + ' biji' + (!count ? ', kosong' : !ready ? ', menunggu giliran' : ', bisa dipilih')); });
+}
+$('boardControls').addEventListener('click', () => { pitOpen = !pitOpen; syncPitControls(); if (pitOpen) (pitButtons.find(b=>!b.disabled) || $('pitClose')).focus({preventScroll:true}); });
+$('pitClose').addEventListener('click', () => { pitOpen = false; syncPitControls(); $('boardControls').focus({preventScroll:true}); });
 function tapBoard(x, y) {
   if (mode !== "play") return;
   if (phase === "anim") { skipAnim(PS); $("hint").hidden = true; return; }
@@ -1372,7 +1402,8 @@ on("rMenu", () => { if (mode === "over") toTitle(); });
 for (const b of document.querySelectorAll("[data-close]")) b.addEventListener("click", () => { SFX.tap(); b.closest(".dk-overlay").hidden = true; if (b.closest("#sCara")) caraNext = null; });
 cv.addEventListener("pointerdown", (e) => { if (e.isPrimary === false) return; /* jari kedua diabaikan */ if (mode === "play") { e.preventDefault(); tapBoard(e.clientX, e.clientY); } else if (mode === "title") skipAnim(DS); });
 document.addEventListener("keydown", (e) => {
-  if (mode === "play" && phase === "input" && /^[1-7]$/.test(e.key)) { const g = PS.g, pit = (g.turn ? 8 : 0) + (+e.key - 1); if (g.b[pit]) doMove(pit); else SFX.empty(); return; }
+  if (e.key === 'Escape' && pitOpen && mode === 'play' && !document.querySelector('.dk-overlay:not([hidden]),dialog[open]')) { e.preventDefault(); pitOpen = false; syncPitControls(); $('boardControls').focus({preventScroll:true}); return; }
+  if (boardInputReady() && /^[1-7]$/.test(e.key) && !e.target.closest('input,textarea,select,[contenteditable="true"]')) { e.preventDefault(); requestPit(+e.key - 1); return; }
   if ((e.key === " " || e.key === "Enter") && mode === "play" && phase === "anim") { e.preventDefault(); skipAnim(PS); return; }
   if (e.key === "Escape" || e.key === "p") {
     if (mode === "play") pause(); else if (mode === "pause") resume();
@@ -1424,6 +1455,7 @@ function frameCore(ts) {
   if (COVER) coverTick(dt);
   const k = 1 - Math.exp(-dt * 7); V.th += (V.thT - V.th) * k; if (Math.abs(V.thT - V.th) < 0.002) V.th = V.thT;
   render(dt);
+  syncPitControls();
 }
 function pillAt(x, y, s, bg, glow, sz) {
   const g = ctx; g.font = FONTS[sz || 16]; const w = g.measureText(s).width + 20, h = (sz || 16) + 12;
@@ -1771,5 +1803,5 @@ function boot() {
 }
 boot();
 </script>
-</body>
+<script defer src="/kit/v2/experience.js?v=20261128-1"></script><script defer src="/kit/v2/services.js?v=20261128-1"></script></body>
 </html>

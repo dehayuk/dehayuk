@@ -1,0 +1,26 @@
+{
+  "release": "experience-20261128",
+  "baseCommit": "e09d330ad9ec641f9f3d1d88f2c4f5ead6988f54",
+  "stage": "owner-review-preview",
+  "scope": ["portal discovery and player", "15 active game interfaces", "actual garden vector art", "touch and keyboard input", "modal accessibility", "cache upgrade safety"],
+  "preserved": ["game engine rules", "existing game slugs and records", "kit v1 compatibility", "withdrawn game blocks", "production main branch"],
+  "verified": {
+    "catalogCoreSelfTests": 15,
+    "catalogMenuViewports": 60,
+    "canvasInteractionAssertions": 148,
+    "boardInteractionAssertions": 21,
+    "boardNestedModalAssertions": 33,
+    "gardenAndServiceIntegrationAssertions": 39,
+    "portalFlowAssertions": 29,
+    "portalAccessibleViews": 21,
+    "offlineUpgradeAssertions": 13,
+    "irisTouchSwipe": "natural fruit cut by trusted touch events; score20,4split pieces",
+    "browser": "isolated Chromium contexts; external account/score/report writes blocked"
+  },
+  "knownLimitations": [
+    "Native fullscreen is denied in the headless background context; its visible focus-mode fallback is verified. Real-device native fullscreen remains an owner check.",
+    "The four online game backends still use Netlify Functions, which are not supplied by this static Cloudflare deployment. UI explains this instead of opening a fake lobby.",
+    "The unchanged legacy cek-mutu checker has four pre-existing failures: stale generated arena database rules, two optional inactive Tumpuk arena module detections, and an HTML-only Catur report-button detection. Real Catur Settings/Report flow passes browser tests. Baseline had eight failures; no checker was relaxed.",
+    "No claim of perfect aesthetics, photorealistic gameplay, completed multiplayer migration, or universal audit certification is made."
+  ]
+}

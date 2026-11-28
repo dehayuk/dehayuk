@@ -1,1 +1,3 @@
 #hScore,#hBest{color:#fff9d4;text-shadow:0 2px 4px #28502b}#hud{filter:drop-shadow(0 2px 4px #17371b66)}.panel{background:linear-gradient(145deg,#fffef3,#ffeac8);box-shadow:0 7px #a56932,0 22px 60px #17371b66}#playHint{color:#234e3a;background:#fff9dbe8;border-color:#fff1c3}
+
+#hud .sc{min-width:96px;padding:5px 13px 7px;border:1px solid #fff1bd99;border-radius:18px;background:#1a5149e6;box-shadow:inset 0 1px #fff2,0 4px 14px #154a3233}#hud .sc:before{content:'SKOR';font:900 10px/1.2 var(--fb);letter-spacing:1.8px;color:#f0f1ce;margin-bottom:1px}#hud .sc>#hScore{font-size:32px}#hud .hbest{color:#fff0a1}#playHint{font-size:13px;line-height:1.5;border-width:1px;border-radius:18px;box-shadow:0 4px 16px #173d3022}
