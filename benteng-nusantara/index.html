@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/kit/v2/brand.css?v=coffee-20261128">
 <link rel="stylesheet" href="gaya.css?v=1">
 <script src="/kit/v2/brand.js?v=coffee-20261128" defer></script>
-<style>@media(max-width:650px) and (orientation:portrait){.hero{left:8px;right:8px}.hero h1{font-size:clamp(38px,11.5vw,52px)}.hero h1 span{font-size:.7em}.tagline{font-size:10px}}</style>
+<style>.unit-icon{width:48px;height:56px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#286e53,#0a2a20)}.unit-icon img{width:76px;height:76px;object-fit:contain;object-position:center 42%;filter:drop-shadow(0 3px 2px #0008)}.unit-icon.archer{background:radial-gradient(circle at 50% 35%,#2b6a75,#102d34)}.unit-icon.champion{background:radial-gradient(circle at 50% 35%,#8b6728,#392509)}@media(max-width:650px) and (orientation:portrait){.hero{left:8px;right:8px}.hero h1{font-size:clamp(38px,11.5vw,52px)}.hero h1 span{font-size:.7em}.tagline{font-size:10px}.unit-icon{width:38px;height:42px}.unit-icon img{width:58px;height:58px}}</style>
 </head>
 <body>
 <div class="dh-game-boot" id="dhGameBoot" role="status"><span class="dh-loading-mark"><img src="/ikon/ikon-512-coffee-20261128.png" alt="" width="512" height="512"></span><p>Menyiapkan medan…</p></div>
@@ -55,9 +55,9 @@
   <div class="topbar"><div class="base-health ally"><span>BENTENGMU</span><div><i id="playerHp"></i></div></div><div class="wave"><small>BABAK</small><b id="wave">1</b></div><div class="base-health enemy"><span>LAWAN</span><div><i id="enemyHp"></i></div></div><button id="pause" aria-label="Jeda">‖</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <div class="command"><div class="gold"><span class="coin">◆</span><b id="gold">100</b><small id="income">+12/dtk</small></div><div class="cards">
-   <button data-unit="guard"><span class="unit-icon guard">♜</span><b>Penjaga</b><small>◆ 40</small><em>Tahan</em></button>
-   <button data-unit="archer"><span class="unit-icon archer">➶</span><b>Pemanah</b><small>◆ 55</small><em>Jarak</em></button>
-   <button data-unit="champion"><span class="unit-icon champion">⚔</span><b>Pendekar</b><small>◆ 75</small><em>Serang</em></button>
+   <button data-unit="guard"><span class="unit-icon guard"><img src="aset/player-guard.png" alt=""></span><b>Penjaga</b><small>◆ 40</small><em>Tahan</em></button>
+   <button data-unit="archer"><span class="unit-icon archer"><img src="aset/player-archer.png" alt=""></span><b>Pemanah</b><small>◆ 55</small><em>Jarak</em></button>
+   <button data-unit="champion"><span class="unit-icon champion"><img src="aset/player-champion.png" alt=""></span><b>Pendekar</b><small>◆ 75</small><em>Serang</em></button>
   </div><button id="skill" class="skill"><span>☄</span><b>HUJAN PANAH</b><small id="skillState">Siap!</small></button></div>
  </section>
 </main>
