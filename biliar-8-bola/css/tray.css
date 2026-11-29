@@ -171,3 +171,65 @@
   position: relative;
   top: -2px;
 }
+
+/*
+ * Keep match information off the cloth and, crucially, away from the
+ * top-centre pocket.  The original game anchored both widgets to 50%, which
+ * made them sit directly over the pocket and aiming line on wide tables.
+ */
+@media (min-width: 900px) {
+  .tray-score-container {
+    top: 8px;
+    left: 230px;
+    transform: none;
+    min-height: 30px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    gap: 7px;
+    font-size: 12px;
+    white-space: nowrap;
+    background: rgb(5 12 18 / 78%);
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+  }
+
+  .tray-container {
+    top: 8px;
+    left: 420px;
+    transform: none;
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 899px) {
+  .tray-score-container {
+    top: 44px;
+    left: 8px;
+    transform: none;
+    padding: 0 7px;
+    gap: 5px;
+    font-size: 11px;
+    min-height: 26px;
+    white-space: nowrap;
+    background: rgb(5 12 18 / 82%);
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 7px;
+  }
+
+  .tray-container {
+    top: 44px;
+    right: 8px;
+    left: auto;
+    transform: none;
+    width: min(152px, 42vw);
+    height: 26px;
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 7px;
+  }
+
+  .tray-timer {
+    width: 100%;
+  }
+}
