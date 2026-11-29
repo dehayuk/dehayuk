@@ -1,0 +1,14 @@
+{
+  "deskripsi": [
+    "Permainan biliar 3D dengan fisika bola, pantulan bantalan, spin, dan beberapa aturan meja.",
+    "Bermain melawan komputer atau berlatih sendiri langsung di browser."
+  ],
+  "caraMain": [
+    "Pilih jenis permainan dan lawan.",
+    "Geser arah bidikan, atur spin bila diperlukan, lalu tarik pengukur tenaga.",
+    "Masukkan bola sesuai aturan mode yang dipilih."
+  ],
+  "kontrol": "Sentuh atau seret untuk membidik, tarik stik tenaga lalu lepaskan untuk menembak.",
+  "orientasi": "Lanskap disarankan",
+  "diperbarui": "2026-11-30"
+}

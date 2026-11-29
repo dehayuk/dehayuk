@@ -24,7 +24,7 @@ const SHARED_KEYS = new Set(["dehayuk.setelan", "dehayuk.kemajuan"]);
 // Kunci lama di luar aturan "dehayuk.<slug>.", dibiarkan agar rekor pemain tidak hilang.
 const LEGACY_KEYS = { "jatuh-buah": ["jatuhbuah.baru.v1"] };
 // Jenis berkas yang boleh ada di folder game.
-const ALLOWED_EXT = new Set([".html", ".js", ".css", ".json", ".jpg", ".jpeg", ".png", ".webp", ".svg", ".gif", ".mp3", ".ogg", ".wav", ".m4a", ".woff", ".woff2", ".txt"]);
+const ALLOWED_EXT = new Set(["", ".html", ".js", ".cjs", ".css", ".json", ".webmanifest", ".jpg", ".jpeg", ".png", ".webp", ".svg", ".gif", ".mp3", ".ogg", ".wav", ".m4a", ".mp4", ".webm", ".woff", ".woff2", ".eot", ".ttf", ".txt", ".md", ".bin", ".gltf", ".glb", ".wasm", ".coffee"]);
 // Tanda skrip iklan: web Dehayuk tidak pernah menampilkan iklan (iklan hanya di app, lewat app-shell.js).
 const AD_PATTERNS = /<script[^>]*\bsrc=["'][^"']*(googlesyndication|doubleclick|googletagservices|admob|adservice)[^"']*["']|adsbygoogle|capacitorStripe/i;
 

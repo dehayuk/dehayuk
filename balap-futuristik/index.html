@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+<!-- dehayuk:media:start -->
+<meta name="description" content="Taklukkan lintasan kota futuristik!">
+<link rel="canonical" href="https://dehayuk.online/balap-futuristik/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dehayuk">
+<meta property="og:title" content="Balap Futuristik 3D">
+<meta property="og:description" content="Taklukkan lintasan kota futuristik!">
+<meta property="og:url" content="https://dehayuk.online/balap-futuristik/">
+<meta property="og:image" content="https://dehayuk.online/balap-futuristik/bagikan-20261022.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Balap Futuristik 3D — Dehayuk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dehayuk.online/balap-futuristik/bagikan-20261022.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
+<!-- dehayuk:media:end -->
+<title>Balap Futuristik 3D — Dehayuk</title>
+    
+    
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <link rel="stylesheet" href="css/multi.css" type="text/css" charset="utf-8">
+    <link rel="stylesheet" href="css/fonts.css" type="text/css" charset="utf-8">
+    <link rel="stylesheet" href="/kit/dehayuk-game-shell.css?v=1">
+    <link rel="stylesheet" href="/kit/v1/kit.css">
+    <style>
+      body {
+        padding: 0;
+        margin: 0;
+        background: #070b11;
+        color: #f3f8ff;
+        overflow: hidden;
+      }
+      @media (min-width: 720px) {
+        body.is-racing .wg-hud-group:last-child { margin-right: 92px; }
+      }
+      canvas { pointer-events: none; width: 100%; transition: filter 0.35s ease; }
+      body[data-grade="emerald"] #main canvas { filter: saturate(1.22) contrast(1.08) hue-rotate(-12deg); }
+      body[data-grade="cyan"] #main canvas { filter: saturate(1.18) contrast(1.06) hue-rotate(14deg); }
+      body[data-grade="solar"] #main canvas { filter: saturate(1.28) contrast(1.08) hue-rotate(-55deg); }
+      body[data-grade="original"] #main canvas { filter: none; }
+      #overlay { position: absolute; z-index: 9999; top: 0; left: 0; width: 100%; }
+
+      /* Hide legacy 2012 menu inside #step-1 while preserving its DOM hooks for launch.js */
+      #step-1 { display: none !important; }
+      #step-3 { background: #070b11 !important; }
+      #progressbar { background: linear-gradient(90deg, #24ee89, #60b5ff) !important; box-shadow: 0 0 24px rgba(36,238,137,.55); }
+
+      /* Pro On-Screen Touch Arcade Controls for Mobile & Tablet */
+      .hx-touch-pad {
+        position: fixed; bottom: 18px; left: 14px; right: 14px; z-index: 99970;
+        display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+        pointer-events: none;
+      }
+      .hx-touch-pad[hidden] { display: none !important; }
+      .hx-touch-left, .hx-touch-right { display: flex; gap: 10px; pointer-events: auto; }
+      .hx-tbtn {
+        min-width: 68px; min-height: 64px; padding: 0 16px; border-radius: 16px;
+        border: 1px solid rgba(43, 228, 142, 0.45);
+        background: rgba(9, 13, 19, 0.72); color: #f3f8ff;
+        font: 800 15px/1 Inter, system-ui, sans-serif;
+        backdrop-filter: blur(10px); user-select: none; -webkit-user-select: none; touch-action: none;
+      }
+      .hx-tbtn.is-thrust {
+        min-width: 96px; background: rgba(36, 238, 137, 0.22); color: #4ff7a3;
+      }
+      .hx-tbtn:active, .hx-tbtn.pressed {
+        background: #24ee89; color: #04190e; transform: scale(0.96);
+      }
+      @media (min-width: 1025px) {
+        .hx-touch-pad.auto-mobile { display: none !important; }
+      }
+    </style>
+  </head>
+
+  <body data-grade="emerald">
+    <a href="/" hidden>Kembali ke Dehayuk</a>
+    <button id="rAgain" type="button" hidden aria-hidden="true">Main lagi</button>
+    <button type="button" hidden onclick="DehayukKit.ui.openSettings()">Lapor &amp; Saran</button>
+    <!-- Legacy HexGL DOM hooks kept intact for zero conflict with launch.js -->
+    <div id="step-1">
+      <div id="global"></div>
+      <div id="title"></div>
+      <div id="menucontainer">
+        <div id="menu">
+          <div id="start">Start</div>
+          <div id="s-controlType">Controls: Keyboard</div>
+          <div id="s-quality">Quality: High</div>
+          <div id="s-hud">HUD: On</div>
+          <div id="s-godmode" style="display: none">Godmode: Off</div>
+          <div id="s-credits">Credits</div>
+        </div>
+      </div>
+    </div>
+    <div id="step-2" style="display: none"><div id="ctrl-help">Click/Touch to continue.</div></div>
+    <div id="step-3" style="display: none"><div id="progressbar"></div></div>
+    <div id="step-4" style="display: none"><div id="overlay"></div><div id="main"></div></div>
+    <div id="step-5" style="display: none"><div id="time"></div><div id="ctrl-help">Click/Touch to race again.</div></div>
+    <div id="credits" style="display: none">
+      <h3>HexGL MIT Engine Credits</h3>
+      <p><b>Original Concept &amp; Engine</b><br>Thibaut Despoulain (BKcore) · MIT License</p>
+      <p><b>3D Assets</b><br>HexMKI: Charnel · Track: Nobiax</p>
+      <p><b>Dehayuk Edition</b><br>Obsidian Cockpit Shell, Visual Grading &amp; Touch Arcade Pad</p>
+      <h4>Click anywhere to return.</h4>
+    </div>
+    <div id="leapinfo" style="display: none"></div>
+
+    <!-- Dehayuk standalone cyber cockpit launch deck -->
+    <div class="wg-overlay" id="hexgl-launch-overlay">
+      <div class="wg-deck">
+        <div class="wg-deck-hero" style="background-image:url('cover.jpg')">
+          <span class="wg-eyebrow">DEHAYUK · BALAP 3D WEBGL</span>
+          <h1>Balap Futuristik 3D</h1>
+          <p>Supersonic anti-gravity 3D racing · Visual Grading · Touch Arcade &amp; Keyboard</p>
+        </div>
+        <div class="wg-deck-body">
+          <div>
+            <span class="wg-field-label">Visual Color Grading</span>
+            <div class="wg-chip-row" id="hx-grade-row">
+              <button type="button" class="wg-chip on" data-grade="emerald">Apex Emerald</button>
+              <button type="button" class="wg-chip" data-grade="cyan">Cyber Cyan</button>
+              <button type="button" class="wg-chip" data-grade="solar">Solar Flare</button>
+              <button type="button" class="wg-chip" data-grade="original">Original</button>
+            </div>
+          </div>
+          <div>
+            <span class="wg-field-label">Graphics Quality</span>
+            <div class="wg-chip-row" id="hx-qual-row">
+              <button type="button" class="wg-chip" data-qual="1">Mid</button>
+              <button type="button" class="wg-chip on" data-qual="2">High</button>
+              <button type="button" class="wg-chip" data-qual="3">Very High</button>
+            </div>
+          </div>
+          <div>
+            <span class="wg-field-label">Control Mode</span>
+            <div class="wg-chip-row" id="hx-ctrl-row">
+              <button type="button" class="wg-chip on" data-ctrl="0">⌨️ Keyboard</button>
+              <button type="button" class="wg-chip" data-ctrl="1">📱 Touch Arcade</button>
+              <button type="button" class="wg-chip" data-ctrl="3">🎮 Gamepad</button>
+            </div>
+          </div>
+          <button type="button" class="wg-btn-primary" id="hx-launch-btn">🚀 LAUNCH 3D RACE</button>
+          <div class="wg-key-hint">
+            <span><b>Thrust:</b> W / ↑</span>
+            <span><b>Steer:</b> A / D or ← / →</span>
+            <span><b>Airbrake:</b> Q / E</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pro Mobile Touch Arcade Pad -->
+    <div class="hx-touch-pad auto-mobile" id="hx-touch-pad" hidden>
+      <div class="hx-touch-left">
+        <button type="button" class="hx-tbtn" data-key="37">◀</button>
+        <button type="button" class="hx-tbtn" data-key="39">▶</button>
+      </div>
+      <div class="hx-touch-right">
+        <button type="button" class="hx-tbtn is-thrust" data-key="38">⚡ THRUST</button>
+      </div>
+    </div>
+
+    <script src="libs/leap-0.4.1.min.js"></script>
+    <script src="libs/Three.dev.js"></script>
+    <script src="libs/ShaderExtras.js"></script>
+    <script src="libs/postprocessing/EffectComposer.js"></script>
+    <script src="libs/postprocessing/RenderPass.js"></script>
+    <script src="libs/postprocessing/BloomPass.js"></script>
+    <script src="libs/postprocessing/ShaderPass.js"></script>
+    <script src="libs/postprocessing/MaskPass.js"></script>
+    <script src="libs/Detector.js"></script>
+    <script src="libs/Stats.js"></script>
+    <script src="libs/DAT.GUI.min.js"></script>
+
+    <script src="bkcore.coffee/controllers/TouchController.js"></script>
+    <script src="bkcore.coffee/controllers/OrientationController.js"></script>
+    <script src="bkcore.coffee/controllers/GamepadController.js"></script>
+    <script src="bkcore.coffee/Timer.js"></script>
+    <script src="bkcore.coffee/ImageData.js"></script>
+    <script src="bkcore.coffee/Utils.js"></script>
+
+    <script src="bkcore/threejs/RenderManager.js"></script>
+    <script src="bkcore/threejs/Shaders.js"></script>
+    <script src="bkcore/threejs/Particles.js"></script>
+    <script src="bkcore/threejs/Loader.js"></script>
+    <script src="bkcore/Audio.js"></script>
+
+    <script src="bkcore/hexgl/HUD.js"></script>
+    <script src="bkcore/hexgl/RaceData.js"></script>
+    <script src="bkcore/hexgl/ShipControls.js"></script>
+    <script src="bkcore/hexgl/ShipEffects.js"></script>
+    <script src="bkcore/hexgl/CameraChase.js"></script>
+    <script src="bkcore/hexgl/Gameplay.js"></script>
+    <script src="bkcore/hexgl/tracks/Cityscape.js"></script>
+    <script src="bkcore/hexgl/HexGL.js"></script>
+
+    <script src="/kit/dehayuk-game-shell.js?v=1"></script>
+    <script src="/kit/v1/kit.js"></script>
+    <script>
+      (() => {
+        let selectedQuality = 2;
+        let selectedCtrl = ('ontouchstart' in window || navigator.maxTouchPoints > 0) ? 1 : 0;
+
+        const shell = window.DehayukGameShell.mount({
+          id: 'balap-futuristik',
+          title: 'Balap Futuristik 3D',
+          badge: '3D WEBGL · MIT ENGINE',
+          bestKey: 'dehayuk.balap-futuristik.balapan',
+          bestLabel: 'Races',
+          controls: [
+            '<b>Accelerate / Thrust:</b> W or Up Arrow (↑).',
+            '<b>Steer Left / Right:</b> A / D or Left / Right Arrows.',
+            '<b>Airbrakes (Sharp Drift):</b> Q (left) and E (right).',
+            '<b>Mobile:</b> Select Touch Arcade mode to show on-screen steer &amp; thrust pads.'
+          ],
+          onRestart: () => window.location.reload()
+        });
+
+        // Color grading presets
+        const applyGrade = (g) => {
+          document.body.dataset.grade = g;
+          document.querySelectorAll('#hx-grade-row .wg-chip').forEach((b) => b.classList.toggle('on', b.dataset.grade === g));
+          try { localStorage.setItem('dehayuk.balap-futuristik.warna', g); } catch {}
+        };
+        document.getElementById('hx-grade-row').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-grade]');
+          if (b) applyGrade(b.dataset.grade);
+        });
+        try {
+          const saved = localStorage.getItem('dehayuk.balap-futuristik.warna');
+          if (saved) applyGrade(saved);
+        } catch {}
+
+        document.getElementById('hx-qual-row').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-qual]');
+          if (!b) return;
+          selectedQuality = Number(b.dataset.qual);
+          document.querySelectorAll('#hx-qual-row .wg-chip').forEach((x) => x.classList.toggle('on', x === b));
+        });
+
+        const syncCtrlUI = () => {
+          document.querySelectorAll('#hx-ctrl-row .wg-chip').forEach((x) => x.classList.toggle('on', Number(x.dataset.ctrl) === selectedCtrl));
+        };
+        syncCtrlUI();
+        document.getElementById('hx-ctrl-row').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-ctrl]');
+          if (!b) return;
+          selectedCtrl = Number(b.dataset.ctrl);
+          syncCtrlUI();
+        });
+
+        // On-screen Touch Arcade bridge -> dispatches real KeyboardEvents to HexGL ShipControls
+        const pad = document.getElementById('hx-touch-pad');
+        const fireKey = (type, keyCode) => {
+          const ev = new KeyboardEvent(type, { bubbles: true, cancelable: true, keyCode, which: keyCode });
+          Object.defineProperty(ev, 'keyCode', { get: () => keyCode });
+          Object.defineProperty(ev, 'which', { get: () => keyCode });
+          document.dispatchEvent(ev);
+          window.dispatchEvent(ev);
+        };
+        pad.querySelectorAll('.hx-tbtn').forEach((btn) => {
+          const code = Number(btn.dataset.key);
+          const down = (e) => { e.preventDefault(); btn.classList.add('pressed'); fireKey('keydown', code); };
+          const up = (e) => { e.preventDefault(); btn.classList.remove('pressed'); fireKey('keyup', code); };
+          btn.addEventListener('pointerdown', down);
+          btn.addEventListener('pointerup', up);
+          btn.addEventListener('pointercancel', up);
+          btn.addEventListener('pointerleave', up);
+        });
+
+        document.getElementById('hx-launch-btn').addEventListener('click', () => {
+          const launchOverlay = document.getElementById('hexgl-launch-overlay');
+          launchOverlay.hidden = true;
+          document.getElementById('step-3').style.display = 'block';
+          shell.setBest(Number(shell.getBest() || 0) + 1);
+
+          // Use Keyboard engine (0) for both Keyboard and our Pro Touch Arcade pad so steering is razor-sharp!
+          const engineCtrl = selectedCtrl === 3 ? 3 : 0;
+          if (selectedCtrl === 1) {
+            pad.classList.remove('auto-mobile');
+            pad.hidden = false;
+          } else {
+            pad.hidden = false; // auto-hidden on desktop via CSS .auto-mobile
+          }
+
+          const hexGL = new bkcore.hexgl.HexGL({
+            document: document,
+            width: window.innerWidth,
+            height: window.innerHeight,
+            container: document.getElementById('main'),
+            overlay: document.getElementById('overlay'),
+            gameover: document.getElementById('step-5'),
+            quality: selectedQuality,
+            difficulty: 0,
+            hud: true,
+            controlType: engineCtrl,
+            godmode: 0,
+            track: 'Cityscape'
+          });
+          window.hexGL = hexGL;
+          const progressbar = document.getElementById('progressbar');
+          hexGL.load({
+            onLoad: () => {
+              hexGL.init();
+              document.body.classList.add('is-racing');
+              document.getElementById('step-3').style.display = 'none';
+              document.getElementById('step-4').style.display = 'block';
+              hexGL.start();
+            },
+            onError: (s) => console.error('HexGL asset error:', s),
+            onProgress: (p) => {
+              if (progressbar) progressbar.style.width = `${(p.loaded / Math.max(1, p.total)) * 100}%`;
+            }
+          });
+        });
+
+        document.getElementById('step-5').addEventListener('click', () => window.location.reload());
+      })();
+    </script>
+  </body>
+</html>

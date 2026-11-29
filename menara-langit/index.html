@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+<!-- dehayuk:media:start -->
+<meta name="description" content="Susun tepat dan bangun menara tertinggi!">
+<link rel="canonical" href="https://dehayuk.online/menara-langit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dehayuk">
+<meta property="og:title" content="Menara Langit">
+<meta property="og:description" content="Susun tepat dan bangun menara tertinggi!">
+<meta property="og:url" content="https://dehayuk.online/menara-langit/">
+<meta property="og:image" content="https://dehayuk.online/menara-langit/bagikan-20261022.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Menara Langit — Dehayuk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dehayuk.online/menara-langit/bagikan-20261022.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
+<!-- dehayuk:media:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,minimal-ui">
+  <title>Menara Langit — Dehayuk</title>
+  
+  <link rel="stylesheet" href="/kit/dehayuk-game-shell.css?v=1">
+  <link rel="stylesheet" href="/kit/v1/kit.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 25%, #16263b 0%, #070b11 80%);
+      color: #f3f8ff;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body[data-sky="twilight"] { background: radial-gradient(circle at 50% 20%, #1d2d4a 0%, #090e17 82%); }
+    body[data-sky="golden"] { background: radial-gradient(circle at 50% 20%, #3d2417 0%, #0d0a0c 84%); }
+    body[data-sky="cyber"] { background: radial-gradient(circle at 50% 20%, #0d2b26 0%, #060a0e 82%); }
+    body[data-sky="coral"] { background: radial-gradient(circle at 50% 20%, #4a1e24 0%, #0e090c 82%); }
+
+    #canvas {
+      position: fixed; inset: 0; margin: auto; display: block;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(43, 228, 142, 0.22);
+      border-radius: 18px;
+      transition: filter 0.35s ease;
+    }
+    body[data-sky="twilight"] #canvas { filter: hue-rotate(-14deg) saturate(1.1) contrast(1.05); }
+    body[data-sky="golden"] #canvas { filter: sepia(0.18) saturate(1.22) contrast(1.05); }
+    body[data-sky="cyber"] #canvas { filter: hue-rotate(-36deg) saturate(1.22) contrast(1.12) brightness(0.88); }
+    body[data-sky="coral"] #canvas { filter: none; }
+
+    .hide { display: none !important; }
+    .tw-live-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 99960;
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 8px 16px; border-radius: 999px;
+      background: rgba(9, 13, 19, 0.84); border: 1px solid rgba(43, 228, 142, 0.32);
+      backdrop-filter: blur(12px); font-size: 12.5px; font-weight: 700; color: #dbe7f5;
+      pointer-events: none;
+    }
+    .tw-live-bar b { color: #24ee89; font-size: 14px; }
+    .tw-loader-bar {
+      width: 100%; height: 8px; border-radius: 999px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tw-loader-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #24ee89, #60b5ff);
+      transition: width 0.18s ease;
+    }
+    .tw-new-record {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: rgba(244, 200, 105, 0.18); border: 1px solid rgba(244, 200, 105, 0.5);
+      color: #fde6a8; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+    }
+    @media (max-width: 560px) {
+      #canvas { border-radius: 0; }
+    }
+  </style>
+</head>
+<body data-sky="twilight">
+  <a href="/" hidden>Kembali ke Dehayuk</a>
+  <button id="rAgain" type="button" hidden aria-hidden="true">Main lagi</button>
+  <button type="button" hidden onclick="DehayukKit.ui.openSettings()">Lapor &amp; Saran</button>
+  <canvas id="canvas"></canvas>
+
+  <div class="tw-live-bar" id="tw-live-bar" hidden>
+    <span>Score: <b id="tw-live-score">0</b></span>
+    <span>Floors: <b id="tw-live-floors">0</b></span>
+    <span>Tap / Space to Drop</span>
+  </div>
+
+  <!-- Dehayuk standalone Menara Langit launch deck -->
+  <div class="wg-overlay" id="tower-launch-overlay">
+    <div class="wg-deck">
+      <div class="wg-deck-hero" style="background-image:url('cover.jpg')">
+        <span class="wg-eyebrow">DEHAYUK · EDISI PRESISI</span>
+        <h1>Menara Langit</h1>
+        <p>60fps precision crane physics · Spacebar &amp; Touch · Live Sky Themes</p>
+      </div>
+      <div class="wg-deck-body">
+        <div>
+          <span class="wg-field-label">Atmosphere Theme</span>
+          <div class="wg-chip-row" id="tower-sky-row">
+            <button type="button" class="wg-chip on" data-sky="twilight">Twilight</button>
+            <button type="button" class="wg-chip" data-sky="golden">Golden</button>
+            <button type="button" class="wg-chip" data-sky="cyber">Cyber Neon</button>
+            <button type="button" class="wg-chip" data-sky="coral">Classic</button>
+          </div>
+        </div>
+        <div id="tw-loading-box">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#9eb0c7;margin-bottom:6px">
+            <span>Loading physics assets…</span>
+            <b id="tw-load-pct" style="color:#24ee89">0%</b>
+          </div>
+          <div class="tw-loader-bar"><div class="tw-loader-fill" id="tw-load-fill"></div></div>
+        </div>
+        <button type="button" class="wg-btn-primary" id="tower-start-btn" disabled>🚀 Start Stacking</button>
+        <div class="wg-key-hint">
+          <span><b>Drop Block:</b> Tap screen, Click, or Press <b>SPACE</b></span>
+          <span><b>Combo:</b> Stack perfectly centered for bonus points</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dehayuk game-over card -->
+  <div class="wg-overlay" id="tower-gameover-overlay" hidden>
+    <div class="wg-deck">
+      <div class="wg-deck-hero" style="background-image:url('cover.jpg');height:124px">
+        <span class="wg-eyebrow" id="tw-over-eyebrow">RUN COMPLETE</span>
+        <h1>Tower Complete!</h1>
+      </div>
+      <div class="wg-deck-body">
+        <div id="tw-record-wrap" style="text-align:center" hidden>
+          <span class="tw-new-record">🏆 NEW PERSONAL RECORD!</span>
+        </div>
+        <div class="wg-stat-grid">
+          <div class="wg-stat-box"><small>FINAL SCORE</small><strong id="tw-final-score">0</strong></div>
+          <div class="wg-stat-box"><small>FLOORS</small><strong id="tw-final-floors">0</strong></div>
+          <div class="wg-stat-box"><small>ALL-TIME BEST</small><strong id="tw-final-best">0</strong></div>
+        </div>
+        <div class="wg-cta-grid">
+          <button type="button" class="wg-btn-primary" id="tower-replay-btn">↻ Play Again</button>
+          <a class="wg-btn-secondary" href="/">← Dehayuk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./dist/main.js"></script>
+  <script src="/kit/v1/kit.js"></script>
+  <script src="/kit/dehayuk-game-shell.js?v=1"></script>
+  <script>
+    (() => {
+      let game, score = 0, successCount = 0, started = false, ready = false, muted = false;
+
+      const shell = window.DehayukGameShell.mount({
+        id: 'menara-langit',
+        title: 'Menara Langit',
+        badge: 'ARCADE · 60FPS PHYSICS',
+        bestKey: 'dehayuk.menara-langit.terbaik',
+        bestLabel: 'Best',
+        controls: [
+          '<b>Drop Floor:</b> Click, tap anywhere, or press <b>Space / Enter</b>.',
+          '<b>Perfect Stack:</b> Align blocks cleanly to build massive score combos.',
+          '<b>Restart:</b> Click ↻ or press <b>R</b>.'
+        ],
+        onRestart: () => { window.location.href = window.location.pathname + '?r=' + Date.now(); },
+        onMuteToggle: (m) => {
+          muted = m;
+          document.querySelectorAll('audio').forEach((a) => { a.muted = muted; });
+        }
+      });
+
+      // Sky Theme Switcher
+      const applySky = (sky) => {
+        document.body.dataset.sky = sky;
+        document.querySelectorAll('#tower-sky-row .wg-chip').forEach((b) => b.classList.toggle('on', b.dataset.sky === sky));
+        try { localStorage.setItem('dehayuk.menara-langit.langit', sky); } catch {}
+      };
+      document.getElementById('tower-sky-row').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-sky]');
+        if (b) applySky(b.dataset.sky);
+      });
+      try {
+        const savedSky = localStorage.getItem('dehayuk.menara-langit.langit');
+        if (savedSky) applySky(savedSky);
+      } catch {}
+
+      let gameWidth = window.innerWidth;
+      let gameHeight = window.innerHeight;
+      const ratio = 1.5;
+      if (gameHeight / gameWidth < ratio) {
+        gameWidth = Math.ceil(gameHeight / ratio);
+      }
+
+      const startBtn = document.getElementById('tower-start-btn');
+      const launchOverlay = document.getElementById('tower-launch-overlay');
+      const overOverlay = document.getElementById('tower-gameover-overlay');
+      const liveBar = document.getElementById('tw-live-bar');
+
+      function showGameOver() {
+        started = false;
+        liveBar.hidden = true;
+        const prevBest = Number(shell.getBest() || 0);
+        const isRecord = score > prevBest && score > 0;
+        if (isRecord) shell.setBest(score);
+        document.getElementById('tw-final-score').textContent = score.toLocaleString('en-US');
+        document.getElementById('tw-final-floors').textContent = String(successCount);
+        document.getElementById('tw-final-best').textContent = Math.max(prevBest, score).toLocaleString('en-US');
+        document.getElementById('tw-record-wrap').hidden = !isRecord;
+        overOverlay.hidden = false;
+      }
+
+      const option = {
+        width: gameWidth,
+        height: gameHeight,
+        canvasId: 'canvas',
+        soundOn: true,
+        setGameScore: (s) => {
+          score = Number(s || 0);
+          const el = document.getElementById('tw-live-score');
+          if (el) el.textContent = score.toLocaleString('en-US');
+          if (score > Number(shell.getBest() || 0)) shell.setBest(score);
+        },
+        setGameSuccess: (s) => {
+          successCount = Number(s || 0);
+          const el = document.getElementById('tw-live-floors');
+          if (el) el.textContent = String(successCount);
+        },
+        setGameFailed: (f) => {
+          if (f >= 3) showGameOver();
+        }
+      };
+
+      game = TowerGame(option);
+      game.load(() => {
+        game.init();
+        ready = true;
+        document.getElementById('tw-load-pct').textContent = '100%';
+        document.getElementById('tw-load-fill').style.width = '100%';
+        document.getElementById('tw-loading-box').hidden = true;
+        startBtn.disabled = false;
+      }, (status) => {
+        const pct = Math.min(99, Math.round((status.success / Math.max(1, status.total)) * 100));
+        document.getElementById('tw-load-pct').textContent = pct + '%';
+        document.getElementById('tw-load-fill').style.width = pct + '%';
+      });
+
+      function beginRun() {
+        if (!ready || started) return;
+        started = true;
+        launchOverlay.hidden = true;
+        overOverlay.hidden = true;
+        liveBar.hidden = false;
+        if (!muted) {
+          try { game.playBgm(); } catch {}
+        }
+        setTimeout(() => game.start(), 180);
+      }
+
+      startBtn.addEventListener('click', beginRun);
+      document.getElementById('tower-replay-btn').addEventListener('click', () => {
+        window.location.href = window.location.pathname + '?r=' + Date.now();
+      });
+
+      // Pro Keyboard Spacebar / Enter Drop Support!
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          if (!launchOverlay.hidden && ready) { beginRun(); return; }
+          if (!overOverlay.hidden) { window.location.href = window.location.pathname + '?r=' + Date.now(); return; }
+          if (started) {
+            const canvas = document.getElementById('canvas');
+            const rect = canvas.getBoundingClientRect();
+            canvas.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }));
+            canvas.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }));
+            canvas.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }));
+          }
+        } else if (e.key.toLowerCase() === 'r' && started) {
+          window.location.href = window.location.pathname + '?r=' + Date.now();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

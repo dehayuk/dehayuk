@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+<!-- dehayuk:media:start -->
+<meta name="description" content="Bidik, atur spin, dan kuasai meja 3D!">
+<link rel="canonical" href="https://dehayuk.online/biliar-8-bola/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dehayuk">
+<meta property="og:title" content="Biliar 8 Bola 3D">
+<meta property="og:description" content="Bidik, atur spin, dan kuasai meja 3D!">
+<meta property="og:url" content="https://dehayuk.online/biliar-8-bola/">
+<meta property="og:image" content="https://dehayuk.online/biliar-8-bola/bagikan-20261022.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Biliar 8 Bola 3D — Dehayuk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dehayuk.online/biliar-8-bola/bagikan-20261022.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
+<link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
+<!-- dehayuk:media:end -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b11" />
+    <title>Biliar 8 Bola 3D — Dehayuk</title>
+    
+    <link rel="stylesheet" type="text/css" href="css/fonts.css" />
+    <link rel="stylesheet" type="text/css" href="css/index.css" />
+    <link rel="stylesheet" type="text/css" href="css/aiminputs.css" />
+    <link rel="stylesheet" type="text/css" href="css/powerinput.css" />
+    <link rel="stylesheet" type="text/css" href="css/notification.css" />
+    <link rel="stylesheet" type="text/css" href="css/tray.css" />
+    <link rel="stylesheet" type="text/css" href="css/chat.css" />
+    <link rel="stylesheet" type="text/css" href="css/lobby.css" />
+    <link rel="stylesheet" type="text/css" href="css/menu.css" />
+    <link rel="stylesheet" type="text/css" href="css/wood.css" />
+    <link rel="stylesheet" type="text/css" href="/kit/dehayuk-game-shell.css?v=1" />
+    <link rel="stylesheet" href="/kit/v1/kit.css">
+    <link rel="stylesheet" type="text/css" href="miniclip-controls.css?v=4" />
+    <style>
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        background: #070b11;
+        overflow: hidden;
+      }
+    </style>
+    <script>
+      // Default to real 3D 8-Ball Pool vs Pro AI (Claw) before engine boots
+      (() => {
+        const sp = new URLSearchParams(window.location.search);
+        if (!sp.has('ruletype')) {
+          sp.set('ruletype', 'eightball');
+          sp.set('tableSize', '6');
+          sp.set('bot', 'Claw');
+          sp.set('userName', 'You');
+          sp.set('first', 'true');
+          sp.set('practice', 'false');
+          window.history.replaceState(null, '', '?' + sp.toString());
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a href="/" hidden>Kembali ke Dehayuk</a>
+    <button type="button" hidden onclick="DehayukKit.ui.openSettings()">Lapor &amp; Saran</button>
+    <!-- Hidden attribution & engine modal hook (GPL-3.0 tailuge/billiards) -->
+    <div class="about-more" id="about-more" hidden>
+      <div class="about-panel">
+        <button class="about-close" type="button" id="aboutClose" aria-label="Close">×</button>
+        <div class="about-scroll">
+          <p>Powered by open-source Three.js 3D Billiards Physics Engine (tailuge/billiards, GPL-3.0).</p>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div id="viewP1" class="view3d">
+        <div id="snookerScoreOverlay">
+          <div id="snookerScore" aria-live="polite">
+            <div id="breakScore" class="breakScore"></div>
+          </div>
+        </div>
+        <div id="notificationOverlay">
+          <div id="notification" aria-live="assertive" role="alert"></div>
+        </div>
+        <div id="botDebugOverlay">
+          <header>
+            <span id="botDebugToggle" class="bot-debug-emoji">🤖</span>
+            <div><button id="botDebugClear" type="button">Clear</button></div>
+          </header>
+          <pre id="botDebugLog" aria-live="polite"></pre>
+        </div>
+        <div class="chatarea">
+          <div id="chatoutput" class="chatoutput" role="log" aria-live="polite"></div>
+        </div>
+        <dialog id="inputTextDiv" contenteditable="false">
+          <div id="inputTextDivInner">
+            <input id="inputText" type="text" placeholder="Message..." maxlength="64" autocomplete="off" />
+            <div id="chatEmojiList" role="group"></div>
+            <button id="inputSend" type="button">➤</button>
+            <button id="toggleChatMode" type="button">
+              <span class="chat-text-mode-icon">👾</span>
+              <span class="chat-emoji-mode-icon">⌨️</span>
+            </button>
+            <button id="inputClose" type="button">✖</button>
+          </div>
+        </dialog>
+      </div>
+
+      <div id="panel" class="panel wood-texture">
+        <div class="aimControlColumn">
+          <div class="aimingArea">
+            <button class="hitButton timeout-btn" id="cueHit" type="button" aria-label="Hit cue ball">HIT</button>
+          </div>
+          <div id="tiltSliderContainer" class="tiltSliderContainer" hidden>
+            <angle-input id="cueTilt" role="slider" aria-label="tilt angle" aria-valuemin="0" aria-valuemax="72" aria-valuenow="0"></angle-input>
+          </div>
+          <template id="angle-input-template">
+            <div class="area" id="area">
+              <div class="ball"></div>
+              <div class="rotator" id="rot">
+                <div class="stick">
+                  <div class="tip"></div>
+                  <div class="ferrule"></div>
+                  <div class="shaft"></div>
+                  <div class="butt"></div>
+                </div>
+              </div>
+            </div>
+          </template>
+          <div id="ballContainerWrapper" class="ballContainerWrapper">
+            <button id="openElevation" type="button" class="openElevation" aria-label="Cue elevation" aria-controls="tiltSliderContainer" aria-expanded="false">+</button>
+            <div id="ballContainer" class="ballContainer">
+              <div id="objectBall" class="objectBall"></div>
+              <div id="cueBall" class="cueBall">
+                <div id="cueTip" class="cueTip"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="powerSliderContainer" class="powerSliderContainer">
+          <div class="power-track"></div>
+          <input class="powerSlider" type="range" min="0" max="1" step="0.01" value="0.65" id="cuePower" aria-label="power slider" />
+          <span id="powerPercent" class="powerPercent">65%</span>
+        </div>
+        <div class="outerMenu">
+          <details id="menuDropdown" class="menuDropdown">
+            <summary class="menuButton half-height" title="menu" id="menu" aria-label="Menu">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dbe7f5" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </summary>
+            <div id="menuItems" class="menuItems">
+              <button class="menuButton half-height" title="comment" id="comment" type="button" hidden>🗨</button>
+              <button class="menuButton half-height" title="diagram" id="diagram" type="button" hidden>📸</button>
+              <button class="menuButton half-height" title="fullscreen" id="fullscreen" type="button">⛶</button>
+              <button class="menuButton half-height" title="fast forward" id="ffwd" type="button" hidden>⏩︎</button>
+              <button class="menuButton half-height" title="share" id="share" type="button" hidden>↗</button>
+              <button class="menuButton half-height" title="concede" id="concede" type="button" hidden>🏳️</button>
+              <button class="menuButton half-height" title="shot analysis" id="analysis" type="button" hidden>🔍</button>
+              <button class="menuButton half-height" title="chromeless (L)" id="chromeless" type="button">👁︎</button>
+              <button class="menuButton half-height" title="help" id="help" type="button">ⓘ</button>
+            </div>
+          </details>
+          <canvas id="minimap" width="252" height="136" hidden>Table minimap</canvas>
+          <button class="menuButton aim" title="Switch 3D / Top-Down Camera" id="camera" type="button" aria-label="Toggle camera view">🎥</button>
+        </div>
+      </div>
+
+      <div id="ballTray" class="tray-container" aria-live="polite" role="log" hidden>
+        <div class="nav-btn btn-left" id="trayLeft">❮</div>
+        <div class="ball-tray-list" id="ballTrayList"></div>
+        <div class="nav-btn btn-right" id="trayRight">❯</div>
+      </div>
+      <div id="trayTimer" class="tray-timer" hidden></div>
+      <div class="tray-score-container">
+        <div id="p1Score" class="p1Score"></div>
+        <div id="p2Score" class="p2Score"></div>
+      </div>
+      <div id="lobbyContainer" hidden>
+        <div class="challenge-row">
+          <span id="challengePill" class="challenge-pill" hidden>
+            <button id="challengeAccept" type="button">✅</button>
+            <button id="challengeDecline" type="button">❌</button>
+          </span>
+          <span class="challenge-vs"><span id="challengeHint" class="challenge-hint"></span></span>
+        </div>
+        <a href="#" class="pill" id="lobbyOverlay"><span class="lobby-count"><span class="lobby-rule" hidden></span><span class="lobby-name"></span><span class="lobby-icon"></span><span class="lobby-total"></span></span></a>
+      </div>
+    </main>
+
+    <!-- Dehayuk standalone 3D billiards launch deck -->
+    <div class="wg-overlay" id="pool-launch-overlay">
+      <div class="wg-deck">
+        <div class="wg-deck-hero" style="background-image:url('cover.jpg')">
+          <span class="wg-eyebrow">DEHAYUK · FISIKA BILIAR 3D WEBGL</span>
+          <h1>Biliar 8 Bola 3D</h1>
+          <p>Real Three.js 3D rolling spheres · Topspin/Backspin/English · Cushion &amp; Pocket Physics</p>
+        </div>
+        <div class="wg-deck-body">
+          <div>
+            <span class="wg-field-label">Cue Sport Mode</span>
+            <div class="wg-chip-row" id="pool-mode-row">
+              <button type="button" class="wg-chip on" data-mode="eightball">🎱 8-Ball Pool</button>
+              <button type="button" class="wg-chip" data-mode="nineball">🟡 9-Ball</button>
+              <button type="button" class="wg-chip" data-mode="snooker">🔴 Snooker</button>
+              <button type="button" class="wg-chip" data-mode="threecushion">🔵 3-Cushion</button>
+            </div>
+          </div>
+          <div>
+            <span class="wg-field-label">Skala Meja &amp; Bola</span>
+            <div class="wg-chip-row" id="pool-size-row">
+              <button type="button" class="wg-chip on" data-size="6">🎱 6ft Standar 8-Ball (Rekomendasi)</button>
+              <button type="button" class="wg-chip" data-size="10">🏟️ 10ft Arena Pro</button>
+            </div>
+          </div>
+          <div>
+            <span class="wg-field-label">Opponent / Session</span>
+            <div class="wg-chip-row" id="pool-opp-row">
+              <button type="button" class="wg-chip on" data-opp="Claw">🤖 Pro AI (Claw)</button>
+              <button type="button" class="wg-chip" data-opp="TheFarJaw">🧠 Master AI</button>
+              <button type="button" class="wg-chip" data-opp="solo">🎯 Solo Practice</button>
+            </div>
+          </div>
+          <button type="button" class="wg-btn-primary" id="pool-start-btn">🎱 PLAY 3D MATCH</button>
+          <div class="wg-key-hint">
+            <span><b>Membidik:</b> Seret di meja (Mouse/Touchpad/HP) + roda <b>Bidik Halus</b> di kanan</span>
+            <span><b>Tembak (Gaya 8 Ball Pool):</b> Tarik <b>Batang Stik Kiri ↓</b> lalu lepas (dorong ke atas utk batal)</span>
+            <span><b>Cara Cepat Laptop / Mouse:</b> <b>Tap 2x &amp; Tahan ↓</b> (Touchpad) · <b>Klik Kanan Tahan ↓</b> (Mouse) · atau <b>Spasi</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="rAgain" type="button" hidden aria-hidden="true">Main lagi</button>
+    <script src="/kit/dehayuk-game-shell.js?v=1"></script>
+    <script src="/kit/v1/kit.js"></script>
+    <script>
+      (() => {
+        const sp = new URLSearchParams(window.location.search);
+        let selectedMode = sp.get('ruletype') || 'eightball';
+        let selectedSize = sp.get('tableSize') || '6';
+        let selectedOpp = sp.get('bot') || (sp.get('practice') === 'true' ? 'solo' : 'Claw');
+        const overlay = document.getElementById('pool-launch-overlay');
+
+        // If user already launched with ?play=1, jump straight onto the 3D table!
+        if (sp.get('play') === '1') {
+          overlay.hidden = true;
+        }
+
+        const shell = window.DehayukGameShell.mount({
+          id: 'biliar-8-bola',
+          title: 'Biliar 8 Bola 3D',
+          badge: 'TRUE 3D THREE.JS · REAL BILLIARD PHYSICS',
+          bestKey: 'dehayuk.biliar-8-bola.pertandingan',
+          bestLabel: 'Matches',
+          controls: [
+            '<b>1. Membidik (Semua Perangkat):</b> Seret langsung di atas meja 3D dengan Mouse, Touchpad Laptop, atau jari HP. Gunakan roda <b>Bidik Halus</b> di sisi kanan untuk presisi milimeter.',
+            '<b>2. Menembak Gaya 8 Ball Pool Asli:</b> Klik-tahan / sentuh <b>Batang Stik Kiri</b> lalu <b>TARIK KE BAWAH ↓</b> (0%–100%) dan <b>LEPAS</b> untuk menembak. Dorong kembali ke atas jika ingin batal!',
+            '<b>3. Gesture Cepat Touchpad Laptop &amp; Mouse:</b> Di Touchpad laptop cukup <b>Tap 2x &amp; Tahan lalu tarik ke bawah ↓</b> di mana saja pada meja, lalu lepas untuk tembak. Di Mouse, bisa <b>Klik Kanan Tahan &amp; tarik ke bawah ↓</b> lalu lepas!',
+            '<b>4. Spin / Efek Bola Putih:</b> Klik/geser titik biru di ikon bola putih (kiri bawah) untuk Topspin, Backspin, atau Side English.',
+            '<b>5. Kamera 3D ↔ Atas:</b> Klik tombol 🎥 di kanan bawah (atau tekan <b>V</b>).'
+          ],
+          onRestart: () => {
+            overlay.hidden = false;
+          }
+        });
+
+        const syncUI = () => {
+          document.querySelectorAll('#pool-mode-row .wg-chip').forEach((b) => b.classList.toggle('on', b.dataset.mode === selectedMode));
+          document.querySelectorAll('#pool-size-row .wg-chip').forEach((b) => b.classList.toggle('on', b.dataset.size === selectedSize));
+          document.querySelectorAll('#pool-opp-row .wg-chip').forEach((b) => b.classList.toggle('on', b.dataset.opp === selectedOpp));
+        };
+        syncUI();
+
+        document.getElementById('pool-mode-row').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-mode]');
+          if (!b) return;
+          selectedMode = b.dataset.mode;
+          syncUI();
+        });
+        document.getElementById('pool-size-row').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-size]');
+          if (!b) return;
+          selectedSize = b.dataset.size;
+          syncUI();
+        });
+        document.getElementById('pool-opp-row').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-opp]');
+          if (!b) return;
+          selectedOpp = b.dataset.opp;
+          syncUI();
+        });
+
+        document.getElementById('pool-start-btn').addEventListener('click', () => {
+          shell.setBest(Number(shell.getBest() || 0) + 1);
+          const curMode = sp.get('ruletype') || 'eightball';
+          const curSize = sp.get('tableSize') || '6';
+          const curOpp = sp.get('bot') || (sp.get('practice') === 'true' ? 'solo' : 'Claw');
+          if (selectedMode === curMode && selectedSize === curSize && selectedOpp === curOpp) {
+            // Zero-reload instant entry onto already-rendered 3D table!
+            overlay.hidden = true;
+            document.getElementById('viewP1')?.focus?.();
+            return;
+          }
+          const next = new URLSearchParams();
+          next.set('play', '1');
+          next.set('ruletype', selectedMode);
+          if (selectedMode === 'eightball' || selectedMode === 'nineball') {
+            next.set('tableSize', selectedSize);
+          }
+          next.set('userName', 'You');
+          if (selectedOpp === 'solo') {
+            next.set('practice', 'true');
+          } else {
+            next.set('bot', selectedOpp);
+            next.set('first', 'true');
+            next.set('practice', 'false');
+          }
+          window.location.search = '?' + next.toString();
+        });
+      })();
+    </script>
+
+    <!-- Official Three.js 3D Billiards Engine (tailuge/billiards, GPL-3.0) -->
+    <script defer src="three_core.js"></script>
+    <script defer src="three_module.js"></script>
+    <script defer src="three_examples.js"></script>
+    <script defer src="messaging.js"></script>
+    <script defer src="index.js"></script>
+    <script defer src="miniclip-controls.js?v=3"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "deskripsi": [
+    "Game balap antigravitasi 3D berbasis WebGL dengan lintasan futuristik dan beberapa tingkat kualitas grafis.",
+    "Kontrol sentuh dan papan ketik tersedia tanpa hubungan ke layanan game lain."
+  ],
+  "caraMain": [
+    "Pilih kualitas grafis dan jenis kontrol.",
+    "Gunakan gas untuk melaju serta kiri dan kanan untuk mengarahkan kendaraan.",
+    "Jaga kendaraan tetap di lintasan dan capai garis akhir secepat mungkin."
+  ],
+  "kontrol": "Gunakan tombol layar pada ponsel atau tombol arah/WASD pada komputer.",
+  "orientasi": "Lanskap disarankan",
+  "diperbarui": "2026-11-30"
+}
