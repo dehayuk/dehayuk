@@ -9,7 +9,7 @@ const WITHDRAWN_PAGE="<!doctype html><html lang=\"id\"><meta charset=\"utf-8\"><
 // - Tombol "Simpan semua game" di halaman Main Offline menyimpan semua game sekaligus.
 // - Saat online, halaman selalu diambil yang terbaru; simpanan hanya dipakai bila jaringan gagal.
 // Naikkan VERSI bila daftar KERANGKA berubah. Simpanan lama dihapus otomatis.
-const VERSI = "dehayuk-v9";
+const VERSI = "dehayuk-v10";
 const KERANGKA = [
   "/", "/katalog.js", "/manifest.webmanifest",
   "/pwa.css", "/pwa.js",
@@ -44,7 +44,7 @@ self.addEventListener("activate", (e) => {
    if(name===VERSI||!/^dehayuk-v\d+$/.test(name))continue;
    const lama=await caches.open(name);
    for(const req of await lama.keys()){
-    const url=new URL(req.url);if(url.origin===self.location.origin&&withdrawnAsset(url.pathname))continue;
+    const url=new URL(req.url);if(url.origin===self.location.origin&&(withdrawnAsset(url.pathname)||/^\/ludo(?:\/|$)/.test(url.pathname)))continue;
     if(!(await baru.match(req,{ignoreSearch:false}))){const res=await lama.match(req);if(res)await baru.put(req,res);}
    }
    await caches.delete(name);

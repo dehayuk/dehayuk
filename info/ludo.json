@@ -1,16 +1,16 @@
 {
   "deskripsi": [
-    "Ludo Nusantara menghadirkan papan empat warna, dadu dan bidak beranimasi. Bermain melawan komputer atau bergantian dengan teman pada satu perangkat, dengan pilihan dua atau empat pemain.",
-    "Mode Cepat memakai dua bidak dengan satu bidak sudah keluar markas. Mode Klasik memakai empat bidak dari markas. Posisi dan hasil dadu disimpan otomatis; Harian dan tautan tantangan memakai benih dadu yang tetap."
+    "Ludo Nusantara menghadirkan papan turnamen 15x15 yang tajam dengan dadu interaktif di empat sudut papan dan bidak bernomor beranimasi. Bermain melawan AI cerdas atau bergantian bersama teman pada satu perangkat, untuk dua atau empat pemain.",
+    "Dilengkapi Portal Warp (+13), Perisai Kembar saat dua bidak sewarna bertumpuk, dan Kendali Balik untuk strategi lebih seru. Mode Cepat (2 bidak) maupun Klasik (4 bidak) tersimpan otomatis, lengkap dengan Tantangan Harian dan tautan Tantang Teman."
   ],
   "caraMain": [
-    "Pilih lawan komputer atau satu perangkat, jumlah pemain, dan mode permainan.",
-    "Ketuk dadu. Angka 6 bisa mengeluarkan bidak dari markas dan memberi lemparan tambahan.",
-    "Pilih bidak yang bersinar atau tombol nomor bidak di bawah papan.",
-    "Tangkap lawan di kotak biasa; kotak bintang aman. Pulangkan bidak dengan angka tepat.",
-    "Pulangkan semua bidak untuk menang. Jeda atau kembali ke menu untuk melanjutkan nanti."
+    "Pilih Lawan Komputer atau Satu Perangkat, jumlah pemain (2 atau 4), dan format Cepat atau Klasik.",
+    "Ketuk dadu di sudut papan yang berkilau (atau tekan Spasi). Angka 6 membuka bidak dari markas dan memberi bonus lempar.",
+    "Pilih bidak yang melompat atau tombol nomor bidak di bawah papan.",
+    "Manfaatkan Portal Warp (+13), bintang aman (★), Perisai Kembar, dan Kendali Balik («).",
+    "Pulangkan semua bidak ke rumah tengah dengan angka dadu yang tepat untuk menang."
   ],
-  "kontrol": "Ketuk dadu dan bidak, atau gunakan tombol nomor bidak. Tab dan Enter untuk tombol. Escape untuk jeda. Bermain bersama memakai satu perangkat, bukan duel online.",
+  "kontrol": "Ketuk dadu di sudut papan dan bidak langsung, atau pakai Spasi untuk lempar dadu, tombol 1–4 untuk pilih bidak, dan Escape untuk jeda.",
   "orientasi": "tegak dan mendatar",
-  "diperbarui": "2026-10-12"
+  "diperbarui": "2026-11-30"
 }
