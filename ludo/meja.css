@@ -78,19 +78,17 @@ body:not(.cover) #home .welcome{height:calc(100% - 52px);padding:12px 24px 24px}
 .pawn svg image,.choice-pawn svg image,.seat-pawns svg image{filter:brightness(1.15) saturate(1.06)}
 .pawn.finished{pointer-events:none;filter:drop-shadow(0 1px 1px #30241299) drop-shadow(0 0 2px #ffe68b);transition:none}
 .pawn.captured{transition:none;z-index:18;pointer-events:none}
-.special-tile{position:absolute;z-index:2;display:grid;place-items:center;width:5.2%;height:5.2%;transform:translate(-50%,-50%) rotateX(calc(0deg - var(--tilt)));border-radius:5px;font:1000 clamp(8px,1.45vw,15px)/1 Nunito,Arial,sans-serif;pointer-events:none;text-shadow:0 1px 1px #001a}
-.warp-tile{color:#fff8bd;background:linear-gradient(135deg,#087e79dd,#19d6c3dd);border:1px solid #ffe184;box-shadow:inset 0 0 5px #c8fff7,0 0 7px #22e6d888}
-.ctrl-tile{color:#fff1ff;background:linear-gradient(135deg,#762474e8,#e64fc9e8);border:1px solid #ffd1f5;box-shadow:inset 0 0 5px #fff,0 0 7px #ff63df77}
-.pawn.enemy-target{z-index:11;cursor:pointer;filter:drop-shadow(0 0 5px #ff65df) drop-shadow(2px 4px 2px #152d4666)}
-.pawn.enemy-target:before{content:'';position:absolute;inset:28% -10% -2%;border:2px dashed #ff9be7;border-radius:50%;animation:selectPulse 1s ease-in-out infinite}
-.pawn.enemy-picked:before{border-style:solid;background:#e947c933;box-shadow:0 0 0 3px #fff6,0 0 15px #ff50d9}
-.pawn.shielded:after{content:'◆';position:absolute;right:-4px;top:18%;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;color:#fff8c3;background:#086e78;border:1px solid #ffe78c;font-size:10px;box-shadow:0 1px 5px #0018}
-.pawn.warping{z-index:20;filter:drop-shadow(0 0 9px #32f5df);animation:ludoWarp .22s ease-in-out alternate infinite}
-.pawn.controlled{z-index:20;transition:left .42s cubic-bezier(.2,.8,.25,1),top .42s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 0 9px #ff63df)}
-.control-square{position:absolute;z-index:4;width:6.1%;height:6.1%;padding:0;transform:translate(-50%,-50%) rotateX(calc(0deg - var(--tilt)));border:2px solid #fff6c7;border-radius:6px;background:#e946c766;box-shadow:0 0 0 2px #8f286e,0 0 9px #ff65df;cursor:pointer;animation:controlPulse .9s ease-in-out infinite alternate}
-.control-help{grid-column:1/3;width:100%;display:grid;place-items:center;min-height:54px;border:1px solid #f3a8e5;border-radius:12px;background:linear-gradient(135deg,#53224e,#8d326f);color:#fff;font-size:11px;font-weight:1000;text-align:center}
-@keyframes ludoWarp{to{transform:translate(-50%,-90%) rotateX(calc(0deg - var(--tilt))) scale(.72);opacity:.55}}
-@keyframes controlPulse{to{background:#ff77dd99;box-shadow:0 0 0 3px #fff9,0 0 14px #ff65df}}
+.pawn.enemy-target{z-index:11;cursor:pointer;filter:drop-shadow(0 0 4px #ffe384) drop-shadow(2px 4px 2px #152d4666)}
+.pawn.enemy-target:before{content:'';position:absolute;inset:28% -8% -2%;border:2px solid #fff2a8;border-radius:50%;box-shadow:0 0 0 2px #85601f,0 0 8px #ffe384;animation:selectPulse 1.2s ease-in-out infinite}
+.pawn.enemy-picked:before{background:#f7d76e33;box-shadow:0 0 0 3px #fff8d3,0 0 11px #ffe384}
+.pawn.shielded:after{content:'◆';position:absolute;right:-3px;top:20%;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;color:#fff5c3;background:#164d55;border:1px solid #e6c873;font-size:9px;box-shadow:0 1px 4px #0017}
+.pawn.warping{z-index:20;filter:drop-shadow(0 0 7px #f5d873);animation:ludoWarp .22s ease-in-out alternate infinite}
+.pawn.controlled{z-index:20;transition:left .42s cubic-bezier(.2,.8,.25,1),top .42s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 0 7px #f5d873)}
+.control-square{position:absolute;z-index:4;width:5.7%;height:5.7%;padding:0;transform:translate(-50%,-50%) rotateX(calc(0deg - var(--tilt)));border:2px solid #fff2ad;border-radius:5px;background:#e6c96f42;box-shadow:0 0 0 1px #72501f,0 0 7px #ffe794;cursor:pointer;animation:controlPulse 1.1s ease-in-out infinite alternate}
+.control-option{flex:1;min-width:0;min-height:44px;padding:7px 9px;border:1px solid #d9c47e;border-radius:10px;background:linear-gradient(#2b5360,#173b45);box-shadow:0 2px #071b25;color:#fff7d8;font:900 10px/1.2 Nunito,Arial,sans-serif;text-align:center}
+.control-option:hover,.control-option:focus-visible{background:linear-gradient(#376a73,#1d4c54);outline:2px solid #f2d879;outline-offset:1px}
+@keyframes ludoWarp{to{transform:translate(-50%,-90%) rotateX(calc(0deg - var(--tilt))) scale(.78);opacity:.62}}
+@keyframes controlPulse{to{background:#f7df8366;box-shadow:0 0 0 2px #fff8d0,0 0 10px #f6df8b}}
 #impactLayer{position:absolute;inset:0;pointer-events:none;z-index:35;overflow:visible}
 .capture-burst{position:absolute;width:0;height:0}
 .impact-ring,.impact-core,.impact-spark{position:absolute;display:block;pointer-events:none}
