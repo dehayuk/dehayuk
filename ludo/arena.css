@@ -1039,6 +1039,68 @@ dialog.ludo-modal::backdrop {
   color: var(--dh-muted);
 }
 
+@media (min-width: 820px) {
+  .ludo-arena {
+    max-width: 1160px;
+    padding: 12px 18px;
+    grid-template-columns: auto minmax(290px, 350px);
+    grid-template-rows: auto auto auto 1fr;
+    justify-content: center;
+    align-content: center;
+    gap: 10px 20px;
+  }
+  .ludo-table {
+    display: contents;
+  }
+  .ludo-board-stage {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    align-self: center;
+  }
+  .ludo-board-wrap {
+    width: min(calc(100dvh - 24px), calc(100vw - 400px), 740px);
+  }
+  .ludo-arena-bar {
+    grid-column: 2;
+    grid-row: 1;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .ludo-arena-bar .ludo-arena-badge {
+    order: 1;
+  }
+  .ludo-arena-bar .ludo-deck-btns {
+    order: 2;
+    margin-left: auto;
+  }
+  .ludo-arena-bar .ludo-feed {
+    order: 3;
+    flex: 1 0 100%;
+    white-space: normal;
+    line-height: 1.35;
+    font-size: 13px;
+  }
+  .ludo-seat-row-top {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .ludo-seat-row-bottom {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .ludo-arena-foot {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: start;
+    display: grid;
+    gap: 10px;
+  }
+  .ludo-kbd-hint {
+    text-align: left;
+  }
+}
+
 @media (max-width: 860px) {
   .ludo-lobby {
     grid-template-columns: 1fr;
