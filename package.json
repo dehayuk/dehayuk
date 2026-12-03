@@ -5,9 +5,11 @@
     "description":  "Dehayuk, portal game ringan buatan Indonesia",
     "scripts":  {
                     "build":  "node scripts/build-www.js",
+                    "build:pages":  "node scripts/build-pages.js",
                     "cek":  "node scripts/cek-mutu.js",
                     "situs":  "node scripts/buat-situs.js",
                     "uji":  "node scripts/uji-game.js",
+                    "uji:pages":  "node scripts/uji-build-pages.js",
                     "serve":  "node server.js"
                 },
     "dependencies":  {

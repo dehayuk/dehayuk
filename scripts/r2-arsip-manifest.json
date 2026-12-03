@@ -1,0 +1,19 @@
+{
+  "bucket": "dehayuk-media",
+  "prefix": "arsip-master/",
+  "accountId": "0f6ff2a6e98586aa99dfc79317d4af8c",
+  "created": "2026-12-04",
+  "purpose": "Salinan master artwork; bukan aset runtime game.",
+  "objects": [
+    { "path": "iris-buah/artwork/iris-buah-tropical-master-20261129.png", "bytes": 2769738, "sha256": "3962b9a6e27384c3727dfd0394cb75e2c7d338825a49d2431d77103f48614f7a" },
+    { "path": "iris-buah/artwork/tropical-splash-20261129.json", "bytes": 580, "sha256": "e94bc0aa4e1115fcde4b03a8cdaa510ddcbbc24f1645051de3ea3b56e3dd1a90" },
+    { "path": "jajan-manis/artwork/jajan-manis-pasar-master-20261129.png", "bytes": 2634417, "sha256": "802f5bfbd0320100f89c98c796fbdd141c9f9c2d270d6d52cea784217d7646b8" },
+    { "path": "jajan-manis/artwork/pasar-clean-20261129.json", "bytes": 575, "sha256": "b65c3fab62b674240726e7b509336a29c20ba611989b8e662a85d8f34ce183d1" },
+    { "path": "jajan-manis/artwork/pasar-premium-20261129.json", "bytes": 498, "sha256": "85a2a0bd628786df311a1e3aa8b1d7412dfe9cc4fcdae4ba0daf09f2ddc8a73b" },
+    { "path": "susun-kata/artwork/susun-kata-tropical-master-20261129.png", "bytes": 2686881, "sha256": "548f7e015c677d37c365981d0a6083e7d693f4cbaaac6a7b7d6058cd93b0f2d2" },
+    { "path": "susun-kata/artwork/tropical-20261129.json", "bytes": 567, "sha256": "0504f8b2c308c113e0f6887b97ca5f983c42011f879df4fcdc3e23c8957c2925" },
+    { "path": "taman-carita/artwork/README.txt", "bytes": 2340, "sha256": "92d9b774777d6f2b22b53174bb1bcd468b5274a267bcf05077021bb7c28c7fe2" },
+    { "path": "taman-carita/artwork/taman-cerita-cover-master-20261128.png", "bytes": 2498543, "sha256": "f368c6c90a1746d3c5a0274267d60a3677026564bbe25685b4851c98075fa078" },
+    { "path": "taman-carita/artwork/taman-cerita-owner-20261128.png", "bytes": 2571402, "sha256": "4418fc4c0a6d9cebe5a5f130a8b3df21702ac566fad2f1c3ee0d265d571bab6d" }
+  ]
+}
