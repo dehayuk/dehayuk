@@ -202,6 +202,49 @@ main {
   border-color:var(--accent)
 }
 
+/* Kategori pencarian adalah navigasi terstruktur, bukan kumpulan badge. */
+.search-categories {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px
+}
+.search-categories a {
+  min-width:0;
+  min-height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:7px 6px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel-2);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:800;
+  line-height:1.15;
+  text-align:center
+}
+.search-categories a:hover { border-color:var(--accent);color:var(--accent-2) }
+.search-categories svg { width:17px;height:17px;flex:none;color:var(--teal,var(--accent)) }
+.search-categories span { min-width:0 }
+
+/* Satu-satunya bingkai pencarian berada pada label .field. */
+.field input[type="search"] {
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-appearance:none;
+  appearance:none
+}
+.field input[type="search"]::-webkit-search-decoration { -webkit-appearance:none }
+
 .spot {
   gap:18px
 }
@@ -816,39 +859,52 @@ body[data-view=main] .side {
   font-size:14px
 }
 main {
-  padding-top:24px
+  padding-top:18px
 }
 .discovery-intro {
   display:block;
   padding:0
 }
 .discovery-intro h1 {
-  font-size:42px;
-  line-height:1.03;
+  font-size:34px;
+  line-height:1;
   letter-spacing:-.7px
 }
 .discovery-intro h1 br {
   display:block
 }
 .discovery-intro p:not(.eyebrow) {
-  font-size:16px;
+  font-size:13px;
+  line-height:1.45;
   max-width:55ch
 }
 .intro-library {
   display:none
 }
 .view {
-  gap:26px
+  gap:20px
 }
 .discovery-cats {
-  flex-wrap:nowrap;
-  overflow-x:auto;
-  margin-inline:-16px;
-  padding:2px 16px 10px;
-  scrollbar-width:none
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  margin:0;
+  padding:0;
+  overflow:visible
 }
 .discovery-cats .chip {
-  flex:none
+  min-width:0;
+  min-height:42px;
+  padding:6px 4px;
+  justify-content:center;
+  font-size:11px;
+  line-height:1.1;
+  text-align:center;
+  white-space:normal
+}
+.discovery-cats .chip svg {
+  width:16px;
+  height:16px
 }
 .sec-head h2 {
   font-size:24px

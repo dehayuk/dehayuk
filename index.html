@@ -391,8 +391,8 @@
  .stage[data-game="nusa-properti"]:fullscreen{height:100vh;min-height:0}
 }
 </style>
-<link rel="stylesheet" href="/portal-experience.css?v=20261128-1">
-<link rel="stylesheet" href="/portal-theme.css?v=coffee-20261128">
+<link rel="stylesheet" href="/portal-experience.css?v=20261204-2">
+<link rel="stylesheet" href="/portal-theme.css?v=coffee-20261204-2">
 <link rel="stylesheet" href="/kit/v2/brand.css?v=coffee-20261128">
 <link rel="stylesheet" href="/kit/v2/lettering.css?v=jade-gold-20261128">
 <script defer src="/kit/v2/lettering.js?v=jade-gold-20261128"></script>
@@ -669,8 +669,8 @@
     var sig = dayIndex + "|" + recent.join(",") + "|" + GAMES.length + "|" + inApp;
     var home = document.getElementById("vHome");
     if (home.getAttribute("data-sig") === sig) return false;
-    var html = '<section class="discovery-intro"><div><p class="eyebrow">Waktunya main</p><h1>Seru pilihanmu.<br><span>Langsung main.</span></h1><p>Game ringan buatan Indonesia. Pilih yang kamu suka, main di browser, dan simpan favoritmu.</p></div><a class="intro-library" href="#permainanku">' + svgPath('M6 3h12v18l-6-4-6 4z') + '<span><b>Permainanku</b><small>Favorit dan game terakhir</small></span></a></section>';
-    html += '<nav class="discovery-cats" aria-label="Pilih jenis permainan"><a class="chip" href="#semua">Semua ' + GAMES.length + ' game</a>' + CATS.map(function(c){return '<a class="chip" href="#k-' + c.id + '">' + svgPath(c.ikon) + esc(c.nama) + '</a>';}).join('') + '</nav>';
+    var html = '<section class="discovery-intro"><div><p class="eyebrow">Waktunya main</p><h1>Seru pilihanmu.<br><span>Langsung main.</span></h1><p>' + GAMES.length + ' game Indonesia. Langsung main, favorit tetap tersimpan.</p></div><a class="intro-library" href="#permainanku">' + svgPath('M6 3h12v18l-6-4-6 4z') + '<span><b>Permainanku</b><small>Favorit dan game terakhir</small></span></a></section>';
+    html += '<nav class="discovery-cats" aria-label="Akses cepat permainan"><a class="chip" href="#semua">Semua ' + GAMES.length + ' game</a>' + CATS.slice(0, 3).map(function(c){return '<a class="chip" href="#k-' + c.id + '">' + svgPath(c.ikon) + esc(c.nama) + '</a>';}).join('') + '</nav>';
     var popular = SORTS.populer[1](GAMES);
     // Large editorial slots use curated release artwork; every game stays in the full grid.
     var pool = popular.filter(function (g) { return g.unggulan && g.media; });
@@ -814,7 +814,7 @@
     if (!words.length) {
       // Tanpa kata cari: pilihan kategori dan game populer, bukan seluruh katalog.
       document.getElementById("noResult").hidden = true;
-      document.getElementById("searchIdle").innerHTML = '<div class="chips">' + CATS.map(function (c) { return '<a class="chip" href="#k-' + c.id + '" style="--t:' + c.warna + '"><i></i>' + esc(c.nama) + "</a>"; }).join("") + "</div>" +
+      document.getElementById("searchIdle").innerHTML = '<nav class="search-categories" aria-label="Jelajahi kategori">' + CATS.map(function (c) { return '<a href="#k-' + c.id + '" style="--t:' + c.warna + '">' + svgPath(c.ikon) + '<span>' + esc(c.nama) + "</span></a>"; }).join("") + "</nav>" +
         '<div class="sec-head"><h2>Pilihan Dehayuk</h2></div><div class="grid">' + cards(SORTS.populer[1](GAMES).slice(0, 10), "grid") + "</div>";
       return;
     }
@@ -1137,7 +1137,7 @@
   var inApp = root.classList.contains("in-app") || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   if (inApp || !/^https?:$/.test(location.protocol)) return;
   var GAMES = ((window.DEHAYUK && window.DEHAYUK.game) || []).filter(function(g){return ['nusa-properti','ular-tangga','warung-rasa'].indexOf(g.slug)<0;});
-  var VERSI = "dehayuk-v9";
+    var VERSI = "dehayuk-v10";
   var hasSW = "serviceWorker" in navigator && "caches" in window;
 
   function toast(msg) {
@@ -1201,7 +1201,7 @@
     if (!navigator.onLine) { toast("Sambungkan internet dulu untuk menyimpan game."); return; }
     savingOffline = true; btn.disabled = true; btn.textContent = "Menyimpan…";
     var failures = [];
-    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261128-1", "/portal-theme.css?v=coffee-20261128", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
+    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261204-2", "/portal-theme.css?v=coffee-20261204-2", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
       .concat(["/manifest.webmanifest", "/kit/v2/brand.css?v=coffee-20261128", "/kit/v2/brand.js?v=coffee-20261128", "/ikon/ikon-192-coffee-20261128.png", "/ikon/ikon-512-coffee-20261128.png", "/ikon/ikon-maskable-192-coffee-20261128.png", "/ikon/ikon-maskable-512-coffee-20261128.png", "/ikon/favicon-32-coffee-20261128.png", "/ikon/apple-touch-icon-coffee-20261128.png"])
       .concat(["/kit/v2/lettering.css?v=jade-gold-20261128", "/kit/v2/lettering.js?v=jade-gold-20261128"])
       .concat(GAMES.filter(function(g){return g.offline !== false;}).reduce(function (acc, g) { return acc.concat(filesOf(g)); }, []));

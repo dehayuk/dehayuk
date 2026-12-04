@@ -4,17 +4,17 @@
    Load after portal-experience.css so responsive geometry stays in that file. */
 :root {
   color-scheme:dark;
-  --bg:#080a0c;
-  --panel:#111719;
-  --panel-2:#1b2325;
-  --line:#485451;
-  --ink:#faf6e9;
-  --muted:#bec8c4;
-  --accent:#edce83;
-  --accent-2:#fff0bb;
+  --bg:#050b0d;
+  --panel:#0d1919;
+  --panel-2:#142423;
+  --line:#365b53;
+  --ink:#fffaf0;
+  --muted:#b8cec8;
+  --accent:#f3c969;
+  --accent-2:#ffe6a0;
   --accent-ink:#28200e;
   --new:#146c60;
-  --teal:#6ae0cd;
+  --teal:#67f0cd;
   --gold-edge:#bc9551;
   --gold-sheen:linear-gradient(145deg,#fff0bb 0%,#edce83 44%,#d5aa55 100%);
   --surface-sheen:linear-gradient(125deg,#1b2224,#111719 75%);
@@ -23,7 +23,10 @@
 
 html,html.pwa-standalone { background:var(--header) }
 body {
-  background:var(--bg);
+  background:
+    radial-gradient(ellipse at 15% -10%,#123d3566 0,transparent 34rem),
+    radial-gradient(ellipse at 100% 12%,#6f4b1533 0,transparent 28rem),
+    linear-gradient(180deg,#071011 0%,var(--bg) 42%,#030708 100%);
   color:var(--ink);
 }
 ::selection { background:var(--accent);color:var(--accent-ink) }
@@ -39,9 +42,9 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 .logo-word span { color:var(--accent) }
 .logo-mark { box-shadow:0 0 0 1px #edce8340,0 2px 12px #0003 }
 .search,.field {
-  background:#171d20;
+  background:linear-gradient(135deg,#132321,#0d1718);
   border-color:var(--line);
-  box-shadow:inset 0 1px 4px #0002;
+  box-shadow:inset 0 1px 0 #ffffff0a,0 8px 22px #0003;
 }
 .search input::placeholder,.field input::placeholder { color:var(--muted);opacity:1 }
 .search:focus-within,.field:focus-within { border-color:var(--accent) }
