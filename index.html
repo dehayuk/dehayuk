@@ -392,7 +392,7 @@
 }
 </style>
 <link rel="stylesheet" href="/portal-experience.css?v=20261204-2">
-<link rel="stylesheet" href="/portal-theme.css?v=coffee-20261204-2">
+<link rel="stylesheet" href="/portal-theme.css?v=playful-20261204-3">
 <link rel="stylesheet" href="/kit/v2/brand.css?v=coffee-20261128">
 <link rel="stylesheet" href="/kit/v2/lettering.css?v=jade-gold-20261128">
 <script defer src="/kit/v2/lettering.js?v=jade-gold-20261128"></script>
@@ -1137,7 +1137,7 @@
   var inApp = root.classList.contains("in-app") || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   if (inApp || !/^https?:$/.test(location.protocol)) return;
   var GAMES = ((window.DEHAYUK && window.DEHAYUK.game) || []).filter(function(g){return ['nusa-properti','ular-tangga','warung-rasa'].indexOf(g.slug)<0;});
-    var VERSI = "dehayuk-v10";
+    var VERSI = "dehayuk-v11";
   var hasSW = "serviceWorker" in navigator && "caches" in window;
 
   function toast(msg) {
@@ -1201,7 +1201,7 @@
     if (!navigator.onLine) { toast("Sambungkan internet dulu untuk menyimpan game."); return; }
     savingOffline = true; btn.disabled = true; btn.textContent = "Menyimpan…";
     var failures = [];
-    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261204-2", "/portal-theme.css?v=coffee-20261204-2", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
+    var urls = ["/", "/katalog.js", "/portal-experience.css?v=20261204-2", "/portal-theme.css?v=playful-20261204-3", "/kit/v1/kit.js", "/kit/v1/kit.css", "/kit/kit.js", "/kit/kit.css", "/font/font.css", "/font/baloo-2.woff2", "/font/nunito.woff2", "/kit/v1/menu-game.css", "/kit/v2/experience.css?v=20261128-1", "/kit/v2/experience.js?v=20261128-1", "/kit/v2/services.js?v=20261128-1", "/taman-carita/dehayuk-bridge.js?v=20261128-1", "/oyen-nyebrang/gambar.js", "/jatuh-buah/preferensi.js"]
       .concat(["/manifest.webmanifest", "/kit/v2/brand.css?v=coffee-20261128", "/kit/v2/brand.js?v=coffee-20261128", "/ikon/ikon-192-coffee-20261128.png", "/ikon/ikon-512-coffee-20261128.png", "/ikon/ikon-maskable-192-coffee-20261128.png", "/ikon/ikon-maskable-512-coffee-20261128.png", "/ikon/favicon-32-coffee-20261128.png", "/ikon/apple-touch-icon-coffee-20261128.png"])
       .concat(["/kit/v2/lettering.css?v=jade-gold-20261128", "/kit/v2/lettering.js?v=jade-gold-20261128"])
       .concat(GAMES.filter(function(g){return g.offline !== false;}).reduce(function (acc, g) { return acc.concat(filesOf(g)); }, []));
