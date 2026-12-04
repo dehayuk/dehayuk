@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/ikon/favicon-32-coffee-20261128.png">
 <link rel="apple-touch-icon" href="/ikon/apple-touch-icon-coffee-20261128.png">
 <!-- dehayuk:media:end -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070b11" />
     <title>Biliar 8 Bola 3D — Dehayuk</title>
     
@@ -208,22 +208,18 @@
             <div class="wg-chip-row" id="pool-mode-row">
               <button type="button" class="wg-chip on" data-mode="eightball">🎱 8-Ball Pool</button>
               <button type="button" class="wg-chip" data-mode="nineball">🟡 9-Ball</button>
-              <button type="button" class="wg-chip" data-mode="snooker">🔴 Snooker</button>
-              <button type="button" class="wg-chip" data-mode="threecushion">🔵 3-Cushion</button>
             </div>
           </div>
           <div>
             <span class="wg-field-label">Skala Meja &amp; Bola</span>
             <div class="wg-chip-row" id="pool-size-row">
-              <button type="button" class="wg-chip on" data-size="6">🎱 6ft Standar 8-Ball (Rekomendasi)</button>
-              <button type="button" class="wg-chip" data-size="10">🏟️ 10ft Arena Pro</button>
+              <button type="button" class="wg-chip on" data-size="6">🎱 Meja Standar</button>
             </div>
           </div>
           <div>
             <span class="wg-field-label">Opponent / Session</span>
             <div class="wg-chip-row" id="pool-opp-row">
               <button type="button" class="wg-chip on" data-opp="Claw">🤖 Pro AI (Claw)</button>
-              <button type="button" class="wg-chip" data-opp="TheFarJaw">🧠 Master AI</button>
               <button type="button" class="wg-chip" data-opp="solo">🎯 Solo Practice</button>
             </div>
           </div>
@@ -243,9 +239,11 @@
     <script>
       (() => {
         const sp = new URLSearchParams(window.location.search);
-        let selectedMode = sp.get('ruletype') || 'eightball';
-        let selectedSize = sp.get('tableSize') || '6';
-        let selectedOpp = sp.get('bot') || (sp.get('practice') === 'true' ? 'solo' : 'Claw');
+        const requestedMode = sp.get('ruletype');
+        let selectedMode = ['eightball', 'nineball'].includes(requestedMode) ? requestedMode : 'eightball';
+        let selectedSize = '6';
+        const requestedOpp = sp.get('practice') === 'true' ? 'solo' : sp.get('bot');
+        let selectedOpp = ['Claw', 'solo'].includes(requestedOpp) ? requestedOpp : 'Claw';
         const overlay = document.getElementById('pool-launch-overlay');
 
         // If user already launched with ?play=1, jump straight onto the 3D table!

@@ -23,7 +23,7 @@
 <title>Balap Futuristik 3D — Dehayuk</title>
     
     
-    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/multi.css" type="text/css" charset="utf-8">
     <link rel="stylesheet" href="css/fonts.css" type="text/css" charset="utf-8">
     <link rel="stylesheet" href="/kit/dehayuk-game-shell.css?v=1">
@@ -119,7 +119,7 @@
           <p>Supersonic anti-gravity 3D racing · Visual Grading · Touch Arcade &amp; Keyboard</p>
         </div>
         <div class="wg-deck-body">
-          <div>
+          <div hidden>
             <span class="wg-field-label">Visual Color Grading</span>
             <div class="wg-chip-row" id="hx-grade-row">
               <button type="button" class="wg-chip on" data-grade="emerald">Apex Emerald</button>
@@ -128,7 +128,7 @@
               <button type="button" class="wg-chip" data-grade="original">Original</button>
             </div>
           </div>
-          <div>
+          <div hidden>
             <span class="wg-field-label">Graphics Quality</span>
             <div class="wg-chip-row" id="hx-qual-row">
               <button type="button" class="wg-chip" data-qual="1">Mid</button>
@@ -136,7 +136,7 @@
               <button type="button" class="wg-chip" data-qual="3">Very High</button>
             </div>
           </div>
-          <div>
+          <div hidden>
             <span class="wg-field-label">Control Mode</span>
             <div class="wg-chip-row" id="hx-ctrl-row">
               <button type="button" class="wg-chip on" data-ctrl="0">⌨️ Keyboard</button>
@@ -144,7 +144,8 @@
               <button type="button" class="wg-chip" data-ctrl="3">🎮 Gamepad</button>
             </div>
           </div>
-          <button type="button" class="wg-btn-primary" id="hx-launch-btn">🚀 LAUNCH 3D RACE</button>
+          <p class="wg-auto-note">Grafis dan kontrol disesuaikan otomatis dengan perangkat Anda.</p>
+          <button type="button" class="wg-btn-primary" id="hx-launch-btn">🚀 MULAI BALAPAN</button>
           <div class="wg-key-hint">
             <span><b>Thrust:</b> W / ↑</span>
             <span><b>Steer:</b> A / D or ← / →</span>
@@ -203,8 +204,10 @@
     <script src="/kit/v1/kit.js"></script>
     <script>
       (() => {
-        let selectedQuality = 2;
-        let selectedCtrl = ('ontouchstart' in window || navigator.maxTouchPoints > 0) ? 1 : 0;
+        const touchDevice = ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+        const compactDevice = touchDevice || Math.min(screen.width, screen.height) < 720 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+        let selectedQuality = compactDevice ? 1 : 2;
+        let selectedCtrl = touchDevice ? 1 : 0;
 
         const shell = window.DehayukGameShell.mount({
           id: 'balap-futuristik',

@@ -68,6 +68,9 @@
 <link rel="stylesheet" href="/kit/v2/brand.css?v=coffee-20261128">
 </head>
 <body>
+  <!-- Hook standar Dehayuk untuk hasil/iklan jeda dan akses bantuan bersama. -->
+  <button id="rAgain" type="button" hidden aria-hidden="true">Main lagi</button>
+  <button type="button" hidden onclick="DehayukKit.ui.openSettings()">Lapor &amp; Saran</button>
   <a class="dh-home-btn dh-brand-home" href="/" aria-label="Kembali ke beranda Dehayuk" title="Beranda Dehayuk"><img src="/ikon/ikon-192-coffee-20261128.png" alt="" width="36" height="36">Dehayuk</a>
   <canvas id="world" aria-label="Taman Carita 3D. Klik petak untuk menanam atau memanen; Q dan E untuk memutar kamera." data-i18n-attr="aria-label:shell.html.canvas"></canvas>
   <div id="overlay" aria-hidden="true"></div>
@@ -165,7 +168,7 @@
     (function () {
       var T = { en: 'Waking up the farm\u2026', bg: '\u0424\u0435\u0440\u043c\u0430\u0442\u0430 \u0441\u0435 \u0441\u044a\u0431\u0443\u0436\u0434\u0430\u2026' };
       var L = '';
-      try { L = localStorage.getItem('hh.lang') || ''; } catch (e) { L = ''; }
+      try { L = localStorage.getItem('dehayuk.taman-carita.lang') || ''; } catch (e) { L = ''; }
       if (L !== 'en' && L !== 'bg') L = 'en';
       var opts = document.querySelectorAll('#boot .lang-opt');
       function paint(l, text) {
@@ -178,7 +181,7 @@
       for (var i = 0; i < opts.length; i++) {
         opts[i].addEventListener('click', function (e) {
           var l = e.currentTarget.getAttribute('data-lang');
-          try { localStorage.setItem('hh.lang', l); } catch (err) {}
+          try { localStorage.setItem('dehayuk.taman-carita.lang', l); } catch (err) {}
           paint(l, !window.__hhLangLive);
           window.dispatchEvent(new CustomEvent('hh:pick-lang', { detail: { lang: l } }));
         });

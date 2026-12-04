@@ -22,7 +22,7 @@ const DETAIL = ["deskripsi", "caraMain", "kontrol", "orientasi", "diperbarui"];
 const INDEX_ORDER = ["slug", "nama", "genre", "ajakan", "kategori", "warna", "sampul", "ikon", "ditambahkan", "unggulan", "skor", "tag"];
 // Folder di akar yang bukan game.
 // lab/ berisi prototipe yang dicoba pemilik lewat tautan langsung: tidak masuk katalog, peta situs, atau app.
-const SITE_FOLDERS = new Set(["kit", "privasi", "lab", "main", "info", "kartu", "www", "android", "node_modules", "scripts", ".github", ".git"]);
+const SITE_FOLDERS = new Set(["kit", "privasi", "lab", "main", "info", "kartu", "www", "dist", "android", "node_modules", "scripts", ".github", ".git"]);
 const CARD_W = 480, CARD_H = 300;
 
 const rel = (p) => path.join(root, p);
@@ -293,7 +293,7 @@ function makeCards(browser, jobs) {
     const html = '<!doctype html><meta charset="utf-8"><pre id="out">MENUNGGU</pre><script>var L=' + JSON.stringify(imgs) + ';' +
       '(async function(){var r={};for(var i=0;i<L.length;i++){var im=new Image();im.src=L[i].src;await im.decode();' +
       'var c=document.createElement("canvas");c.width=' + CARD_W + ';c.height=' + CARD_H + ';var g=c.getContext("2d");g.imageSmoothingQuality="high";' +
-      'g.drawImage(im,0,0,' + CARD_W + ',' + CARD_H + ');r[L[i].slug]=c.toDataURL("image/webp",0.8).split(",")[1];}' +
+      'g.drawImage(im,0,0,' + CARD_W + ',' + CARD_H + ');r[L[i].slug]=c.toDataURL("image/webp",0.58).split(",")[1];}' +
       'document.getElementById("out").textContent=JSON.stringify(r);})().catch(function(e){document.getElementById("out").textContent="GALAT "+e;});</script>';
     const { r, dir } = browserRun(browser, html, ["--dump-dom", "--virtual-time-budget=15000"]);
     const m = /<pre id="out">(\{.*?\})<\/pre>/s.exec(r.stdout || "");

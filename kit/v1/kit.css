@@ -87,6 +87,11 @@ button,a{font-family:var(--dk-fd);-webkit-tap-highlight-color:transparent;touch-
 @keyframes dk-toastin{from{transform:translateX(-50%) scale(.3);opacity:0}}
 .dk-noanim *{animation:none!important;transition:none!important}
 
+/* Tantangan tautan/WhatsApp tidak ditawarkan dalam profil offline ramping. */
+.dh-no-offline-challenge [data-dh-action="challenge"],
+.dh-no-offline-challenge #bTantang,
+.dh-no-offline-challenge #challenge{display:none!important}
+
 /* layar pendek (ponsel mendatar): panel lebih rapat, lapisan bisa digulir */
 @media (max-height:500px){
   .dk-overlay{padding:calc(var(--dk-st) + 24px) 12px calc(var(--dk-sb) + 10px)}

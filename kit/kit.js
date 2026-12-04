@@ -10,6 +10,13 @@
   var K = {}, PFX = "dehayuk.", noop = function () { };
   K.version = 1;
 
+  /* Profil offline berfokus pada bermain, progres, dan Harian. Tantangan lewat
+     tautan disembunyikan karena kelak diganti ruang online yang nyata. Mesin
+     pembaca tautan lama tetap tersedia supaya alamat lama tidak rusak. */
+  var featureInput = window.DEHAYUK_FEATURES || {};
+  K.features = Object.freeze({ offlineChallenge: featureInput.offlineChallenge === true });
+  if (!K.features.offlineChallenge) document.documentElement.classList.add("dh-no-offline-challenge");
+
   /* ---------- penyimpanan ---------- */
   function rd(key, fb) { try { var v = localStorage.getItem(key); return v == null ? fb : JSON.parse(v); } catch (e) { return fb; } }
   function wr(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }

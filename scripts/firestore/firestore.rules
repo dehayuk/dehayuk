@@ -3,7 +3,16 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /papan/{papan}/skor/{uid} {
       function batas() {
-        return {'jatuh-buah': 500000, 'blok-ledak': 300000, 'tumpuk-lapis': 3000, 'oyen-nyebrang': 5000, 'jajan-manis': 5000000, 'susun-kata': 500000, 'congklak': 1000, 'bola-pantul': 5000, 'catur': 1500, 'adu-penalti': 9000};
+        return {
+          'balok-jatuh': 1000000, 'iris-buah': 1000000, 'ludo': 100000,
+          'jatuh-buah': 500000, 'blok-ledak': 300000, 'tumpuk-lapis': 3000,
+          'oyen-nyebrang': 5000, 'jajan-manis': 5000000, 'susun-kata': 500000,
+          'congklak': 1000, 'bola-pantul': 5000, 'catur': 1500,
+          'mahjong-nusantara': 1000000, 'sortir-cairan': 1000000,
+          'taman-carita': 10000000, 'biliar-8-bola': 100000,
+          'menara-langit': 1000000, 'balap-futuristik': 1000000,
+          'adu-penalti': 9000
+        };
       }
       function sah() {
         let d = request.resource.data;
