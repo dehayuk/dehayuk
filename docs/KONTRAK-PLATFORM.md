@@ -23,6 +23,10 @@ menghasilkan event `dehayuk:game-*`, mencegah penyelesaian ganda, dan menolak pe
 dari pertandingan online yang belum diverifikasi server. Game lama dimigrasikan bertahap setelah
 uji regresi masing-masing; kompatibilitas tidak dikorbankan demi perubahan serentak.
 
+Game persisten tanpa akhir tunggal (Taman Carita) dan pertandingan yang belum mempunyai hasil
+server-terverifikasi (Biliar) memakai pengecualian eksplisit `not-applicable`; keduanya tidak boleh
+diam-diam memberi XP atau masuk papan. Menara Langit dan Balap Futuristik sudah memakai siklus baku.
+
 ## Gerbang mutu
 
 `npm run cek` memeriksa kecocokan seluruh katalog dengan kontrak, aksi menu yang diperbolehkan,

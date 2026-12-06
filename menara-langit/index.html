@@ -204,6 +204,8 @@
 
       function showGameOver() {
         started = false;
+        const session = window.DehayukKit && window.DehayukKit.session;
+        if (session) session.finish({ score, mutu: Math.min(1, successCount / 40), papan: 'bebas' });
         liveBar.hidden = true;
         const prevBest = Number(shell.getBest() || 0);
         const isRecord = score > prevBest && score > 0;
@@ -253,6 +255,8 @@
       function beginRun() {
         if (!ready || started) return;
         started = true;
+        const session = window.DehayukKit && window.DehayukKit.session;
+        if (session) session.start({ game: 'menara-langit', mode: 'normal' });
         launchOverlay.hidden = true;
         overOverlay.hidden = true;
         liveBar.hidden = false;

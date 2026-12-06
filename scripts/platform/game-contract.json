@@ -23,9 +23,9 @@
     "catur":             { "class": "local-multiplayer", "offline": true, "progress": "legacy", "leaderboard": true },
     "mahjong-nusantara": { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
     "sortir-cairan":     { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
-    "taman-carita":      { "class": "connected", "offline": false, "progress": "pending", "leaderboard": false },
-    "biliar-8-bola":     { "class": "connected", "offline": false, "progress": "pending", "leaderboard": false },
-    "menara-langit":     { "class": "casual", "offline": true,  "progress": "pending", "leaderboard": false },
-    "balap-futuristik":  { "class": "casual", "offline": true,  "progress": "pending", "leaderboard": false }
+    "taman-carita":      { "class": "connected", "offline": false, "progress": "not-applicable", "leaderboard": false, "progressReason": "permainan kebun persisten tanpa satu layar tamat" },
+    "biliar-8-bola":     { "class": "connected", "offline": false, "progress": "not-applicable", "leaderboard": false, "progressReason": "pertandingan lokal belum memiliki hasil server-terverifikasi" },
+    "menara-langit":     { "class": "casual", "offline": true,  "progress": "contract", "leaderboard": true },
+    "balap-futuristik":  { "class": "casual", "offline": true,  "progress": "contract", "leaderboard": true }
   }
 }

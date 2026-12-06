@@ -305,6 +305,19 @@
             godmode: 0,
             track: 'Cityscape'
           });
+          const session = window.DehayukKit && window.DehayukKit.session;
+          if (session) session.start({ game: 'balap-futuristik', mode: 'normal' });
+          const displayScore = hexGL.displayScore.bind(hexGL);
+          hexGL.displayScore = function (finishTime, lapTimes) {
+            const finished = this.gameplay && this.gameplay.result === this.gameplay.results.FINISH;
+            if (session) {
+              if (finished) {
+                const ms = Math.max(1, Number(finishTime) || 1);
+                session.finish({ score: Math.max(1, Math.round(10000000 / ms)), mutu: Math.max(0, Math.min(1, 1 - (ms - 90000) / 180000)), papan: 'bebas' });
+              } else session.cancel('destroyed');
+            }
+            return displayScore(finishTime, lapTimes);
+          };
           window.hexGL = hexGL;
           const progressbar = document.getElementById('progressbar');
           hexGL.load({

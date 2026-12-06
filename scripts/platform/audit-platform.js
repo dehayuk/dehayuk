@@ -27,10 +27,14 @@ function audit(cetak) {
   for (const game of games) {
     const c = contract.games[game.slug]; if (!c) continue;
     const offline = game.offline !== false;
-    if (c.offline !== offline) error(game.slug + ": status offline kontrak berbeda dari katalog");
-    if (!/^(legacy|pending|contract)$/.test(c.progress)) error(game.slug + ": integrasi progress tidak dikenal");
-    if (c.rewardEligible) error(game.slug + ": reward tidak boleh aktif sebelum hasil server-terverifikasi tersedia");
     const html = fs.readFileSync(path.join(root, game.slug, "index.html"), "utf8");
+    if (c.offline !== offline) error(game.slug + ": status offline kontrak berbeda dari katalog");
+    if (!/^(legacy|contract|not-applicable)$/.test(c.progress)) error(game.slug + ": integrasi progress tidak dikenal atau masih pending");
+    if (c.progress === "not-applicable" && !c.progressReason) error(game.slug + ": pengecualian progress wajib memiliki alasan");
+    if (c.progress === "contract" && !/DehayukKit\s*&&\s*window\.DehayukKit\.session|DehayukKit\.session|\.session\.start/.test(html)) {
+      error(game.slug + ": ditandai memakai session contract tetapi integrasinya tidak ditemukan");
+    }
+    if (c.rewardEligible) error(game.slug + ": reward tidak boleh aktif sebelum hasil server-terverifikasi tersedia");
     const actions = Array.from(html.matchAll(/data-dh-action=["']([^"']+)["']/g), (m) => m[1]);
     actions.filter((a) => !contract.policy.menuActions.includes(a) && a !== "challenge")
       .forEach((a) => error(game.slug + ": aksi menu di luar kontrak: " + a));
