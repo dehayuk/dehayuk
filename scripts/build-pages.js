@@ -16,10 +16,29 @@ const rootFiles = [
   "_headers", "_redirects", "_routes.json"
 ];
 
+function productionAsset(entry) {
+  const rel = path.relative(root, entry).split(path.sep).join("/");
+  if (rel.split("/").includes("artwork")) return false;
+  if (/(^|\/)(tests?|spec)(\/|\.html$)/i.test(rel)) return false;
+  if (/^balap-futuristik\/libs\/Editor(?:\.html|_files(?:\/|$))/i.test(rel)) return false;
+  const three = "taman-carita/app/vendor/three/";
+  if (!rel.startsWith(three)) return true;
+  const file = rel.slice(three.length);
+  // Taman Carita memakai Three WebGL + tiga addon saja. Paket upstream juga
+  // membawa WebGPU, editor, XR, exporter, dan ratusan contoh yang tidak pernah
+  // dimuat; jangan kirim semua itu ke setiap pemain.
+  return file === "build/three.module.js" || file === "build/three.core.js" ||
+    file === "examples/jsm/loaders/GLTFLoader.js" ||
+    file === "examples/jsm/libs/meshopt_decoder.module.js" ||
+    file === "examples/jsm/utils/SkeletonUtils.js" ||
+    file === "examples/jsm/utils/BufferGeometryUtils.js" ||
+    ["build", "examples", "examples/jsm", "examples/jsm/loaders", "examples/jsm/libs", "examples/jsm/utils"].includes(file);
+}
+
 function copyTree(source, target) {
   fs.cpSync(source, target, {
     recursive: true,
-    filter: (entry) => !entry.split(path.sep).includes("artwork")
+    filter: productionAsset
   });
 }
 

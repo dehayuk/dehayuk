@@ -238,6 +238,42 @@
     }
   };
 
+  /* ---------- siklus permainan baku ---------- */
+  // API tambahan yang menyatukan bahasa semua game tanpa memutus game lama.
+  // Game baru memakai session.start/pause/resume/finish. Game lama tetap boleh
+  // memanggil progress.record sampai dimigrasikan satu per satu dan diuji.
+  K.session = (function () {
+    var now = null, seq = 0;
+    function event(name, detail) {
+      try { window.dispatchEvent(new CustomEvent("dehayuk:game-" + name, { detail: detail })); } catch (e) {}
+    }
+    function snapshot() { return now ? Object.assign({}, now) : null; }
+    return {
+      current: snapshot,
+      start: function (o) {
+        o = o || {};
+        if (now && now.state !== "finished") this.cancel("replaced");
+        now = { id: ++seq, game: o.game || SLUG, mode: o.mode || "normal", state: "playing", startedAt: Date.now(), verified: o.verified === true };
+        event("start", snapshot()); return snapshot();
+      },
+      pause: function () { if (!now || now.state !== "playing") return false; now.state = "paused"; event("pause", snapshot()); return true; },
+      resume: function () { if (!now || now.state !== "paused") return false; now.state = "playing"; event("resume", snapshot()); return true; },
+      cancel: function (reason) { if (!now || now.state === "finished") return false; now.state = "cancelled"; now.reason = reason || "cancelled"; event("cancel", snapshot()); now = null; return true; },
+      finish: function (o) {
+        o = o || {};
+        if (!now || (now.state !== "playing" && now.state !== "paused")) return null;
+        var score = Number(o.score); if (!isFinite(score)) score = 0;
+        now.state = "finished"; now.finishedAt = Date.now(); now.score = Math.max(0, Math.round(score));
+        // Hasil online tidak pernah memberi XP/papan dari klaim browser. Server harus
+        // mengembalikan verified:true sebelum sistem hadiah masa depan boleh memakainya.
+        var online = now.mode === "online" || now.mode === "arena";
+        var canRecord = !online || (now.verified && o.verified === true);
+        var result = canRecord ? K.progress.record({ game: now.game, score: now.score, mutu: o.mutu, papan: o.papan || "" }) : null;
+        var done = snapshot(); done.recorded = !!result; done.progress = result; event("finish", done); return done;
+      }
+    };
+  })();
+
   /* ---------- berbagi & tantangan ---------- */
   K.inApp = function () { return document.documentElement.classList.contains("in-app"); };
   K.challengeLink = function (slug, seed, score) {

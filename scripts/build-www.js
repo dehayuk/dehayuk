@@ -54,10 +54,28 @@ function copyPage(from, to) {
 }
 
 // Salin satu folder beserta subfoldernya (misalnya /<slug>/aset/); setiap halaman .html mendapat skrip app.
+function productionAsset(file) {
+  const rel = path.relative(root, file).split(path.sep).join("/");
+  if (rel.split("/").includes("artwork")) return false;
+  if (/(^|\/)(tests?|spec)(\/|\.html$)/i.test(rel)) return false;
+  if (/^balap-futuristik\/libs\/Editor(?:\.html|_files(?:\/|$))/i.test(rel)) return false;
+  const three = "taman-carita/app/vendor/three/";
+  if (!rel.startsWith(three)) return true;
+  const sub = rel.slice(three.length);
+  return sub === "build/three.module.js" || sub === "build/three.core.js" ||
+    sub === "examples/jsm/loaders/GLTFLoader.js" ||
+    sub === "examples/jsm/libs/meshopt_decoder.module.js" ||
+    sub === "examples/jsm/utils/SkeletonUtils.js" ||
+    sub === "examples/jsm/utils/BufferGeometryUtils.js" ||
+    ["build", "examples", "examples/jsm", "examples/jsm/loaders", "examples/jsm/libs", "examples/jsm/utils"].includes(sub);
+}
+
 function copyDir(from, to) {
+  if (!productionAsset(from)) return;
   fs.mkdirSync(to, { recursive: true });
   for (const ent of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, ent.name), b = path.join(to, ent.name);
+    if (!productionAsset(a)) continue;
     if (ent.isDirectory()) copyDir(a, b);
     else if (ent.name.endsWith(".html")) copyPage(a, b);
     else fs.copyFileSync(a, b);

@@ -285,6 +285,15 @@ for (const f of ["index.html", "privasi/index.html"].concat(games.map((g) => "ma
   }
 }
 
+// Kontrak pusat mencegah 18 game berkembang menjadi 18 aturan berbeda dan
+// memastikan hanya ada satu pertandingan publik pada satu waktu.
+try {
+  const platform = require("./platform/audit-platform.js").audit(false);
+  platform.errors.forEach((s) => fail("platform: " + s));
+  platform.warnings.forEach((s) => warn("platform: " + s));
+  platform.passed.forEach((s) => ok("platform: " + s));
+} catch (e) { fail("kontrak platform tidak dapat diperiksa: " + e.message); }
+
 for (const f of ["app-ads.txt", "privasi/index.html", "kit/v1/kit.js", "kit/v1/kit.css", "kit/kit.js", "kit/kit.css", "index.html", "og.png", "robots.txt", "sitemap.xml"]) {
   if (!fs.existsSync(path.join(root, f))) fail("berkas wajib hilang: " + f);
 }

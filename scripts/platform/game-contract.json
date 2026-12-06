@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "policy": {
+    "publicOnlineMatches": 1,
+    "publicArena": { "game": "tumpuk-lapis", "arena": "raja", "name": "Gelanggang Utama" },
+    "legacyChallengeVisible": false,
+    "cryptoRewardsEnabled": false,
+    "verifiedRewardsRequireServerResult": true,
+    "menuActions": ["daily", "collection", "help", "ranking", "settings"]
+  },
+  "games": {
+    "balok-jatuh":       { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "iris-buah":         { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "ludo":              { "class": "local-multiplayer", "offline": true, "progress": "legacy", "leaderboard": false },
+    "jatuh-buah":        { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "blok-ledak":        { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "tumpuk-lapis":      { "class": "arena",  "offline": true,  "progress": "legacy", "leaderboard": true, "online": "single-public-queue" },
+    "oyen-nyebrang":     { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "susun-kata":        { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "congklak":          { "class": "local-multiplayer", "offline": true, "progress": "legacy", "leaderboard": false },
+    "jajan-manis":       { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "bola-pantul":       { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "catur":             { "class": "local-multiplayer", "offline": true, "progress": "legacy", "leaderboard": true },
+    "mahjong-nusantara": { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "sortir-cairan":     { "class": "casual", "offline": true,  "progress": "legacy", "leaderboard": true },
+    "taman-carita":      { "class": "connected", "offline": false, "progress": "pending", "leaderboard": false },
+    "biliar-8-bola":     { "class": "connected", "offline": false, "progress": "pending", "leaderboard": false },
+    "menara-langit":     { "class": "casual", "offline": true,  "progress": "pending", "leaderboard": false },
+    "balap-futuristik":  { "class": "casual", "offline": true,  "progress": "pending", "leaderboard": false }
+  }
+}

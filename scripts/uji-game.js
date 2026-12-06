@@ -33,18 +33,20 @@ function runOne(port, slug) {
   return new Promise((done) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dehayuk-uji-"));
     const p = spawn(browser, ["--headless=new", "--disable-gpu", "--no-first-run", "--user-data-dir=" + dir, "--window-size=390,844", "--dump-dom", "--virtual-time-budget=60000", "http://127.0.0.1:" + port + "/" + slug + "/?uji=1"]);
-    let out = "";
+    let out = "", err = "";
     p.stdout.on("data", (d) => { out += d; });
+    p.stderr.on("data", (d) => { err += d; });
     // Mode demo atau animasi tanpa henti bisa membuat Edge menggantung: dihentikan setelah 10 menit
     // (uji yang berat bisa butuh beberapa menit di laptop yang memorinya sedang penuh).
     const t = setTimeout(() => { try { p.kill(); } catch (e) { } }, 600000);
-    p.on("close", () => {
+    p.on("close", (code, signal) => {
       clearTimeout(t);
       try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { }
       // Kode sumber game bisa memuat teks '<pre id="uji">' (misalnya pesan cadangan), jadi yang dipakai adalah
       // kemunculan terakhir: elemen hasil uji yang ditambahkan ke halaman setelah semua skrip berjalan.
       const all = [...out.matchAll(/<pre id="uji">([\s\S]*?)<\/pre>/g)], m = all[all.length - 1];
-      done(m ? m[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&") : null);
+      done({ text: m ? m[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&") : null,
+        code, signal, stderr: err.slice(-1200), domBytes: out.length });
     });
   });
 }
@@ -53,8 +55,14 @@ server.listen(0, "127.0.0.1", async () => {
   const port = server.address().port;
   let fails = 0;
   for (const s of slugs) {
-    const text = await runOne(port, s);
-    if (!text) { console.log("GAGAL  " + s + ": mode ?uji=1 tidak menulis <pre id=\"uji\">"); fails++; continue; }
+    const result = await runOne(port, s), text = result.text;
+    if (!text) {
+      const infra = result.code !== 0 || result.signal || result.domBytes === 0;
+      console.log((infra ? "GAGAL  browser/runner" : "GAGAL  " + s) + ": mode ?uji=1 tidak menulis <pre id=\"uji\">" +
+        (infra ? " (exit=" + result.code + (result.signal ? ", signal=" + result.signal : "") + ", DOM=" + result.domBytes + " byte)" : ""));
+      if (infra && result.stderr) console.log("         " + result.stderr.trim().split(/\r?\n/).slice(-2).join("\n         "));
+      fails++; continue;
+    }
     const lolos = /^UJI LULUS/.test(text.trim());
     const lines = text.trim().split("\n");
     console.log((lolos ? "OK     " : "GAGAL  ") + s + ": " + (lines.length - 1) + " uji" + (lolos ? "" : "\n" + lines.filter((l) => /GAGAL/.test(l)).map((l) => "         " + l).join("\n")));

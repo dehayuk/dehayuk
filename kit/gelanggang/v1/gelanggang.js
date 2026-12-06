@@ -182,8 +182,8 @@
   var panggung = null, layarNow = "", ref = {}, putaranT = 0, towers = {}, dkLama = null, apungN = 0;
   var catatanSaya = null, prestasiSaya = null, hasilTerakhir = null, rebutSaya = null, sembunyiEmo = !!rd(PREF + "sembunyiEmo", false);
   var statusAlir = "", rekamanDemo = null;
-  var SET_ARENA = ["raja", "rebutan"];
-  var NAMA_ARENA = { raja: "Gelanggang Raja", rebutan: "Gelanggang Rebutan" };
+  var SET_ARENA = ["raja"];
+  var NAMA_ARENA = { raja: "Gelanggang Utama", rebutan: "Gelanggang Lama" };
 
   function pastikanAkar() {
     if (akar) return akar;
@@ -201,7 +201,7 @@
     h.lastChild.textContent = "Duel online →";
     h.setAttribute("aria-expanded", "false");
     h.addEventListener("click", function () { bunyi(); setelLaci(!laciBuka); });
-    laci.appendChild(h); var close = tombol("gl-laci-close", "×", function () { setelLaci(false); }); close.setAttribute("aria-label", "Tutup Gelanggang"); laci.appendChild(close); laci.appendChild(el("p", "gl-laci-intro", "Pilih arenamu. Bertanding langsung, tonton pemain lain, atau tantang rekaman saat lawan belum tersedia."));
+    laci.appendChild(h); var close = tombol("gl-laci-close", "×", function () { setelLaci(false); }); close.setAttribute("aria-label", "Tutup Gelanggang"); laci.appendChild(close); laci.appendChild(el("p", "gl-laci-intro", "Satu gelanggang untuk semua. Masuk antrean, tonton pertandingan yang sedang berlangsung, lalu rebut kursi berikutnya."));
     ref.laciIsi = el("div", ""); laci.appendChild(ref.laciIsi);
     akar.appendChild(laci);
     isiLaci();
