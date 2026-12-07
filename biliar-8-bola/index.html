@@ -70,19 +70,6 @@
         }
       })();
     </script>
-    <script>
-      // Compatibility for Windows GPU/ANGLE combinations that produce a valid frame
-      // but clear it before Chrome's compositor can display it.
-      (() => {
-        const nativeGetContext = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (type, options) {
-          if (/^webgl2?$|^experimental-webgl$/.test(type)) {
-            options = { ...(options || {}), preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: false };
-          }
-          return nativeGetContext.call(this, type, options);
-        };
-      })();
-    </script>
   </head>
 
   <body>
