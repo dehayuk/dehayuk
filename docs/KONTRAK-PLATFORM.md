@@ -10,8 +10,10 @@ Dokumen ini adalah pagar arsitektur, bukan daftar ide. Sumber yang diperiksa mes
    status sesi, navigasi, serta batas data harus sama.
 3. Mode umum hanya `normal`, `daily`, `practice`, `local`, dan `online`. Tantang Offline lama tidak
    ditampilkan lagi; pembacanya tetap dipertahankan sementara agar tautan lama tidak rusak.
-4. Hanya ada satu Gelanggang publik: `tumpuk-lapis/raja`, ditampilkan sebagai **Gelanggang Utama**.
-   Dua pemain bertanding dan semua pengguna lain masuk antrean/menonton. Arena paralel tidak dibuka.
+4. Setiap game online memiliki tepat satu Gelanggang publik aktif pada satu waktu. Dua pemain
+   bertanding dan pengguna lain masuk antrean/menonton untuk game tersebut. Gelanggang antar-game
+   boleh berjalan bersamaan; arena kedua dalam game yang sama tidak dibuka. Pilot saat ini adalah
+   `tumpuk-lapis/raja`, ditampilkan sebagai **Gelanggang Utama**.
 5. Skor browser adalah hiburan, bukan bukti finansial. Hadiah bernilai tidak boleh berasal dari hasil
    yang hanya diklaim klien. Token tetap nonaktif sampai identitas, anti-curang, ledger, ekonomi,
    kepatuhan, dan hasil server-terverifikasi selesai.

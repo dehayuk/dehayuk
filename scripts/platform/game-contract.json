@@ -1,7 +1,8 @@
 {
   "version": 1,
   "policy": {
-    "publicOnlineMatches": 1,
+    "publicOnlineMatches": "per-game",
+    "maxConcurrentMatchesPerGame": 1,
     "publicArena": { "game": "tumpuk-lapis", "arena": "raja", "name": "Gelanggang Utama" },
     "legacyChallengeVisible": false,
     "cryptoRewardsEnabled": false,
