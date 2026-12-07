@@ -187,6 +187,21 @@
 
     <script src="libs/leap-0.4.1.min.js"></script>
     <script src="libs/Three.dev.js"></script>
+    <script>
+      // Three r50 predates strict uniform-precision linking in current desktop Chrome.
+      // Keep matching integer precision in both shader stages before WebGL programs compile.
+      (() => {
+        const groups = [THREE.ShaderFlares, THREE.ShaderSprite];
+        groups.forEach((group) => Object.values(group || {}).forEach((shader) => {
+          if (shader.vertexShader && !shader.vertexShader.includes('precision mediump int;')) {
+            shader.vertexShader = `precision mediump int;\n${shader.vertexShader}`;
+          }
+          if (shader.fragmentShader && !shader.fragmentShader.includes('precision mediump int;')) {
+            shader.fragmentShader = `precision mediump int;\n${shader.fragmentShader}`;
+          }
+        }));
+      })();
+    </script>
     <script src="libs/ShaderExtras.js"></script>
     <script src="libs/postprocessing/EffectComposer.js"></script>
     <script src="libs/postprocessing/RenderPass.js"></script>
