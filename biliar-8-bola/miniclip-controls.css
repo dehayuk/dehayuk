@@ -307,6 +307,10 @@ main {
   opacity: 0.32;
   pointer-events: none;
 }
+.mc-cue-dock.is-place {
+  opacity: 0.78;
+  pointer-events: auto;
+}
 .mc-cue-pct {
   min-width: 44px;
   padding: 3px 6px;

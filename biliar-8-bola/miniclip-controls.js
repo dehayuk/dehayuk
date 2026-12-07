@@ -59,6 +59,12 @@
     const slotEl = document.getElementById('mc-cue-slot');
     const fineWheel = document.getElementById('mc-fine-wheel');
     const fineGrooves = document.getElementById('mc-fine-grooves');
+    const recoveryNotice = document.getElementById('pool-webgl-recovery');
+
+    document.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault();
+      if (recoveryNotice) recoveryNotice.hidden = false;
+    }, { capture: true, once: true });
 
     let pulling = false;
     let pullStartY = 0;
@@ -122,37 +128,53 @@
       refreshStatus();
     }
 
+    async function confirmPlacement() {
+      for (let attempt = 0; attempt < 4 && isPlaceMode(); attempt += 1) {
+        if (!cueHit.disabled) cueHit.click();
+        await new Promise((resolve) => setTimeout(resolve, 90));
+      }
+      refreshStatus();
+      return !isPlaceMode();
+    }
+
     // Quick Place Ball button on status pill
-    placeBtn.addEventListener('click', (e) => {
+    placeBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
-      cueHit.click();
-      setTimeout(refreshStatus, 120);
+      placeBtn.disabled = true;
+      await confirmPlacement();
+      placeBtn.disabled = false;
     });
 
     // A) Direct Pull-Back on the Left Miniclip Cue Power Bar (Mouse, Touchpad & HP Finger!)
     let slotPointerId = null;
-    slotEl.addEventListener('pointerdown', (e) => {
-      if (isPlaceMode()) {
-        // Auto-confirm ball placement so user can immediately pull & shoot without getting stuck!
-        cueHit.click();
-        return;
-      }
-      if (!isHitReady()) return;
+    let slotPointerDown = false;
+    let slotLastY = 0;
+    slotEl.addEventListener('pointerdown', async (e) => {
       e.preventDefault();
       e.stopPropagation();
       slotPointerId = e.pointerId;
+      slotPointerDown = true;
+      slotLastY = e.clientY;
       slotEl.setPointerCapture?.(e.pointerId);
+      if (isPlaceMode()) {
+        statusText.textContent = 'Menyiapkan bola… tahan lalu tarik ↓';
+        const placed = await confirmPlacement();
+        if (!placed || !slotPointerDown || slotPointerId !== e.pointerId) return;
+      }
+      if (!isHitReady()) return;
       pulling = true;
-      pullStartY = e.clientY;
+      pullStartY = slotLastY;
       cueDock.classList.add('is-pulling');
       // If user clicks partway down the slot, start smoothly from cursor position
       const rect = slotEl.getBoundingClientRect();
-      const rel = (e.clientY - rect.top) / Math.max(1, rect.height - 20);
+      const rel = (slotLastY - rect.top) / Math.max(1, rect.height - 20);
       setEnginePower(Math.max(0.06, Math.min(1, rel * 0.65)));
     });
 
     slotEl.addEventListener('pointermove', (e) => {
-      if (!pulling || e.pointerId !== slotPointerId) return;
+      if (e.pointerId !== slotPointerId) return;
+      slotLastY = e.clientY;
+      if (!pulling) return;
       e.preventDefault();
       e.stopPropagation();
       const rect = slotEl.getBoundingClientRect();
@@ -165,15 +187,17 @@
     });
 
     const endSlotPull = (e) => {
-      if (!pulling || e.pointerId !== slotPointerId) return;
+      if (e.pointerId !== slotPointerId) return;
       e.preventDefault();
       e.stopPropagation();
+      slotPointerDown = false;
       slotPointerId = null;
-      releaseAndShoot();
+      if (pulling) releaseAndShoot();
     };
     slotEl.addEventListener('pointerup', endSlotPull);
     slotEl.addEventListener('pointercancel', () => {
       pulling = false;
+      slotPointerDown = false;
       slotPointerId = null;
       resetBarVisual();
       refreshStatus();
@@ -304,20 +328,24 @@
 
       if (isPlaceMode()) {
         statusPill.classList.add('is-place');
-        statusText.textContent = window.innerWidth <= 420 ? 'Posisi bola:' : 'Geser bola putih →';
+        statusText.textContent = window.innerWidth <= 420 ? 'Tahan stik lalu tarik ↓' : 'Tahan stik kiri lalu tarik ke bawah';
         placeBtn.hidden = false;
-        cueDock.classList.add('is-disabled');
+        placeBtn.textContent = 'PASANG & BIDIK';
+        cueDock.classList.remove('is-disabled');
+        cueDock.classList.add('is-place');
         fineDock.style.opacity = '0.32';
       } else if (isHitReady()) {
         statusPill.classList.remove('is-place');
         statusText.textContent = window.innerWidth <= 480 ? '🎯 Tarik Stik Kiri ↓' : '🎯 Giliran Anda · Tarik Stik Kiri ↓';
         placeBtn.hidden = true;
         cueDock.classList.remove('is-disabled');
+        cueDock.classList.remove('is-place');
         fineDock.style.opacity = '1';
       } else {
         statusPill.classList.remove('is-place');
         statusText.textContent = window.innerWidth <= 480 ? '🎱 Giliran AI…' : '🎱 Bola bergerak / Giliran AI…';
         placeBtn.hidden = true;
+        cueDock.classList.remove('is-place');
         cueDock.classList.add('is-disabled');
         fineDock.style.opacity = '0.32';
       }

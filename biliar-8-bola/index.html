@@ -45,6 +45,15 @@
         background: #070b11;
         overflow: hidden;
       }
+      #viewP1 { background: #070b11 url('bagikan-20261022.jpg') center / cover no-repeat; }
+      #pool-webgl-recovery {
+        position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 99999;
+        width: min(420px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 14px;
+        border: 1px solid rgba(255,166,52,.72); border-radius: 14px;
+        background: rgba(7,11,17,.94); color: #fff; text-align: center;
+        font: 700 13px/1.45 Inter, system-ui, sans-serif;
+      }
+      #pool-webgl-recovery[hidden] { display: none !important; }
     </style>
     <script>
       // Default to real 3D 8-Ball Pool vs Pro AI (Claw) before engine boots
@@ -66,6 +75,7 @@
   <body>
     <a href="/" hidden>Kembali ke Dehayuk</a>
     <button type="button" hidden onclick="DehayukKit.ui.openSettings()">Lapor &amp; Saran</button>
+    <div id="pool-webgl-recovery" role="alert" hidden>Grafis meja 3D desktop terhenti. Aktifkan akselerasi grafis Chrome lalu muat ulang halaman.</div>
     <!-- Hidden attribution & engine modal hook (GPL-3.0 tailuge/billiards) -->
     <div class="about-more" id="about-more" hidden>
       <div class="about-panel">

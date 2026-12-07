@@ -49,6 +49,14 @@
       /* Hide legacy 2012 menu inside #step-1 while preserving its DOM hooks for launch.js */
       #step-1 { display: none !important; }
       #step-3 { background: #070b11 !important; }
+      #main { background: #070b11 url('cover.jpg') center / cover no-repeat; }
+      #webgl-recovery {
+        position: fixed; inset: auto 16px 92px; z-index: 99980; padding: 12px 14px;
+        border: 1px solid rgba(255,166,52,.7); border-radius: 14px;
+        background: rgba(7,11,17,.92); color: #fff; text-align: center;
+        font: 700 13px/1.45 Inter, system-ui, sans-serif;
+      }
+      #webgl-recovery[hidden] { display: none !important; }
       #progressbar { background: linear-gradient(90deg, #24ee89, #60b5ff) !important; box-shadow: 0 0 24px rgba(36,238,137,.55); }
 
       /* Pro On-Screen Touch Arcade Controls for Mobile & Tablet */
@@ -69,6 +77,15 @@
       .hx-tbtn.is-thrust {
         min-width: 96px; background: rgba(36, 238, 137, 0.22); color: #4ff7a3;
       }
+      .hx-motion-btn {
+        position: fixed; top: 58px; right: 12px; z-index: 99971;
+        min-height: 38px; padding: 0 12px; border-radius: 999px;
+        border: 1px solid rgba(96,181,255,.55); background: rgba(7,11,17,.82);
+        color: #dff4ff; font: 800 11px/1 Inter, system-ui, sans-serif;
+        backdrop-filter: blur(10px); touch-action: manipulation;
+      }
+      .hx-motion-btn.is-on { border-color: #24ee89; color: #4ff7a3; }
+      .hx-motion-btn[hidden] { display: none !important; }
       .hx-tbtn:active, .hx-tbtn.pressed {
         background: #24ee89; color: #04190e; transform: scale(0.96);
       }
@@ -165,6 +182,8 @@
         <button type="button" class="hx-tbtn is-thrust" data-key="38">⚡ THRUST</button>
       </div>
     </div>
+    <button type="button" class="hx-motion-btn" id="hx-motion-btn" hidden>📱 Kemudi Gerak</button>
+    <div id="webgl-recovery" role="alert" hidden>Grafis 3D desktop terhenti. Aktifkan akselerasi grafis Chrome lalu muat ulang halaman.</div>
 
     <script src="libs/leap-0.4.1.min.js"></script>
     <script src="libs/Three.dev.js"></script>
@@ -206,7 +225,8 @@
       (() => {
         const touchDevice = ('ontouchstart' in window || navigator.maxTouchPoints > 0);
         const compactDevice = touchDevice || Math.min(screen.width, screen.height) < 720 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-        let selectedQuality = compactDevice ? 1 : 2;
+        // Mid is the reliable baseline for mobile and desktop WebGL drivers.
+        let selectedQuality = 1;
         let selectedCtrl = touchDevice ? 1 : 0;
 
         const shell = window.DehayukGameShell.mount({
@@ -259,6 +279,10 @@
 
         // On-screen Touch Arcade bridge -> dispatches real KeyboardEvents to HexGL ShipControls
         const pad = document.getElementById('hx-touch-pad');
+        const motionBtn = document.getElementById('hx-motion-btn');
+        let motionEnabled = false;
+        let motionBaseline = null;
+        let lastMotionDirection = 0;
         const fireKey = (type, keyCode) => {
           const ev = new KeyboardEvent(type, { bubbles: true, cancelable: true, keyCode, which: keyCode });
           Object.defineProperty(ev, 'keyCode', { get: () => keyCode });
@@ -276,6 +300,44 @@
           btn.addEventListener('pointerleave', up);
         });
 
+        const applyMotionDirection = (direction) => {
+          if (direction === lastMotionDirection) return;
+          if (lastMotionDirection < 0) fireKey('keyup', 37);
+          if (lastMotionDirection > 0) fireKey('keyup', 39);
+          if (direction < 0) fireKey('keydown', 37);
+          if (direction > 0) fireKey('keydown', 39);
+          lastMotionDirection = direction;
+        };
+        const onOrientation = (event) => {
+          if (!motionEnabled) return;
+          const angle = Number(screen.orientation?.angle ?? window.orientation ?? 0);
+          const landscape = Math.abs(angle) === 90;
+          const rawTilt = landscape ? event.beta : event.gamma;
+          if (!Number.isFinite(rawTilt)) return;
+          if (motionBaseline === null) motionBaseline = rawTilt;
+          const orientationSign = angle === -90 || angle === 270 ? -1 : 1;
+          const tilt = (rawTilt - motionBaseline) * orientationSign;
+          applyMotionDirection(tilt < -5 ? -1 : tilt > 5 ? 1 : 0);
+        };
+        const setMotionEnabled = async (enabled) => {
+          if (enabled && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            const permission = await DeviceOrientationEvent.requestPermission();
+            if (permission !== 'granted') return false;
+          }
+          motionEnabled = enabled;
+          motionBaseline = null;
+          if (!enabled) applyMotionDirection(0);
+          motionBtn.classList.toggle('is-on', enabled);
+          motionBtn.textContent = enabled ? '✓ Kemudi Gerak' : '📱 Kemudi Gerak';
+          return true;
+        };
+        window.addEventListener('deviceorientation', onOrientation, true);
+        screen.orientation?.addEventListener?.('change', () => { motionBaseline = null; applyMotionDirection(0); });
+        motionBtn.addEventListener('click', async () => {
+          try { await setMotionEnabled(!motionEnabled); }
+          catch { motionBtn.textContent = 'Sensor tidak diizinkan'; }
+        });
+
         document.getElementById('hx-launch-btn').addEventListener('click', () => {
           const launchOverlay = document.getElementById('hexgl-launch-overlay');
           launchOverlay.hidden = true;
@@ -287,8 +349,10 @@
           if (selectedCtrl === 1) {
             pad.classList.remove('auto-mobile');
             pad.hidden = false;
+            motionBtn.hidden = false;
           } else {
             pad.hidden = false; // auto-hidden on desktop via CSS .auto-mobile
+            motionBtn.hidden = true;
           }
 
           const hexGL = new bkcore.hexgl.HexGL({
@@ -319,6 +383,10 @@
             return displayScore(finishTime, lapTimes);
           };
           window.hexGL = hexGL;
+          document.addEventListener('webglcontextlost', (event) => {
+            event.preventDefault();
+            document.getElementById('webgl-recovery').hidden = false;
+          }, { capture: true, once: true });
           const progressbar = document.getElementById('progressbar');
           hexGL.load({
             onLoad: () => {
