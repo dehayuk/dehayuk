@@ -185,19 +185,6 @@
     <button type="button" class="hx-motion-btn" id="hx-motion-btn" hidden>📱 Kemudi Gerak</button>
     <div id="webgl-recovery" role="alert" hidden>Grafis 3D desktop terhenti. Aktifkan akselerasi grafis Chrome lalu muat ulang halaman.</div>
 
-    <script>
-      // Preserve the last completed frame on Windows GPU/ANGLE combinations whose
-      // compositor otherwise presents a transparent/black canvas.
-      (() => {
-        const nativeGetContext = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (type, options) {
-          if (/^webgl2?$|^experimental-webgl$/.test(type)) {
-            options = { ...(options || {}), preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: false };
-          }
-          return nativeGetContext.call(this, type, options);
-        };
-      })();
-    </script>
     <script src="libs/leap-0.4.1.min.js"></script>
     <script src="libs/Three.dev.js"></script>
     <script>
