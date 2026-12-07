@@ -185,6 +185,19 @@
     <button type="button" class="hx-motion-btn" id="hx-motion-btn" hidden>📱 Kemudi Gerak</button>
     <div id="webgl-recovery" role="alert" hidden>Grafis 3D desktop terhenti. Aktifkan akselerasi grafis Chrome lalu muat ulang halaman.</div>
 
+    <script>
+      // HexGL's legacy compositor needs the completed frame retained on current
+      // Windows/ANGLE builds. This is intentionally scoped to the racing game.
+      (() => {
+        const nativeGetContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, options) {
+          if (/^webgl2?$|^experimental-webgl$/.test(type)) {
+            options = { ...(options || {}), preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: false };
+          }
+          return nativeGetContext.call(this, type, options);
+        };
+      })();
+    </script>
     <script src="libs/leap-0.4.1.min.js"></script>
     <script src="libs/Three.dev.js"></script>
     <script>
