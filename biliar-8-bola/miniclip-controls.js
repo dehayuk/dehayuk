@@ -354,21 +354,6 @@
     setInterval(refreshStatus, 250);
     refreshStatus();
 
-    // Chromium desktop may update the scene without presenting its WebGL2 back buffer.
-    // A final desktop-only presentation pass keeps the actual table visible; mobile keeps
-    // the engine's native loop to avoid unnecessary battery/GPU work.
-    if (window.matchMedia('(min-width: 700px)').matches) {
-      const presentDesktopFrame = () => {
-        const game = globalThis.container;
-        const view = game?.view;
-        const camera = view?.camera?.camera;
-        if (view?.renderer && view?.scene && camera) {
-          try { view.renderer.render(view.scene, camera); } catch {}
-        }
-        requestAnimationFrame(presentDesktopFrame);
-      };
-      requestAnimationFrame(presentDesktopFrame);
-    }
   }
 
   if (document.readyState === 'loading') {
