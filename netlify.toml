@@ -157,6 +157,17 @@
     Cache-Control = "public, max-age=3600"
     Content-Type = "application/manifest+json"
 
+# WebGL games are actively maintained and must never pair current HTML with an old renderer.
+[[headers]]
+  for = "/biliar-8-bola/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/balap-futuristik/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 [[headers]]
   for = "/font/*"
   [headers.values]

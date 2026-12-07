@@ -70,6 +70,19 @@
         }
       })();
     </script>
+    <script>
+      // Compatibility for Windows GPU/ANGLE combinations that produce a valid frame
+      // but clear it before Chrome's compositor can display it.
+      (() => {
+        const nativeGetContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, options) {
+          if (/^webgl2?$|^experimental-webgl$/.test(type)) {
+            options = { ...(options || {}), preserveDrawingBuffer: true, failIfMajorPerformanceCaveat: false };
+          }
+          return nativeGetContext.call(this, type, options);
+        };
+      })();
+    </script>
   </head>
 
   <body>
@@ -341,6 +354,6 @@
     <script defer src="three_examples.js"></script>
     <script defer src="messaging.js"></script>
     <script defer src="index.js"></script>
-    <script defer src="miniclip-controls.js?v=3"></script>
+    <script defer src="miniclip-controls.js?v=20261207-2"></script>
   </body>
 </html>
