@@ -32,7 +32,15 @@ const server = http.createServer((req, res) => {
 function runOne(port, slug) {
   return new Promise((done) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dehayuk-uji-"));
-    const p = spawn(browser, ["--headless=new", "--disable-gpu", "--no-first-run", "--user-data-dir=" + dir, "--window-size=390,844", "--dump-dom", "--virtual-time-budget=60000", "http://127.0.0.1:" + port + "/" + slug + "/?uji=1"]);
+    /* Some Windows Edge installations crash while creating the GPU process
+       even in headless mode. Force a software compositor so the game test
+       validates DOM/game logic instead of depending on a graphics driver. */
+    const flags = ["--headless=new", "--disable-gpu", "--disable-gpu-compositing",
+      "--disable-features=VizDisplayCompositor", "--use-angle=swiftshader",
+      "--in-process-gpu", "--no-first-run", "--user-data-dir=" + dir,
+      "--window-size=390,844", "--dump-dom", "--virtual-time-budget=60000",
+      "http://127.0.0.1:" + port + "/" + slug + "/?uji=1"];
+    const p = spawn(browser, flags);
     let out = "", err = "";
     p.stdout.on("data", (d) => { out += d; });
     p.stderr.on("data", (d) => { err += d; });
