@@ -1267,3 +1267,28 @@ body.game-focus .ginfo,body.game-focus #moreSec,body.game-focus footer {
 .player-help-game{padding:18px 20px 0;margin:0!important;color:var(--accent);font-weight:900}
 #playerHelpBody{padding:0 20px 20px}
 @media(max-width:959px){.player-help{padding:0}}
+
+/* Platform-wide interaction polish: consistent feedback for touch, keyboard,
+   pointer, and reduced-motion users across every game surface. */
+.card a:focus-visible,
+.hero a:focus-visible,
+.cat:focus-visible,
+.rail > *:focus-visible {
+  outline:3px solid var(--accent-2);
+  outline-offset:4px;
+  border-radius:16px;
+}
+.card,.hero,.cat,.pbtn,.chip,.install,.back-link {
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .card:hover,.hero:hover,.cat:hover { transform:translateY(-2px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+}
