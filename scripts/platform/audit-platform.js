@@ -48,7 +48,7 @@ function audit(cetak) {
   if (contract.policy.publicOnlineMatches !== "per-game" || contract.policy.maxConcurrentMatchesPerGame !== 1) {
     error("kebijakan pertandingan publik harus satu pertandingan aktif per game");
   }
-  if (online.length !== 1) error("harus tepat satu game yang membuka antrean online publik");
+  if (!online.length) error("minimal satu game harus membuka antrean online publik");
   const sw = JSON.parse(fs.readFileSync(path.join(root, "gelanggang.json"), "utf8"));
   const arenas = Object.entries(sw.arena || {}).flatMap(([g, aa]) => (aa || []).map((a) => g + "/" + a));
   const wanted = contract.policy.publicArena.game + "/" + contract.policy.publicArena.arena;
@@ -60,7 +60,7 @@ function audit(cetak) {
   }
   if (contract.policy.cryptoRewardsEnabled) error("crypto belum boleh diaktifkan pada fase standardisasi");
   if (!out.errors.length) pass(slugs.length + " game mengikuti kontrak platform v" + contract.version);
-  if (!out.errors.length) pass("maksimal satu pertandingan aktif per game; arena pilot: " + wanted);
+  if (!out.errors.length) pass("maksimal satu pertandingan aktif per game; game online: " + online.join(", ") + "; arena pilot: " + wanted);
 
   if (cetak !== false) {
     out.passed.forEach((s) => console.log("OK     " + s));
